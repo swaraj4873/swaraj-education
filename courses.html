@@ -1,54 +1,133 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWARAJ.COM - Courses</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#172554}
+header{background:#123b80;color:white;padding:22px 16px;text-align:center}
+header h1{margin:0}
+nav{background:white;padding:14px;text-align:center}
+nav a{color:#16469a;text-decoration:none;font-weight:bold;margin:0 12px}
+main{max-width:950px;margin:25px auto;padding:0 15px}
+.panel{background:white;padding:20px;border-radius:14px;margin-bottom:20px;box-shadow:0 3px 12px #00000010}
+select,button{padding:12px;border-radius:8px;border:1px solid #ccd5e5;font-size:15px}
+button{background:#1555ad;color:white;border:0;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:white;padding:18px;border-radius:12px;border:1px solid #dce5f3}
+.card h3{margin-top:0;color:#16469a}
+.small{color:#52627c;font-size:14px}
+footer{text-align:center;padding:20px;color:#65738a}
+</style>
+</head>
+<body>
+
+<header>
+<h1>SWARAJ.COM</h1>
+<p>Learn • Practice • Succeed</p>
+</header>
+
+<nav>
+<a href="index.html">Dashboard</a>
+<a href="courses.html">Courses</a>
+</nav>
+
+<main>
+<section class="panel">
+<h2>Explore Courses</h2>
+<p>Select your class to explore available courses.</p>
+<select id="classFilter" onchange="filterCourses()">
+<option value="all">All Classes</option>
+<option value="10th">10th</option>
+<option value="11th">11th</option>
+<option value="12th">12th</option>
+<option value="college">College</option>
+</select>
+</section>
+
+<section class="panel">
+<h2>Available Courses</h2>
+<div class="grid" id="courseList">
+
+<div class="card" data-class="10th">
+<h3>10th Mathematics</h3>
+<p class="small">Class 10 • Mathematics</p>
+<p>Build your foundation in Mathematics.</p>
+</div>
+
+<div class="card" data-class="10th">
+<h3>10th Science</h3>
+<p class="small">Class 10 • Science</p>
+<p>Learn important Science concepts.</p>
+</div>
+
+<div class="card" data-class="11th">
+<h3>11th Science PCM</h3>
+<p class="small">Class 11 • Physics, Chemistry, Maths</p>
+<p>Start learning your Science subjects.</p>
+</div>
+
+<div class="card" data-class="12th">
+<h3>12th Science PCM</h3>
+<p class="small">Class 12 • Physics, Chemistry, Maths</p>
+<p>Prepare for board and entrance exams.</p>
+</div>
+
+<div class="card" data-class="college">
+<h3>College Mathematics</h3>
+<p class="small">College • Mathematics</p>
+<p>Explore higher-level Mathematics.</p>
+</div>
+
+<div class="card" data-class="college">
+<h3>College Programming</h3>
+<p class="small">College • Computer Science</p>
+<p>Learn programming fundamentals.</p>
+</div>
+
+</div>
+</section>
+
+<section class="panel">
+<h2>Notes PDF</h2>
+<p>Class-wise notes will be added here.</p>
+<p class="small">PDF download links will become available after notes are uploaded.</p>
+</section>
+
+<section class="panel">
+<h2>Mock Test</h2>
+<p><b>Sample Question:</b> What is 12 × 8?</p>
+<label><input type="radio" name="answer" value="80"> 80</label><br>
+<label><input type="radio" name="answer" value="96"> 96</label><br>
+<label><input type="radio" name="answer" value="108"> 108</label><br><br>
+<button onclick="checkAnswer()">Submit Answer</button>
+<p id="result"></p>
+</section>
+</main>
+
+<footer>© 2026 SWARAJ.COM | Education for Everyone</footer>
+
+<script>
 function filterCourses(){
-  const selected = document.getElementById("classFilter").value;
-
-  document.querySelectorAll("#courseList .card").forEach(card => {
-    card.style.display =
-      selected === "all" || card.dataset.class === selected
-      ? "block"
-      : "none";
-  });
+ const selected=document.getElementById("classFilter").value;
+ document.querySelectorAll(".card").forEach(card=>{
+  card.style.display=(selected==="all" || card.dataset.class===selected)?"block":"none";
+ });
 }
-
-function submitMockTest(){
-  const correctAnswers = {
-    q1: "96",
-    q2: "81",
-    q3: "Mars",
-    q4: "H2O",
-    q5: "40"
-  };
-
-  let score = 0;
-  let attempted = 0;
-
-  for (const question in correctAnswers) {
-    const selected = document.querySelector(
-      'input[name="' + question + '"]:checked'
-    );
-
-    if (selected) {
-      attempted++;
-
-      if (selected.value === correctAnswers[question]) {
-        score++;
-      }
-    }
-  }
-
-  const result = document.getElementById("mockResult");
-
-  if (!result) {
-    alert("Mock Test result section not found!");
-    return;
-  }
-
-  if (attempted < 5) {
-    result.textContent =
-      "Please answer all 5 questions. Attempted: " + attempted + "/5";
-    return;
-  }
-
-  result.textContent =
-    "Your Final Score: " + score + "/5. Great effort!";
+function checkAnswer(){
+ const answer=document.querySelector('input[name="answer"]:checked');
+ const result=document.getElementById("result");
+ if(!answer){
+  result.textContent="Please select an answer.";
+ }else if(answer.value==="96"){
+  result.textContent="Correct! Well done.";
+ }else{
+  result.textContent="Not quite. Try again!";
+ }
 }
+</script>
+</body>
+</html>
