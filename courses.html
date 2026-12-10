@@ -97,15 +97,40 @@ footer{text-align:center;padding:20px;color:#65738a}
 <p class="small">PDF download links will become available after notes are uploaded.</p>
 </section>
 
+
 <section class="panel">
-<h2>Mock Test</h2>
-<p><b>Sample Question:</b> What is 12 × 8?</p>
-<label><input type="radio" name="answer" value="80"> 80</label><br>
-<label><input type="radio" name="answer" value="96"> 96</label><br>
-<label><input type="radio" name="answer" value="108"> 108</label><br><br>
-<button onclick="checkAnswer()">Submit Answer</button>
-<p id="result"></p>
+<h2>Mock Test - Set 1</h2>
+<p class="small">Answer all 5 questions and submit your test.</p>
+
+<p><b>Q1. What is 12 × 8?</b></p>
+<label><input type="radio" name="q1" value="96"> 96</label><br>
+<label><input type="radio" name="q1" value="88"> 88</label><br>
+<label><input type="radio" name="q1" value="108"> 108</label>
+
+<p><b>Q2. What is the square of 9?</b></p>
+<label><input type="radio" name="q2" value="81"> 81</label><br>
+<label><input type="radio" name="q2" value="72"> 72</label><br>
+<label><input type="radio" name="q2" value="99"> 99</label>
+
+<p><b>Q3. Which planet is known as the Red Planet?</b></p>
+<label><input type="radio" name="q3" value="Mars"> Mars</label><br>
+<label><input type="radio" name="q3" value="Venus"> Venus</label><br>
+<label><input type="radio" name="q3" value="Jupiter"> Jupiter</label>
+
+<p><b>Q4. What is the chemical formula of water?</b></p>
+<label><input type="radio" name="q4" value="H2O"> H2O</label><br>
+<label><input type="radio" name="q4" value="CO2"> CO2</label><br>
+<label><input type="radio" name="q4" value="O2"> O2</label>
+
+<p><b>Q5. What is 15 + 25?</b></p>
+<label><input type="radio" name="q5" value="40"> 40</label><br>
+<label><input type="radio" name="q5" value="35"> 35</label><br>
+<label><input type="radio" name="q5" value="45"> 45</label><br><br>
+
+<button type="button" onclick="submitMockTest()">Submit Test</button>
+<p id="mockResult"></p>
 </section>
+
 </main>
 
 <footer>© 2026 SWARAJ.COM | Education for Everyone</footer>
