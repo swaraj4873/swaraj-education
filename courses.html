@@ -142,7 +142,41 @@ function filterCourses(){
   card.style.display=(selected==="all" || card.dataset.class===selected)?"block":"none";
  });
 }
-function checkAnswer(){
+function submitMockTest(){
+ const answers = {
+  q1:"96",
+  q2:"81",
+  q3:"Mars",
+  q4:"H2O",
+  q5:"40"
+ };
+
+ let score = 0;
+ let attempted = 0;
+
+ for(let q in answers){
+  const selected = document.querySelector(
+   'input[name="'+q+'"]:checked'
+  );
+
+  if(selected){
+   attempted++;
+   if(selected.value === answers[q]){
+    score++;
+   }
+  }
+ }
+
+ const result = document.getElementById("mockResult");
+
+ if(attempted < 5){
+  result.textContent = "Please answer all 5 questions first.";
+  return;
+ }
+
+ result.textContent = "Your Score: " + score + "/5";
+}
+
  const answer=document.querySelector('input[name="answer"]:checked');
  const result=document.getElementById("result");
  if(!answer){
