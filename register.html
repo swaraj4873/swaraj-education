@@ -155,9 +155,13 @@ SWARAJ.COM | Student Education Portal
 </p>
 
 </div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-function togglePassword(id,button){
+const sb = window.supabase.createClient(
+  "https://tjzewydxdljipdkxspni.supabase.co",
+  "sb_publishable_TfjwN9PRIMxQ3xEC9vtxSw_2HPU5Bs1
+);
+ function togglePassword(id,button){
  const field=document.getElementById(id);
  if(field.type==="password"){
   field.type="text";
@@ -169,7 +173,7 @@ function togglePassword(id,button){
 }
 
 document.getElementById("registerForm")
-.addEventListener("submit",function(e){
+.addEventListener("submit",async function(e){
 
  e.preventDefault();
 
@@ -206,9 +210,26 @@ document.getElementById("registerForm")
   return;
  }
 
- message.style.color="#15945c";
- message.textContent="Form validated successfully! Backend connection is required to create your account.";
+ const { data, error } = await sb.auth.signUp({
+  email: email,
+  password: password,
+  options: {
+    data: {
+      full_name: name,
+      mobile: mobile,
+      class_level: studentClass
+    }
+  }
+});
 
+if (error) {
+  message.style.color = "red";
+  message.textContent = error.message;
+  return;
+}
+
+message.style.color = "green";
+message.textContent = "Registration successful! Check your email for verification.";
 });
 </script>
 </body>
