@@ -4,101 +4,255 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SWARAJ.COM - Education</title>
+<meta name="description" content="SWARAJ.COM - Learn Maths, Physics, Chemistry and prepare for entrance exams.">
+<title>SWARAJ.COM | Learn Without Limits</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f2f6ff;
-  color: #17345f;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,sans-serif;
+  background:#f6f8ff;color:#14264b;
+  line-height:1.6
 }
-header {
-  background: #123c8c;
-  color: white;
-  padding: 22px;
-  text-align: center;
+header{
+  background:#101e42;color:white;
+  padding:16px 7%;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;flex-wrap:wrap
 }
-nav {
-  background: #092858;
-  padding: 15px;
-  text-align: center;
+.logo{font-size:25px;font-weight:800;color:#69b5ff}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:#69b5ff}
+.hero{
+  padding:75px 7%;text-align:center;
+  background:linear-gradient(135deg,#10224d,#1767c5);
+  color:white
 }
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 8px;
+.hero h1{font-size:clamp(34px,7vw,56px);line-height:1.2}
+.hero h1 span{color:#83d4ff}
+.hero p{margin:18px auto;max-width:600px;color:#dceaff}
+.btn{
+  display:inline-block;background:#53b7ff;
+  color:#10224d;padding:13px 24px;
+  border-radius:9px;text-decoration:none;
+  font-weight:bold;margin-top:12px;border:0;cursor:pointer
 }
-.hero {
-  text-align: center;
-  padding: 65px 15px;
-  background: #dceaff;
+section{padding:55px 7%}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font-size:30px;color:#142b59}
+.heading p{color:#65738c;margin-top:7px}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin:30px auto 0;max-width:700px
 }
-.hero h1 { font-size: 34px; }
-.btn {
-  display: inline-block;
-  padding: 12px 22px;
-  background: #155ac0;
-  color: white;
-  text-decoration: none;
-  border-radius: 8px;
+.stat{
+  padding:15px;background:#ffffff18;
+  border:1px solid #ffffff30;border-radius:12px
 }
-section { padding: 30px 15px; text-align: center; }
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-  gap: 18px;
-  max-width: 900px;
-  margin: auto;
+.stat strong{display:block;font-size:23px}
+.stat small{color:#dceaff}
+.search{
+  display:block;width:100%;max-width:520px;
+  margin:0 auto 25px;padding:14px;
+  border:1px solid #d8e1f1;border-radius:10px;
+  font-size:16px
 }
-.card {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px #ccd5e5;
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;max-width:1100px;margin:auto
 }
-footer {
-  background: #092858;
-  color: white;
-  padding: 20px;
-  text-align: center;
+.card{
+  background:white;padding:24px;border-radius:15px;
+  border:1px solid #e3eafa;
+  box-shadow:0 6px 22px #172d5910;
+  transition:.2s
+}
+.card:hover{transform:translateY(-5px)}
+.icon{font-size:34px}
+.card h3{margin:10px 0;color:#17366d}
+.card p{color:#66738a;font-size:14px}
+.tag{
+  display:inline-block;background:#e9f3ff;
+  color:#1767c5;padding:5px 10px;
+  border-radius:20px;font-size:12px;margin-top:12px
+}
+.features{background:#edf3ff}
+.quizbox{
+  background:white;padding:25px;border-radius:15px;
+  max-width:650px;margin:auto;
+  box-shadow:0 5px 25px #172d5912
+}
+.quizbox button{
+  display:block;width:100%;margin-top:12px;
+  padding:13px;border:1px solid #d8e1f1;
+  border-radius:9px;background:#f6f8ff;
+  text-align:left;cursor:pointer;font-size:15px
+}
+.quizbox button:hover{background:#e4f0ff}
+#result{margin-top:15px;font-weight:bold}
+footer{
+  background:#101e42;color:white;
+  text-align:center;padding:30px 15px
+}
+footer p{color:#c4d2ed;font-size:13px;margin-top:7px}
+@media(max-width:600px){
+ header{justify-content:center;text-align:center}
+ nav{justify-content:center;gap:13px}
+ .hero{padding:55px 5%}
+ .stats{grid-template-columns:1fr}
+ section{padding:42px 5%}
 }
 </style>
 </head>
 <body>
+
 <header>
-<h1>SWARAJ.COM</h1>
-<p>Learn Today. Lead Tomorrow.</p>
+  <div class="logo">SWARAJ.COM</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#courses">Courses</a>
+    <a href="#notes">Notes</a>
+    <a href="#quiz">Mock Test</a>
+    <a href="#about">About</a>
+  </nav>
 </header>
-<nav>
-<a href="#home">Home</a>
-<a href="#courses">Courses</a>
-<a href="#notes">Notes</a>
-<a href="#tests">Mock Tests</a>
-</nav>
+
 <div class="hero" id="home">
-<h1>Welcome to SWARAJ.COM</h1>
-<p>Your journey towards knowledge starts here.</p>
-<a class="btn" href="#courses">Explore Courses</a>
+  <h1>Learn Today.<br><span>Lead Tomorrow.</span></h1>
+  <p>Welcome to SWARAJ.COM — your learning destination for
+  Mathematics, Science, Technology and Exam Preparation.</p>
+  <a href="#courses" class="btn">Explore Courses →</a>
+  <div class="stats">
+    <div class="stat"><strong>01</strong><small>Learn Daily</small></div>
+    <div class="stat"><strong>∞</strong><small>Explore Knowledge</small></div>
+    <div class="stat"><strong>100%</strong><small>Learning Focus</small></div>
+  </div>
 </div>
+
 <section id="courses">
-<h2>Our Courses</h2>
-<div class="cards">
-<div class="card"><h3>Mathematics</h3><p>Learn Maths step by step.</p></div>
-<div class="card"><h3>Science</h3><p>Explore Science concepts.</p></div>
-<div class="card"><h3>Technology</h3><p>Discover AI and Technology.</p></div>
-</div>
+  <div class="heading">
+    <h2>Explore Our Courses</h2>
+    <p>Choose a subject and start learning.</p>
+  </div>
+  <input class="search" id="search" placeholder="Search courses... 🔍">
+  <div class="grid" id="courseGrid">
+    <div class="card course">
+      <div class="icon">📐</div>
+      <h3>Mathematics</h3>
+      <p>Build strong concepts and improve problem-solving skills.</p>
+      <span class="tag">Class 11 & 12</span>
+    </div>
+    <div class="card course">
+      <div class="icon">⚛️</div>
+      <h3>Physics</h3>
+      <p>Understand motion, energy, electricity and more.</p>
+      <span class="tag">Science</span>
+    </div>
+    <div class="card course">
+      <div class="icon">🧪</div>
+      <h3>Chemistry</h3>
+      <p>Explore organic, inorganic and physical chemistry.</p>
+      <span class="tag">Science</span>
+    </div>
+    <div class="card course">
+      <div class="icon">🎯</div>
+      <h3>Entrance Preparation</h3>
+      <p>Prepare for MHT-CET and JEE with practice.</p>
+      <span class="tag">Exam Preparation</span>
+    </div>
+    <div class="card course">
+      <div class="icon">💻</div>
+      <h3>Technology</h3>
+      <p>Discover programming, computers and AI.</p>
+      <span class="tag">Technology</span>
+    </div>
+    <div class="card course">
+      <div class="icon">🤖</div>
+      <h3>Artificial Intelligence</h3>
+      <p>Explore the fundamentals of modern AI.</p>
+      <span class="tag">AI Learning</span>
+    </div>
+  </div>
+  <p id="noResults" style="display:none;text-align:center;margin-top:20px">No courses found.</p>
 </section>
-<section id="notes">
-<h2>Study Notes</h2>
-<p>Learning materials coming soon!</p>
+
+<section class="features" id="notes">
+  <div class="heading">
+    <h2>Study Resources</h2>
+    <p>Useful learning resources in one place.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">📚</div>
+      <h3>Study Notes</h3>
+      <p>Subject-wise notes and learning material.</p>
+      <span class="tag">Coming Soon</span>
+    </div>
+    <div class="card">
+      <div class="icon">📝</div>
+      <h3>Practice Questions</h3>
+      <p>Improve your understanding with practice.</p>
+      <span class="tag">Coming Soon</span>
+    </div>
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h3>AI Study Assistant</h3>
+      <p>Explore AI-powered learning support.</p>
+      <span class="tag">Coming Soon</span>
+    </div>
+  </div>
 </section>
-<section id="tests">
-<h2>Mock Tests</h2>
-<p>Practice tests coming soon!</p>
+
+<section id="quiz">
+  <div class="heading">
+    <h2>Try a Mini Mock Test</h2>
+    <p>Test your knowledge with a sample question.</p>
+  </div>
+  <div class="quizbox">
+    <h3>Question: What is the derivative of x²?</h3>
+    <button onclick="check(1)">A. x</button>
+    <button onclick="check(2)">B. 2x</button>
+    <button onclick="check(3)">C. x³</button>
+    <div id="result"></div>
+  </div>
 </section>
+
+<section id="about">
+  <div class="heading">
+    <h2>About SWARAJ.COM</h2>
+    <p>A student-focused educational platform built to make learning simple, accessible and interesting.</p>
+  </div>
+</section>
+
 <footer>
-<p>© 2026 SWARAJ.COM | All Rights Reserved</p>
+  <h2>SWARAJ.COM</h2>
+  <p>Learn Today. Lead Tomorrow.</p>
+  <p>© 2026 SWARAJ.COM. All Rights Reserved.</p>
 </footer>
+
+<script>
+document.getElementById("search").addEventListener("input",function(){
+  let value=this.value.toLowerCase();
+  let cards=document.querySelectorAll(".course");
+  let count=0;
+  cards.forEach(card=>{
+    let show=card.innerText.toLowerCase().includes(value);
+    card.style.display=show?"block":"none";
+    if(show) count++;
+  });
+  document.getElementById("noResults").style.display=count?"none":"block";
+});
+function check(answer){
+  let result=document.getElementById("result");
+  if(answer===2){
+    result.textContent="Correct! Well done. 🎉";
+    result.style.color="green";
+  }else{
+    result.textContent="Not quite. Correct answer: B. 2x";
+    result.style.color="#d14b35";
+  }
+}
+</script>
 </body>
 </html>
