@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SWARAJ.COM - Online learning platform for students from Class 1 to 12.">
+  <title>SWARAJ.COM | Learn Without Limits</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="navbar">
+  <a class="logo" href="index.html">SWARAJ<span>.COM</span></a>
+
+  <nav id="navMenu">
+    <a href="index.html" data-en="Home" data-hi="होम">Home</a>
+    <a href="courses.html" data-en="Courses" data-hi="कोर्स">Courses</a>
+    <a href="#features" data-en="Features" data-hi="विशेषताएँ">Features</a>
+    <a href="#about" data-en="About" data-hi="हमारे बारे में">About</a>
+  </nav>
+
+  <div class="nav-actions">
+    <button class="lang-btn" id="langBtn">हिंदी</button>
+    <a href="courses.html" class="nav-cta" data-en="Start Learning" data-hi="पढ़ना शुरू करें">Start Learning</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <span class="eyebrow" data-en="YOUR FUTURE STARTS HERE" data-hi="आपका भविष्य यहाँ से शुरू होता है">YOUR FUTURE STARTS HERE</span>
+
+      <h1 data-en="Learn Today.<br>Lead Tomorrow." data-hi="आज सीखें।<br>कल आगे बढ़ें।">
+        Learn Today.<br>Lead Tomorrow.
+      </h1>
+
+      <p data-en="Discover new knowledge, explore exciting subjects and achieve your dreams with SWARAJ.COM."
+         data-hi="नई जानकारी सीखें, रोचक विषयों को जानें और SWARAJ.COM के साथ अपने सपनों को पूरा करें।">
+        Discover new knowledge, explore exciting subjects and achieve your dreams with SWARAJ.COM.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="courses.html" class="primary-btn" data-en="Explore Courses →" data-hi="कोर्स देखें →">Explore Courses →</a>
+        <a href="#features" class="secondary-btn" data-en="Discover More" data-hi="और जानें">Discover More</a>
+      </div>
+
+      <div class="hero-stats">
+        <div><strong>1–12</strong><span data-en="School Classes" data-hi="स्कूल कक्षाएँ">School Classes</span></div>
+        <div><strong>2</strong><span data-en="Languages" data-hi="भाषाएँ">Languages</span></div>
+        <div><strong>∞</strong><span data-en="Learning Possibilities" data-hi="सीखने के अवसर">Learning Possibilities</span></div>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="art-circle">
+        <div class="book-icon">📚</div>
+        <div class="floating-card card-one">📖 Learn</div>
+        <div class="floating-card card-two">⭐ Grow</div>
+        <div class="floating-card card-three">🎓 Achieve</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="classes section" id="classes">
+    <div class="section-heading">
+      <span class="eyebrow" data-en="FIND YOUR CLASS" data-hi="अपनी कक्षा चुनें">FIND YOUR CLASS</span>
+      <h2 data-en="Choose Your Learning Journey" data-hi="अपनी पढ़ाई का सफर चुनें">Choose Your Learning Journey</h2>
+      <p data-en="Select your class and discover learning resources."
+         data-hi="अपनी कक्षा चुनें और पढ़ाई के संसाधन खोजें।">
+        Select your class and discover learning resources.
+      </p>
+    </div>
+
+    <div class="class-grid" id="classGrid"></div>
+  </section>
+
+  <section class="features section" id="features">
+    <div class="section-heading">
+      <span class="eyebrow" data-en="WHY SWARAJ.COM?" data-hi="SWARAJ.COM क्यों?">WHY SWARAJ.COM?</span>
+      <h2 data-en="Everything You Need to Learn" data-hi="पढ़ाई के लिए सब कुछ">Everything You Need to Learn</h2>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-card">
+        <div class="feature-icon purple">📚</div>
+        <h3 data-en="Quality Courses" data-hi="बेहतरीन कोर्स">Quality Courses</h3>
+        <p data-en="Explore subjects and lessons for your class."
+           data-hi="अपनी कक्षा के विषय और पाठ पढ़ें।">Explore subjects and lessons for your class.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon orange">📝</div>
+        <h3 data-en="Study Notes" data-hi="स्टडी नोट्स">Study Notes</h3>
+        <p data-en="Keep your study material organized in one place."
+           data-hi="अपने पढ़ाई के नोट्स एक जगह रखें।">Keep your study material organized in one place.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon green">🎯</div>
+        <h3 data-en="Practice Tests" data-hi="प्रैक्टिस टेस्ट">Practice Tests</h3>
+        <p data-en="Practice questions and improve your knowledge."
+           data-hi="सवाल हल करें और अपना ज्ञान बढ़ाएँ।">Practice questions and improve your knowledge.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon pink">🌐</div>
+        <h3 data-en="Two Languages" data-hi="दो भाषाएँ">Two Languages</h3>
+        <p data-en="Learn with English and Hindi support."
+           data-hi="अंग्रेज़ी और हिंदी में पढ़ाई करें।">Learn with English and Hindi support.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="about section" id="about">
+    <div>
+      <span class="eyebrow" data-en="OUR MISSION" data-hi="हमारा उद्देश्य">OUR MISSION</span>
+      <h2 data-en="Education for Everyone." data-hi="सबके लिए शिक्षा।">Education for Everyone.</h2>
+      <p data-en="SWARAJ.COM aims to make learning accessible, engaging and enjoyable for every student."
+         data-hi="SWARAJ.COM का उद्देश्य हर विद्यार्थी के लिए पढ़ाई को आसान, रोचक और सुलभ बनाना है।">
+        SWARAJ.COM aims to make learning accessible, engaging and enjoyable for every student.
+      </p>
+    </div>
+    <div class="about-emoji">🚀</div>
+  </section>
+</main>
+
+<footer>
+  <a class="logo" href="index.html">SWARAJ<span>.COM</span></a>
+  <p data-en="Learn • Practice • Succeed" data-hi="सीखें • अभ्यास करें • सफल बनें">Learn • Practice • Succeed</p>
+  <small>© <span id="year"></span> SWARAJ.COM. All rights reserved.</small>
+</footer>
+
+</body>
+</html>
