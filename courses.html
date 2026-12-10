@@ -1,192 +1,54 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SWARAJ.COM - Courses</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#172554}
-header{background:#123b80;color:white;padding:22px 16px;text-align:center}
-header h1{margin:0}
-nav{background:white;padding:14px;text-align:center}
-nav a{color:#16469a;text-decoration:none;font-weight:bold;margin:0 12px}
-main{max-width:950px;margin:25px auto;padding:0 15px}
-.panel{background:white;padding:20px;border-radius:14px;margin-bottom:20px;box-shadow:0 3px 12px #00000010}
-select,button{padding:12px;border-radius:8px;border:1px solid #ccd5e5;font-size:15px}
-button{background:#1555ad;color:white;border:0;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:white;padding:18px;border-radius:12px;border:1px solid #dce5f3}
-.card h3{margin-top:0;color:#16469a}
-.small{color:#52627c;font-size:14px}
-footer{text-align:center;padding:20px;color:#65738a}
-</style>
-</head>
-<body>
-
-<header>
-<h1>SWARAJ.COM</h1>
-<p>Learn • Practice • Succeed</p>
-</header>
-
-<nav>
-<a href="index.html">Dashboard</a>
-<a href="courses.html">Courses</a>
-</nav>
-
-<main>
-<section class="panel">
-<h2>Explore Courses</h2>
-<p>Select your class to explore available courses.</p>
-<select id="classFilter" onchange="filterCourses()">
-<option value="all">All Classes</option>
-<option value="10th">10th</option>
-<option value="11th">11th</option>
-<option value="12th">12th</option>
-<option value="college">College</option>
-</select>
-</section>
-
-<section class="panel">
-<h2>Available Courses</h2>
-<div class="grid" id="courseList">
-
-<div class="card" data-class="10th">
-<h3>10th Mathematics</h3>
-<p class="small">Class 10 • Mathematics</p>
-<p>Build your foundation in Mathematics.</p>
-</div>
-
-<div class="card" data-class="10th">
-<h3>10th Science</h3>
-<p class="small">Class 10 • Science</p>
-<p>Learn important Science concepts.</p>
-</div>
-
-<div class="card" data-class="11th">
-<h3>11th Science PCM</h3>
-<p class="small">Class 11 • Physics, Chemistry, Maths</p>
-<p>Start learning your Science subjects.</p>
-</div>
-
-<div class="card" data-class="12th">
-<h3>12th Science PCM</h3>
-<p class="small">Class 12 • Physics, Chemistry, Maths</p>
-<p>Prepare for board and entrance exams.</p>
-</div>
-
-<div class="card" data-class="college">
-<h3>College Mathematics</h3>
-<p class="small">College • Mathematics</p>
-<p>Explore higher-level Mathematics.</p>
-</div>
-
-<div class="card" data-class="college">
-<h3>College Programming</h3>
-<p class="small">College • Computer Science</p>
-<p>Learn programming fundamentals.</p>
-</div>
-
-</div>
-</section>
-
-<section class="panel">
-<h2>Notes PDF</h2>
-<p>Class-wise notes will be added here.</p>
-<p class="small">PDF download links will become available after notes are uploaded.</p>
-</section>
-
-
-<section class="panel">
-<h2>Mock Test - Set 1</h2>
-<p class="small">Answer all 5 questions and submit your test.</p>
-
-<p><b>Q1. What is 12 × 8?</b></p>
-<label><input type="radio" name="q1" value="96"> 96</label><br>
-<label><input type="radio" name="q1" value="88"> 88</label><br>
-<label><input type="radio" name="q1" value="108"> 108</label>
-
-<p><b>Q2. What is the square of 9?</b></p>
-<label><input type="radio" name="q2" value="81"> 81</label><br>
-<label><input type="radio" name="q2" value="72"> 72</label><br>
-<label><input type="radio" name="q2" value="99"> 99</label>
-
-<p><b>Q3. Which planet is known as the Red Planet?</b></p>
-<label><input type="radio" name="q3" value="Mars"> Mars</label><br>
-<label><input type="radio" name="q3" value="Venus"> Venus</label><br>
-<label><input type="radio" name="q3" value="Jupiter"> Jupiter</label>
-
-<p><b>Q4. What is the chemical formula of water?</b></p>
-<label><input type="radio" name="q4" value="H2O"> H2O</label><br>
-<label><input type="radio" name="q4" value="CO2"> CO2</label><br>
-<label><input type="radio" name="q4" value="O2"> O2</label>
-
-<p><b>Q5. What is 15 + 25?</b></p>
-<label><input type="radio" name="q5" value="40"> 40</label><br>
-<label><input type="radio" name="q5" value="35"> 35</label><br>
-<label><input type="radio" name="q5" value="45"> 45</label><br><br>
-
-<button type="button" onclick="submitMockTest()">Submit Test</button>
-<p id="mockResult"></p>
-</section>
-
-</main>
-
-<footer>© 2026 SWARAJ.COM | Education for Everyone</footer>
-
-<script>
 function filterCourses(){
- const selected=document.getElementById("classFilter").value;
- document.querySelectorAll(".card").forEach(card=>{
-  card.style.display=(selected==="all" || card.dataset.class===selected)?"block":"none";
- });
+  const selected = document.getElementById("classFilter").value;
+
+  document.querySelectorAll("#courseList .card").forEach(card => {
+    card.style.display =
+      selected === "all" || card.dataset.class === selected
+      ? "block"
+      : "none";
+  });
 }
+
 function submitMockTest(){
- const answers = {
-  q1:"96",
-  q2:"81",
-  q3:"Mars",
-  q4:"H2O",
-  q5:"40"
- };
+  const correctAnswers = {
+    q1: "96",
+    q2: "81",
+    q3: "Mars",
+    q4: "H2O",
+    q5: "40"
+  };
 
- let score = 0;
- let attempted = 0;
+  let score = 0;
+  let attempted = 0;
 
- for(let q in answers){
-  const selected = document.querySelector(
-   'input[name="'+q+'"]:checked'
-  );
+  for (const question in correctAnswers) {
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
 
-  if(selected){
-   attempted++;
-   if(selected.value === answers[q]){
-    score++;
-   }
+    if (selected) {
+      attempted++;
+
+      if (selected.value === correctAnswers[question]) {
+        score++;
+      }
+    }
   }
- }
 
- const result = document.getElementById("mockResult");
+  const result = document.getElementById("mockResult");
 
- if(attempted < 5){
-  result.textContent = "Please answer all 5 questions first.";
-  return;
- }
+  if (!result) {
+    alert("Mock Test result section not found!");
+    return;
+  }
 
- result.textContent = "Your Score: " + score + "/5";
+  if (attempted < 5) {
+    result.textContent =
+      "Please answer all 5 questions. Attempted: " + attempted + "/5";
+    return;
+  }
+
+  result.textContent =
+    "Your Final Score: " + score + "/5. Great effort!";
 }
-
- const answer=document.querySelector('input[name="answer"]:checked');
- const result=document.getElementById("result");
- if(!answer){
-  result.textContent="Please select an answer.";
- }else if(answer.value==="96"){
-  result.textContent="Correct! Well done.";
- }else{
-  result.textContent="Not quite. Try again!";
- }
-}
-</script>
-</body>
-</html>
