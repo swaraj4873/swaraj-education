@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration | SWARAJ.COM</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#e9e4ff,#ffeaf2);
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:25px;
+}
+.card{
+ background:white;
+ width:100%;
+ max-width:500px;
+ padding:32px;
+ border-radius:22px;
+ box-shadow:0 15px 45px #51408020;
+}
+.logo{
+ text-align:center;
+ font-size:30px;
+ font-weight:900;
+ color:#7655ed;
+}
+.logo span{color:#ff6699}
+.subtitle{
+ text-align:center;
+ color:#888;
+ margin:10px 0 25px;
+}
+h2{margin-bottom:8px;color:#29263d}
+.desc{color:#888;font-size:14px;margin-bottom:20px}
+label{
+ display:block;
+ font-weight:bold;
+ font-size:13px;
+ margin:14px 0 7px;
+}
+input,select{
+ width:100%;
+ padding:13px;
+ border:1px solid #ddd;
+ border-radius:10px;
+ outline:none;
+ font-size:14px;
+}
+input:focus,select:focus{border-color:#7655ed}
+.password-box{position:relative}
+.password-box input{padding-right:65px}
+.show{
+ position:absolute;
+ right:12px;
+ top:13px;
+ border:0;
+ background:none;
+ color:#7655ed;
+ font-weight:bold;
+ cursor:pointer;
+}
+.submit{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:11px;
+ background:#7655ed;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ margin-top:23px;
+ cursor:pointer;
+}
+.submit:hover{background:#6040d5}
+.message{
+ margin-top:15px;
+ font-size:14px;
+ line-height:1.5;
+ text-align:center;
+}
+.login{text-align:center;margin-top:20px;font-size:14px}
+.login a{color:#7655ed;font-weight:bold}
+.note{font-size:11px;color:#888;margin-top:15px;text-align:center}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+<div class="logo">SWARAJ<span>.COM</span></div>
+<p class="subtitle">Your Learning Journey Starts Here 🎓</p>
+
+<h2>Student Registration</h2>
+<p class="desc">Create your student account.</p>
+
+<form id="registerForm">
+
+<label>Full Name</label>
+<input type="text" id="name" placeholder="Enter your full name" maxlength="80" required>
+
+<label>Email Address</label>
+<input type="email" id="email" placeholder="Enter your email" required>
+
+<label>Mobile Number</label>
+<input type="tel" id="mobile" placeholder="Enter 10-digit mobile number" pattern="[6-9][0-9]{9}" maxlength="10" required>
+
+<label>Select Your Class</label>
+<select id="studentClass" required>
+<option value="">Choose Class</option>
+<option>Class 1</option>
+<option>Class 2</option>
+<option>Class 3</option>
+<option>Class 4</option>
+<option>Class 5</option>
+<option>Class 6</option>
+<option>Class 7</option>
+<option>Class 8</option>
+<option>Class 9</option>
+<option>Class 10</option>
+<option>Class 11</option>
+<option>Class 12</option>
+</select>
+
+<label>Create Password</label>
+<div class="password-box">
+<input type="password" id="password" minlength="10" placeholder="Create strong password" required>
+<button type="button" class="show" onclick="togglePassword('password',this)">Show</button>
+</div>
+
+<label>Confirm Password</label>
+<div class="password-box">
+<input type="password" id="confirm" placeholder="Confirm your password" required>
+<button type="button" class="show" onclick="togglePassword('confirm',this)">Show</button>
+</div>
+
+<button class="submit" type="submit">Create Student Account →</button>
+
+<p class="message" id="message" role="status" aria-live="polite"></p>
+</form>
+
+<div class="login">
+Already have an account?
+<a href="login.html">Login Here</a>
+</div>
+
+<p class="note">
+SWARAJ.COM | Student Education Portal
+</p>
+
+</div>
+
+<script>
+function togglePassword(id,button){
+ const field=document.getElementById(id);
+ if(field.type==="password"){
+  field.type="text";
+  button.textContent="Hide";
+ }else{
+  field.type="password";
+  button.textContent="Show";
+ }
+}
+
+document.getElementById("registerForm")
+.addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ const name=document.getElementById("name").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const mobile=document.getElementById("mobile").value;
+ const studentClass=document.getElementById("studentClass").value;
+ const password=document.getElementById("password").value;
+ const confirm=document.getElementById("confirm").value;
+ const message=document.getElementById("message");
+
+ message.style.color="#d33";
+
+ if(!name){
+  message.textContent="Please enter your name.";
+  return;
+ }
+
+ if(!/^[6-9][0-9]{9}$/.test(mobile)){
+  message.textContent="Enter a valid 10-digit mobile number.";
+  return;
+ }
+
+ if(password.length<10 ||
+    !/[A-Z]/.test(password) ||
+    !/[a-z]/.test(password) ||
+    !/[0-9]/.test(password)){
+  message.textContent="Password needs 10 characters, uppercase, lowercase and a number.";
+  return;
+ }
+
+ if(password!==confirm){
+  message.textContent="Passwords do not match!";
+  return;
+ }
+
+ message.style.color="#15945c";
+ message.textContent="Form validated successfully! Backend connection is required to create your account.";
+
+});
+</script>
+</body>
+</html>
