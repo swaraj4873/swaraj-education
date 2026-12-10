@@ -91,11 +91,72 @@ footer{text-align:center;padding:20px;color:#65738a}
 </div>
 </section>
 
-<section class="panel">
-<h2>Notes PDF</h2>
-<p>Class-wise notes will be added here.</p>
-<p class="small">PDF download links will become available after notes are uploaded.</p>
+
+<section class="panel" id="handwritten-notes">
+<h2>✍️ Handwritten Notes</h2>
+<p>Class 11th and 12th PCM handwritten study notes.</p>
+
+<div style="margin:15px 0">
+<label for="notesClass"><b>Select Class:</b></label><br><br>
+<select id="notesClass" onchange="filterNotes()">
+<option value="all">All Classes</option>
+<option value="11th">Class 11th</option>
+<option value="12th">Class 12th</option>
+</select>
+</div>
+
+<div class="grid" id="notesGrid">
+
+<div class="card" data-class="11th">
+<h3>📘 Physics - Class 11th</h3>
+<p>Chapter-wise handwritten notes</p>
+<p class="small">PDF notes coming soon</p>
+</div>
+
+<div class="card" data-class="11th">
+<h3>🧪 Chemistry - Class 11th</h3>
+<p>Chapter-wise handwritten notes</p>
+<p class="small">PDF notes coming soon</p>
+</div>
+
+<div class="card" data-class="11th">
+<h3>📐 Mathematics - Class 11th</h3>
+<p>Chapter-wise handwritten notes</p>
+<p class="small">PDF notes coming soon</p>
+</div>
+
+<div class="card" data-class="12th">
+<h3>📘 Physics - Class 12th</h3>
+<p>Chapter-wise handwritten notes</p>
+<p class="small">PDF notes coming soon</p>
+</div>
+
+<div class="card" data-class="12th">
+<h3>🧪 Chemistry - Class 12th</h3>
+<p>Chapter-wise handwritten notes</p>
+<p class="small">PDF notes coming soon</p>
+</div>
+
+<div class="card" data-class="12th">
+<h3>📐 Mathematics - Class 12th</h3>
+<p>Chapter-wise handwritten notes</p>
+<p class="small">PDF notes coming soon</p>
+</div>
+
+</div>
 </section>
+
+<script>
+function filterNotes(){
+ const selected=document.getElementById("notesClass").value;
+ document.querySelectorAll("#notesGrid .card").forEach(card=>{
+  card.style.display=
+  (selected==="all" || card.dataset.class===selected)
+  ? "block":"none";
+ });
+}
+</script>
+
 
 <section class="panel">
 <h2>Mock Test</h2>
