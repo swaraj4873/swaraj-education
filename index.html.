@@ -2,136 +2,569 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="SWARAJ.COM - Online learning platform for students from Class 1 to 12.">
-  <title>SWARAJ.COM | Learn Without Limits</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7655ed">
+<meta name="description" content="SWARAJ.COM - A colourful online learning platform for Classes 1 to 12.">
+<title>SWARAJ.COM | Smart Learning</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --purple:#7655ed;
+  --pink:#ff6699;
+  --blue:#3995f6;
+  --orange:#ffae55;
+  --green:#29b987;
+  --dark:#25243a;
+  --muted:#77778d;
+  --bg:#faf9ff;
+  --white:#fff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--dark)}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
+
+/* NAVBAR */
+header{
+ position:sticky;top:0;z-index:1000;
+ background:#ffffffed;backdrop-filter:blur(15px);
+ border-bottom:1px solid #eee;
+}
+.nav{
+ min-height:75px;display:flex;align-items:center;
+ justify-content:space-between;gap:20px;
+}
+.logo{font-size:26px;font-weight:900;color:var(--purple)}
+.logo span{color:var(--pink)}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a{font-weight:800;font-size:14px}
+.nav-links a:hover{color:var(--purple)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.lang{
+ border:0;border-radius:10px;padding:10px 14px;
+ background:#f0ebff;color:var(--purple);font-weight:900;
+}
+.btn{
+ display:inline-block;padding:12px 21px;border-radius:12px;
+ background:var(--purple);color:white;font-weight:900;
+ border:0;transition:.2s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px #7655ed35}
+.menu{display:none;border:0;background:none;font-size:27px}
+
+/* HERO */
+.hero{
+ background:linear-gradient(125deg,#eeeaff,#fff0f5 55%,#fff6e9);
+ padding:85px 0 75px;overflow:hidden;
+}
+.hero-layout{
+ display:grid;grid-template-columns:1.1fr .9fr;
+ align-items:center;gap:55px;
+}
+.tag{
+ display:inline-block;background:#e5ddff;color:var(--purple);
+ padding:8px 15px;border-radius:30px;
+ font-size:12px;font-weight:900;letter-spacing:1px;
+}
+.hero h1{
+ font-size:clamp(42px,6vw,70px);
+ line-height:1.12;font-weight:900;margin:23px 0;
+}
+.gradient{
+ background:linear-gradient(90deg,#7655ed,#ff6699);
+ background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);font-size:17px;line-height:1.8;max-width:520px}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn-light{
+ background:white;color:var(--purple);border:1px solid #e5ddff;
+ padding:12px 21px;border-radius:12px;font-weight:900;
+}
+.hero-stats{display:flex;gap:30px;margin-top:40px;flex-wrap:wrap}
+.stat strong{display:block;color:var(--purple);font-size:25px}
+.stat span{font-size:12px;color:var(--muted);font-weight:800}
+.hero-art{display:flex;justify-content:center;align-items:center}
+.art{
+ width:320px;height:320px;border-radius:50%;
+ background:linear-gradient(145deg,#b9a7ff,#ffb6d0);
+ display:grid;place-items:center;position:relative;
+ box-shadow:0 25px 65px #7655ed25;
+ animation:float 4s ease-in-out infinite;
+}
+.art-main{font-size:115px}
+.float{
+ position:absolute;background:white;padding:12px 18px;
+ border-radius:14px;font-weight:900;
+ box-shadow:0 10px 30px #25243a18;
+}
+.f1{top:25px;left:-35px}
+.f2{right:-35px;top:125px}
+.f3{bottom:20px;left:10px}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* GENERAL */
+section{padding:80px 0}
+.heading{text-align:center;margin-bottom:42px}
+.heading small{color:var(--purple);font-weight:900;letter-spacing:2px}
+.heading h2{font-size:clamp(27px,4vw,40px);margin:10px 0;font-weight:900}
+.heading p{color:var(--muted)}
+
+/* SEARCH */
+.search-area{
+ background:white;padding:25px;border-radius:20px;
+ box-shadow:0 10px 35px #25243a0b;margin-top:-25px;
+ position:relative;z-index:2;
+}
+.search-box{
+ display:flex;gap:12px;max-width:650px;margin:auto;
+}
+.search-box input{
+ flex:1;min-width:0;padding:15px 18px;
+ border:1px solid #e6e2f4;border-radius:12px;outline:none;
+}
+.search-box input:focus{border-color:var(--purple)}
+
+/* CLASS CARDS */
+.class-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+}
+.class-card{
+ border:1px solid #eeeaf8;border-radius:19px;
+ padding:24px 15px;text-align:center;
+ transition:.25s;cursor:pointer;background:white;
+}
+.class-card:hover{
+ transform:translateY(-7px);
+ box-shadow:0 15px 35px #7655ed18;
+}
+.class-card .emoji{font-size:38px}
+.class-card h3{font-size:19px;margin:10px 0 5px}
+.class-card p{font-size:12px;color:var(--muted)}
+.class-card a{color:var(--purple);font-size:13px;font-weight:900}
+
+/* FEATURES */
+.features-section{background:#f0edff}
+.feature-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+}
+.feature{
+ background:white;padding:26px;border-radius:18px;
+ transition:.2s;
+}
+.feature:hover{transform:translateY(-6px)}
+.feature-icon{
+ width:55px;height:55px;display:grid;place-items:center;
+ border-radius:15px;font-size:27px;
+}
+.feature h3{margin:16px 0 8px}
+.feature p{color:var(--muted);font-size:14px;line-height:1.7}
+.c1{background:#eee8ff}
+.c2{background:#fff0dd}
+.c3{background:#e2f9ed}
+.c4{background:#ffe8f0}
+
+/* COURSE */
+.course-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.course{
+ background:white;border:1px solid #eee;border-radius:18px;
+ padding:25px;transition:.2s;
+}
+.course:hover{transform:translateY(-5px);box-shadow:0 12px 30px #7655ed15}
+.course-icon{font-size:35px}
+.course h3{margin:12px 0 7px}
+.course p{color:var(--muted);font-size:14px;line-height:1.7}
+.course a{display:inline-block;margin-top:15px;color:var(--purple);font-weight:900}
+
+/* ABOUT */
+.about{
+ display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:40px;
+ background:linear-gradient(120deg,#fff0f5,#f1edff);
+ border-radius:25px;padding:45px;
+}
+.about h2{font-size:38px;margin:15px 0}
+.about p{color:var(--muted);line-height:1.9}
+.about-art{text-align:center;font-size:125px}
+.check{margin-top:15px;font-weight:800;line-height:2}
+
+/* CTA */
+.cta{
+ background:linear-gradient(110deg,#7655ed,#a35ce8);
+ color:white;text-align:center;border-radius:25px;
+ padding:55px 25px;
+}
+.cta h2{font-size:35px;margin-bottom:12px}
+.cta p{color:#eee5ff;margin-bottom:23px}
+.cta .btn{background:white;color:var(--purple)}
+
+/* FOOTER */
+footer{background:#222238;color:white;padding:50px 0 20px}
+.footer-grid{
+ display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px;
+}
+footer .logo{color:white}
+footer p{color:#c7c5dc;line-height:1.8;margin-top:12px}
+footer h3{margin-bottom:15px}
+footer ul{list-style:none}
+footer li{margin:10px 0;color:#c7c5dc;font-size:14px}
+footer a:hover{color:#ff9ec1}
+.copyright{
+ text-align:center;border-top:1px solid #414157;
+ margin-top:35px;padding-top:20px;color:#aaa9bd;font-size:13px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+ .hero-layout{grid-template-columns:1fr;text-align:center}
+ .hero p{margin:auto}
+ .hero-buttons,.hero-stats{justify-content:center}
+ .class-grid,.feature-grid{grid-template-columns:repeat(2,1fr)}
+ .course-grid{grid-template-columns:repeat(2,1fr)}
+ .hero-art{margin-top:30px}
+}
+@media(max-width:650px){
+ .nav-links{
+ display:none;position:absolute;top:75px;left:0;width:100%;
+ background:white;padding:22px;flex-direction:column;
+ box-shadow:0 10px 20px #2222;
+ }
+ .nav-links.open{display:flex}
+ .menu{display:block}
+ .nav .btn{display:none}
+ .hero{padding:60px 0}
+ .art{width:230px;height:230px}
+ .art-main{font-size:80px}
+ .float{font-size:12px;padding:9px 12px}
+ .f2{right:-20px}
+ .class-grid,.feature-grid,.course-grid{grid-template-columns:repeat(2,1fr)}
+ .about{grid-template-columns:1fr;text-align:center;padding:28px}
+ .about h2{font-size:29px}
+ .about-art{font-size:85px}
+ .footer-grid{grid-template-columns:1fr 1fr}
+ .footer-grid>div:first-child{grid-column:1/-1}
+}
+@media(max-width:380px){
+ .class-grid,.feature-grid,.course-grid{grid-template-columns:1fr}
+ .logo{font-size:21px}
+ .search-box{flex-direction:column}
+}
+</style>
 </head>
+
 <body>
 
-<header class="navbar">
-  <a class="logo" href="index.html">SWARAJ<span>.COM</span></a>
+<header>
+ <div class="container nav">
+  <a href="#" class="logo">SWARAJ<span>.COM</span></a>
 
-  <nav id="navMenu">
-    <a href="index.html" data-en="Home" data-hi="होम">Home</a>
-    <a href="courses.html" data-en="Courses" data-hi="कोर्स">Courses</a>
-    <a href="#features" data-en="Features" data-hi="विशेषताएँ">Features</a>
-    <a href="#about" data-en="About" data-hi="हमारे बारे में">About</a>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home" data-en="Home" data-hi="होम">Home</a>
+   <a href="#classes" data-en="Classes" data-hi="कक्षाएँ">Classes</a>
+   <a href="#courses" data-en="Courses" data-hi="कोर्स">Courses</a>
+   <a href="#features" data-en="Features" data-hi="विशेषताएँ">Features</a>
+   <a href="#about" data-en="About" data-hi="हमारे बारे में">About</a>
   </nav>
 
   <div class="nav-actions">
-    <button class="lang-btn" id="langBtn">हिंदी</button>
-    <a href="courses.html" class="nav-cta" data-en="Start Learning" data-hi="पढ़ना शुरू करें">Start Learning</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+   <button class="lang" id="languageBtn">हिंदी</button>
+   <a href="#classes" class="btn" data-en="Start Learning" data-hi="पढ़ना शुरू करें">Start Learning</a>
+   <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
   </div>
+ </div>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="hero-content">
-      <span class="eyebrow" data-en="YOUR FUTURE STARTS HERE" data-hi="आपका भविष्य यहाँ से शुरू होता है">YOUR FUTURE STARTS HERE</span>
 
-      <h1 data-en="Learn Today.<br>Lead Tomorrow." data-hi="आज सीखें।<br>कल आगे बढ़ें।">
-        Learn Today.<br>Lead Tomorrow.
-      </h1>
+<section class="hero" id="home">
+ <div class="container hero-layout">
+  <div>
+   <span class="tag" data-en="WELCOME TO YOUR LEARNING WORLD" data-hi="आपकी पढ़ाई की दुनिया में स्वागत है">WELCOME TO YOUR LEARNING WORLD</span>
 
-      <p data-en="Discover new knowledge, explore exciting subjects and achieve your dreams with SWARAJ.COM."
-         data-hi="नई जानकारी सीखें, रोचक विषयों को जानें और SWARAJ.COM के साथ अपने सपनों को पूरा करें।">
-        Discover new knowledge, explore exciting subjects and achieve your dreams with SWARAJ.COM.
-      </p>
+   <h1 data-en="Learn Today.<br><span class='gradient'>Shine Tomorrow.</span>" data-hi="आज सीखें।<br><span class='gradient'>कल चमकें।</span>">
+    Learn Today.<br><span class="gradient">Shine Tomorrow.</span>
+   </h1>
 
-      <div class="hero-buttons">
-        <a href="courses.html" class="primary-btn" data-en="Explore Courses →" data-hi="कोर्स देखें →">Explore Courses →</a>
-        <a href="#features" class="secondary-btn" data-en="Discover More" data-hi="और जानें">Discover More</a>
-      </div>
+   <p data-en="Explore knowledge, build confidence and achieve your dreams. Your learning journey starts here!"
+      data-hi="ज्ञान प्राप्त करें, आत्मविश्वास बढ़ाएँ और अपने सपने पूरे करें। आपकी पढ़ाई का सफर यहाँ से शुरू होता है!">
+    Explore knowledge, build confidence and achieve your dreams. Your learning journey starts here!
+   </p>
 
-      <div class="hero-stats">
-        <div><strong>1–12</strong><span data-en="School Classes" data-hi="स्कूल कक्षाएँ">School Classes</span></div>
-        <div><strong>2</strong><span data-en="Languages" data-hi="भाषाएँ">Languages</span></div>
-        <div><strong>∞</strong><span data-en="Learning Possibilities" data-hi="सीखने के अवसर">Learning Possibilities</span></div>
-      </div>
+   <div class="hero-buttons">
+    <a href="#classes" class="btn" data-en="Explore Classes →" data-hi="कक्षाएँ देखें →">Explore Classes →</a>
+    <a href="#features" class="btn-light" data-en="Discover More" data-hi="और जानें">Discover More</a>
+   </div>
+
+   <div class="hero-stats">
+    <div class="stat"><strong>1–12</strong><span data-en="School Classes" data-hi="स्कूल कक्षाएँ">School Classes</span></div>
+    <div class="stat"><strong>2</strong><span data-en="Languages" data-hi="भाषाएँ">Languages</span></div>
+    <div class="stat"><strong>∞</strong><span data-en="Opportunities" data-hi="अवसर">Opportunities</span></div>
+   </div>
+  </div>
+
+  <div class="hero-art">
+   <div class="art">
+    <div class="art-main">📚</div>
+    <div class="float f1">📖 Learn</div>
+    <div class="float f2">⭐ Grow</div>
+    <div class="float f3">🎓 Achieve</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="container">
+ <div class="search-area">
+  <div class="search-box">
+   <input type="search" id="searchInput" placeholder="Search your class... / अपनी कक्षा खोजें">
+   <button class="btn" id="searchBtn">Search 🔍</button>
+  </div>
+ </div>
+</div>
+
+<section id="classes">
+ <div class="container">
+  <div class="heading">
+   <small data-en="CHOOSE YOUR CLASS" data-hi="अपनी कक्षा चुनें">CHOOSE YOUR CLASS</small>
+   <h2 data-en="Start Your Learning Journey" data-hi="अपनी पढ़ाई शुरू करें">Start Your Learning Journey</h2>
+   <p data-en="Choose from Class 1 to Class 12." data-hi="कक्षा 1 से कक्षा 12 तक चुनें।">Choose from Class 1 to Class 12.</p>
+  </div>
+  <div class="class-grid" id="classGrid"></div>
+ </div>
+</section>
+
+<section class="features-section" id="features">
+ <div class="container">
+  <div class="heading">
+   <small>WHY SWARAJ.COM?</small>
+   <h2 data-en="Everything for Better Learning" data-hi="बेहतर पढ़ाई के लिए सब कुछ">Everything for Better Learning</h2>
+   <p data-en="Your complete learning companion." data-hi="पढ़ाई का आपका साथी।">Your complete learning companion.</p>
+  </div>
+
+  <div class="feature-grid">
+   <div class="feature">
+    <div class="feature-icon c1">📚</div>
+    <h3 data-en="Online Courses" data-hi="ऑनलाइन कोर्स">Online Courses</h3>
+    <p data-en="Explore subjects and learning materials." data-hi="विषय और पढ़ाई की सामग्री देखें।">Explore subjects and learning materials.</p>
+   </div>
+   <div class="feature">
+    <div class="feature-icon c2">📝</div>
+    <h3 data-en="Study Notes" data-hi="स्टडी नोट्स">Study Notes</h3>
+    <p data-en="Find notes and useful study resources." data-hi="नोट्स और उपयोगी अध्ययन सामग्री पाएँ।">Find notes and useful study resources.</p>
+   </div>
+   <div class="feature">
+    <div class="feature-icon c3">🎯</div>
+    <h3 data-en="Mock Tests" data-hi="मॉक टेस्ट">Mock Tests</h3>
+    <p data-en="Practice questions and check your knowledge." data-hi="सवालों का अभ्यास करें और अपना ज्ञान जाँचें।">Practice questions and check your knowledge.</p>
+   </div>
+   <div class="feature">
+    <div class="feature-icon c4">🌐</div>
+    <h3 data-en="Bilingual Learning" data-hi="दो भाषाओं में पढ़ाई">Bilingual Learning</h3>
+    <p data-en="Explore the website in English and Hindi." data-hi="वेबसाइट अंग्रेज़ी और हिंदी में इस्तेमाल करें।">Explore the website in English and Hindi.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="courses">
+ <div class="container">
+  <div class="heading">
+   <small>LEARNING RESOURCES</small>
+   <h2 data-en="Explore Our Learning Areas" data-hi="हमारे अध्ययन क्षेत्र देखें">Explore Our Learning Areas</h2>
+  </div>
+
+  <div class="course-grid">
+   <article class="course">
+    <div class="course-icon">📐</div>
+    <h3 data-en="Mathematics" data-hi="गणित">Mathematics</h3>
+    <p data-en="Build problem-solving skills through mathematics." data-hi="गणित के माध्यम से समस्या हल करने का कौशल बढ़ाएँ।">Build problem-solving skills through mathematics.</p>
+    <a href="courses.html">Explore →</a>
+   </article>
+   <article class="course">
+    <div class="course-icon">🔬</div>
+    <h3 data-en="Science" data-hi="विज्ञान">Science</h3>
+    <p data-en="Discover the world of science and experiments." data-hi="विज्ञान और प्रयोगों की दुनिया जानें।">Discover the world of science and experiments.</p>
+    <a href="courses.html">Explore →</a>
+   </article>
+   <article class="course">
+    <div class="course-icon">💻</div>
+    <h3 data-en="Computer Studies" data-hi="कंप्यूटर अध्ययन">Computer Studies</h3>
+    <p data-en="Learn technology and digital skills." data-hi="तकनीक और डिजिटल कौशल सीखें।">Learn technology and digital skills.</p>
+    <a href="courses.html">Explore →</a>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="container">
+  <div class="about">
+   <div>
+    <span class="tag" data-en="OUR MISSION" data-hi="हमारा उद्देश्य">OUR MISSION</span>
+    <h2 data-en="Education for Everyone." data-hi="सबके लिए शिक्षा।">Education for Everyone.</h2>
+    <p data-en="SWARAJ.COM aims to make learning simple, accessible and enjoyable for every student. Explore, practice and keep growing."
+       data-hi="SWARAJ.COM का उद्देश्य हर विद्यार्थी के लिए पढ़ाई को सरल, सुलभ और रोचक बनाना है। सीखें, अभ्यास करें और आगे बढ़ें।">
+       SWARAJ.COM aims to make learning simple, accessible and enjoyable for every student. Explore, practice and keep growing.
+    </p>
+    <div class="check">
+     ✓ Easy learning<br>
+     ✓ Student-friendly design<br>
+     ✓ English and Hindi support
     </div>
+   </div>
+   <div class="about-art">🚀📖</div>
+  </div>
+ </div>
+</section>
 
-    <div class="hero-art">
-      <div class="art-circle">
-        <div class="book-icon">📚</div>
-        <div class="floating-card card-one">📖 Learn</div>
-        <div class="floating-card card-two">⭐ Grow</div>
-        <div class="floating-card card-three">🎓 Achieve</div>
-      </div>
-    </div>
-  </section>
+<section>
+ <div class="container">
+  <div class="cta">
+   <h2 data-en="Ready to Start Learning?" data-hi="क्या आप पढ़ाई शुरू करने के लिए तैयार हैं?">Ready to Start Learning?</h2>
+   <p data-en="Your next learning adventure is just one click away." data-hi="आपकी पढ़ाई का अगला सफर बस एक क्लिक दूर है।">Your next learning adventure is just one click away.</p>
+   <a href="#classes" class="btn" data-en="Choose Your Class →" data-hi="अपनी कक्षा चुनें →">Choose Your Class →</a>
+  </div>
+ </div>
+</section>
 
-  <section class="classes section" id="classes">
-    <div class="section-heading">
-      <span class="eyebrow" data-en="FIND YOUR CLASS" data-hi="अपनी कक्षा चुनें">FIND YOUR CLASS</span>
-      <h2 data-en="Choose Your Learning Journey" data-hi="अपनी पढ़ाई का सफर चुनें">Choose Your Learning Journey</h2>
-      <p data-en="Select your class and discover learning resources."
-         data-hi="अपनी कक्षा चुनें और पढ़ाई के संसाधन खोजें।">
-        Select your class and discover learning resources.
-      </p>
-    </div>
-
-    <div class="class-grid" id="classGrid"></div>
-  </section>
-
-  <section class="features section" id="features">
-    <div class="section-heading">
-      <span class="eyebrow" data-en="WHY SWARAJ.COM?" data-hi="SWARAJ.COM क्यों?">WHY SWARAJ.COM?</span>
-      <h2 data-en="Everything You Need to Learn" data-hi="पढ़ाई के लिए सब कुछ">Everything You Need to Learn</h2>
-    </div>
-
-    <div class="feature-grid">
-      <article class="feature-card">
-        <div class="feature-icon purple">📚</div>
-        <h3 data-en="Quality Courses" data-hi="बेहतरीन कोर्स">Quality Courses</h3>
-        <p data-en="Explore subjects and lessons for your class."
-           data-hi="अपनी कक्षा के विषय और पाठ पढ़ें।">Explore subjects and lessons for your class.</p>
-      </article>
-
-      <article class="feature-card">
-        <div class="feature-icon orange">📝</div>
-        <h3 data-en="Study Notes" data-hi="स्टडी नोट्स">Study Notes</h3>
-        <p data-en="Keep your study material organized in one place."
-           data-hi="अपने पढ़ाई के नोट्स एक जगह रखें।">Keep your study material organized in one place.</p>
-      </article>
-
-      <article class="feature-card">
-        <div class="feature-icon green">🎯</div>
-        <h3 data-en="Practice Tests" data-hi="प्रैक्टिस टेस्ट">Practice Tests</h3>
-        <p data-en="Practice questions and improve your knowledge."
-           data-hi="सवाल हल करें और अपना ज्ञान बढ़ाएँ।">Practice questions and improve your knowledge.</p>
-      </article>
-
-      <article class="feature-card">
-        <div class="feature-icon pink">🌐</div>
-        <h3 data-en="Two Languages" data-hi="दो भाषाएँ">Two Languages</h3>
-        <p data-en="Learn with English and Hindi support."
-           data-hi="अंग्रेज़ी और हिंदी में पढ़ाई करें।">Learn with English and Hindi support.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="about section" id="about">
-    <div>
-      <span class="eyebrow" data-en="OUR MISSION" data-hi="हमारा उद्देश्य">OUR MISSION</span>
-      <h2 data-en="Education for Everyone." data-hi="सबके लिए शिक्षा।">Education for Everyone.</h2>
-      <p data-en="SWARAJ.COM aims to make learning accessible, engaging and enjoyable for every student."
-         data-hi="SWARAJ.COM का उद्देश्य हर विद्यार्थी के लिए पढ़ाई को आसान, रोचक और सुलभ बनाना है।">
-        SWARAJ.COM aims to make learning accessible, engaging and enjoyable for every student.
-      </p>
-    </div>
-    <div class="about-emoji">🚀</div>
-  </section>
 </main>
 
 <footer>
-  <a class="logo" href="index.html">SWARAJ<span>.COM</span></a>
-  <p data-en="Learn • Practice • Succeed" data-hi="सीखें • अभ्यास करें • सफल बनें">Learn • Practice • Succeed</p>
-  <small>© <span id="year"></span> SWARAJ.COM. All rights reserved.</small>
+ <div class="container">
+  <div class="footer-grid">
+   <div>
+    <a href="#" class="logo">SWARAJ<span>.COM</span></a>
+    <p data-en="Learn, practice and achieve. Making education accessible for every student."
+       data-hi="सीखें, अभ्यास करें और सफल बनें। हर विद्यार्थी तक शिक्षा पहुँचाना हमारा उद्देश्य है।">
+       Learn, practice and achieve. Making education accessible for every student.
+    </p>
+   </div>
+   <div>
+    <h3 data-en="Quick Links" data-hi="महत्वपूर्ण लिंक">Quick Links</h3>
+    <ul>
+     <li><a href="#home">Home</a></li>
+     <li><a href="#classes">Classes</a></li>
+     <li><a href="#courses">Courses</a></li>
+     <li><a href="#about">About</a></li>
+    </ul>
+   </div>
+   <div>
+    <h3 data-en="Learning" data-hi="अध्ययन">Learning</h3>
+    <ul>
+     <li><a href="courses.html">All Courses</a></li>
+     <li><a href="courses.html">Study Material</a></li>
+     <li><a href="courses.html">Practice</a></li>
+    </ul>
+   </div>
+  </div>
+  <div class="copyright">
+   © <span id="year"></span> SWARAJ.COM | All Rights Reserved.
+  </div>
+ </div>
 </footer>
+
+<script>
+const classData = [
+ ["🌈","#fff0f4"],["🎨","#fff5df"],["🧩","#eaf4ff"],
+ ["🔬","#e8fff2"],["🚀","#f2ebff"],["📚","#fff0f4"],
+ ["💡","#fff5df"],["🧪","#eaf4ff"],["🎯","#e8fff2"],
+ ["🏆","#f2ebff"],["⚡","#fff0f4"],["🎓","#fff5df"]
+];
+
+const classGrid = document.getElementById("classGrid");
+
+function renderClasses(query=""){
+ classGrid.innerHTML="";
+ let found=0;
+
+ classData.forEach((item,index)=>{
+  const n=index+1;
+  const title=`Class ${n}`;
+  if(!title.toLowerCase().includes(query.toLowerCase()) &&
+     !`कक्षा ${n}`.includes(query)) return;
+
+  found++;
+  const card=document.createElement("article");
+  card.className="class-card";
+  card.style.background=item[1];
+
+  const icon=document.createElement("div");
+  icon.className="emoji";
+  icon.textContent=item[0];
+
+  const heading=document.createElement("h3");
+  heading.textContent=title;
+
+  const description=document.createElement("p");
+  description.textContent="Learn • Practice • Grow";
+
+  const link=document.createElement("a");
+  link.href=`courses.html?class=${n}`;
+  link.textContent="Explore →";
+
+  card.append(icon,heading,description,link);
+  classGrid.appendChild(card);
+ });
+
+ if(found===0){
+  classGrid.textContent="No classes found. / कोई कक्षा नहीं मिली।";
+ }
+}
+
+renderClasses();
+
+// Search
+function searchClasses(){
+ const input=document.getElementById("searchInput");
+ renderClasses(input.value.trim());
+ document.getElementById("classes").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("searchBtn").addEventListener("click",searchClasses);
+document.getElementById("searchInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter") searchClasses();
+});
+
+// Language
+let language="en";
+
+document.getElementById("languageBtn").addEventListener("click",()=>{
+ language=language==="en"?"hi":"en";
+
+ document.querySelectorAll("[data-en][data-hi]").forEach(element=>{
+  element.innerHTML=element.dataset[language];
+ });
+
+ document.documentElement.lang=language;
+ document.getElementById("languageBtn").textContent=
+  language==="en"?"हिंदी":"English";
+
+ document.getElementById("searchInput").placeholder=
+  language==="en"?"Search your class... / अपनी कक्षा खोजें":"अपनी कक्षा खोजें...";
+});
+
+// Mobile menu
+document.getElementById("menuBtn").addEventListener("click",()=>{
+ document.getElementById("navLinks").classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("navLinks").classList.remove("open");
+ });
+});
+
+// Footer
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
 
 </body>
 </html>
