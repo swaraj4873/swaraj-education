@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEE Online Test | SWARAJ.COM</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5fb;color:#202746}
+header{background:#172d59;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h2{margin:0}
+.container{max-width:1150px;margin:25px auto;padding:0 15px}
+.panel{background:white;padding:22px;border-radius:13px;margin-bottom:18px;box-shadow:0 3px 14px #0000000b}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+#timer{font-size:24px;font-weight:bold;color:#d32f2f}
+.layout{display:grid;grid-template-columns:1fr 270px;gap:18px}
+.question{font-size:19px;line-height:1.6;margin:20px 0}
+.option{display:block;border:1px solid #d7deea;padding:13px;margin:10px 0;border-radius:9px;cursor:pointer}
+.option input{margin-right:10px}
+.option:has(input:checked){border-color:#5145cd;background:#f0efff}
+button{border:0;border-radius:8px;padding:12px 17px;background:#5145cd;color:white;font-weight:bold;cursor:pointer;margin:4px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#64748b}
+.warning{background:#fff2d7;color:#855400;padding:12px;border-radius:8px;margin:12px 0}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.palette button{margin:0;padding:11px 5px;background:#e5eaf2;color:#24334e}
+.palette button.answered{background:#26945d;color:white}
+.palette button.review{background:#8254bd;color:white}
+.palette button.current{outline:3px solid #263e83}
+.small{color:#65728b;font-size:13px;line-height:1.6}
+#result{display:none}
+#exam{display:none}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.palette{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+ <h2>SWARAJ.COM | JEE Examination</h2>
+ <div id="timer">--:--</div>
+</header>
+
+<main class="container">
+ <div class="panel" id="loading">Checking login and test...</div>
+
+ <section class="panel" id="exam">
+  <div class="top">
+   <div>
+    <h2 id="testTitle">Online Test</h2>
+    <p class="small" id="testInfo"></p>
+   </div>
+   <div><strong id="questionCounter">Question 1</strong></div>
+  </div>
+
+  <div class="warning" id="warningBox" style="display:none"></div>
+
+  <div class="layout">
+   <div>
+    <div class="panel">
+     <div id="questionText" class="question"></div>
+     <div id="options"></div>
+    </div>
+    <div>
+     <button class="secondary" id="previousBtn">Previous</button>
+     <button id="saveNextBtn">Save & Next</button>
+     <button class="secondary" id="reviewBtn">Mark for Review</button>
+     <button class="secondary" id="clearBtn">Clear Response</button>
+    </div>
+   </div>
+
+   <aside class="panel">
+    <h3>Question Palette</h3>
+    <p class="small">Green: Answered<br>Purple: Marked for review<br>Grey: Not answered</p>
+    <div class="palette" id="palette"></div>
+    <hr>
+    <p class="small" id="answeredCount"></p>
+    <button id="submitBtn" style="background:#d93636;width:100%">Submit Test</button>
+   </aside>
+  </div>
+ </section>
+
+ <section class="panel" id="result">
+  <h2>Test Submitted Successfully!</h2>
+  <h1 id="score"></h1>
+  <p id="resultInfo"></p>
+  <button onclick="location.href='dashboard.html'">Back to Dashboard</button>
+ </section>
+</main>
+
+<script>
+const sb=window.supabase.createClient(
+ "https://tjzewydxdljipdkxspni.supabase.co",
+ "sb_publishable_TfjwN9PRIMxQ3xEC9vtxSw_2HPU5Bs1"
+);
+
+const params=new URLSearchParams(location.search);
+const testId=Number(params.get("id"));
+
+let questions=[];
+let answers={};
+let review=new Set();
+let current=0;
+let attemptId=null;
+let deadline=null;
+let timerInterval=null;
+let violationBusy=false;
+let submitted=false;
+
+const $=id=>document.getElementById(id);
+
+function showError(message){
+ $("loading").textContent=message;
+}
+
+async function initialize(){
+ if(!Number.isInteger(testId)||testId<=0){
+  showError("Test ID missing. Please return to Dashboard and open a test.");
+  return;
+ }
+
+ const {data:{user},error:authError}=await sb.auth.getUser();
+ if(authError||!user){
+  location.href="login.html";
+  return;
+ }
+
+ const {data:test,error:testError}=await sb
+  .from("tests")
+  .select("id,title,duration_minutes,total_marks")
+  .eq("id",testId)
+  .eq("is_published",true)
+  .single();
+
+ if(testError||!test){
+  showError("Test not found or it is not published.");
+  return;
+ }
+
+ const {data:started,error:startError}=await sb.rpc("start_test",{
+  p_test_id:testId
+ });
+
+ if(startError||!started){
+  showError("Could not start test: "+(startError?.message||"Unknown error"));
+  return;
+ }
+
+ attemptId=started.attempt_id;
+ deadline=new Date(started.deadline_at);
+
+ const {data:qData,error:qError}=await sb
+  .from("test_questions")
+  .select("id,question_text,option_a,option_b,option_c,option_d,marks,negative_marks,question_order")
+  .eq("test_id",testId)
+  .order("question_order",{ascending:true});
+
+ if(qError){
+  showError("Questions could not load: "+qError.message);
+  return;
+ }
+
+ questions=qData||[];
+
+ if(!questions.length){
+  showError("No questions have been added to this test yet. Please contact the admin.");
+  return;
+ }
+
+ const {data:saved,error:savedError}=await sb
+  .from("test_responses")
+  .select("question_id,selected_option")
+  .eq("attempt_id",attemptId);
+
+ if(savedError){
+  showError("Saved answers could not load: "+savedError.message);
+  return;
+ }
+
+ (saved||[]).forEach(row=>{
+  answers[row.question_id]=row.selected_option;
+ });
+
+ $("testTitle").textContent=test.title;
+ $("testInfo").textContent=
+  test.duration_minutes+" minutes | "+test.total_marks+" total marks | "+questions.length+" questions";
+
+ $("loading").style.display="none";
+ $("exam").style.display="block";
+
+ renderQuestion();
+ startTimer();
+}
+
+function renderQuestion(){
+ if(!questions.length)return;
+
+ const q=questions[current];
+ $("questionCounter").textContent="Question "+(current+1)+" of "+questions.length;
+ $("questionText").textContent=q.question_text;
+ $("options").innerHTML="";
+
+ ["A","B","C","D"].forEach(letter=>{
+  const option=document.createElement("label");
+  option.className="option";
+  const radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="answer";
+  radio.value=letter;
+  radio.checked=answers[q.id]===letter;
+  radio.addEventListener("change",()=>saveAnswer(letter));
+  option.append(radio,document.createTextNode(
+   letter+". "+q["option_"+letter.toLowerCase()]
+  ));
+  $("options").appendChild(option);
+ });
+
+ $("previousBtn").disabled=current===0;
+ $("saveNextBtn").textContent=current===questions.length-1?"Save Answer":"Save & Next";
+ $("reviewBtn").textContent=review.has(q.id)?"Remove Review Mark":"Mark for Review";
+ renderPalette();
+}
+
+async function saveAnswer(letter){
+ if(submitted)return;
+ const q=questions[current];
+
+ const {error}=await sb.rpc("save_test_answer",{
+  p_attempt_id:attemptId,
+  p_question_id:q.id,
+  p_selected_option:letter
+ });
+
+ if(error){
+  alert("Answer could not be saved: "+error.message);
+  return;
+ }
+
+ answers[q.id]=letter;
+ renderPalette();
+}
+
+function renderPalette(){
+ const palette=$("palette");
+ palette.innerHTML="";
+
+ questions.forEach((q,index)=>{
+  const btn=document.createElement("button");
+  btn.textContent=index+1;
+  if(answers[q.id])btn.classList.add("answered");
+  if(review.has(q.id))btn.classList.add("review");
+  if(index===current)btn.classList.add("current");
+  btn.addEventListener("click",()=>{current=index;renderQuestion()});
+  palette.appendChild(btn);
+ });
+
+ const count=Object.keys(answers).length;
+ $("answeredCount").textContent=
+  "Answered: "+count+" / "+questions.length;
+}
+
+$("previousBtn").addEventListener("click",()=>{
+ if(current>0){current--;renderQuestion()}
+});
+
+$("saveNextBtn").addEventListener("click",()=>{
+ if(current<questions.length-1){current++;renderQuestion()}
+});
+
+$("reviewBtn").addEventListener("click",()=>{
+ const id=questions[current].id;
+ if(review.has(id))review.delete(id);
+ else review.add(id);
+ renderQuestion();
+});
+
+$("clearBtn").addEventListener("click",async()=>{
+ const q=questions[current];
+ if(!answers[q.id])return;
+ const {error}=await sb
+  .from("test_responses")
+  .delete()
+  .eq("attempt_id",attemptId)
+  .eq("question_id",q.id);
+
+ if(error){
+  alert("Could not clear answer: "+error.message);
+  return;
+ }
+
+ delete answers[q.id];
+ renderQuestion();
+});
+
+function startTimer(){
+ updateTimer();
+ timerInterval=setInterval(updateTimer,1000);
+}
+
+function updateTimer(){
+ const remaining=Math.max(0,Math.floor((deadline-Date.now())/1000));
+ const minutes=Math.floor(remaining/60);
+ const seconds=remaining%60;
+ $("timer").textContent=
+  String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
+
+ if(remaining<=0){
+  clearInterval(timerInterval);
+  finishTest("Time is over. Your test is being submitted.");
+ }
+}
+
+async function finishTest(message){
+ if(submitted)return;
+ submitted=true;
+ clearInterval(timerInterval);
+ $("loading").style.display="block";
+ $("loading").textContent=message;
+ $("exam").style.display="none";
+
+ const {data,error}=await sb.rpc("submit_test",{
+  p_attempt_id:attemptId
+ });
+
+ if(error){
+  submitted=false;
+  $("loading").textContent="Submission error: "+error.message+
+   ". Please contact the administrator.";
+  return;
+ }
+
+ $("loading").style.display="none";
+ $("result").style.display="block";
+ $("score").textContent="Score: "+data.score;
+ $("resultInfo").textContent=
+  "Your test has been submitted. Total questions: "+questions.length;
+}
+
+$("submitBtn").addEventListener("click",()=>{
+ if(confirm("Are you sure you want to submit your test?")){
+  finishTest("Submitting your test...");
+ }
+});
+
+document.addEventListener("visibilitychange",async()=>{
+ if(document.hidden&&!submitted&&attemptId&&!violationBusy){
+  violationBusy=true;
+  const {data,error}=await sb.rpc("record_test_violation",{
+   p_attempt_id:attemptId
+  });
+  violationBusy=false;
+
+  if(error)return;
+
+  if(data.auto_submitted){
+   alert("Second tab change detected. Your test has been submitted.");
+   await finishTest("Your test was submitted after the second tab change.");
+  }else{
+   $("warningBox").style.display="block";
+   $("warningBox").textContent=
+    "Warning: You changed tabs or left the test page. One more violation will submit your test.";
+  }
+ }
+});
+
+initialize();
+</script>
+</body>
+</html>
