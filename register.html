@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -147,6 +147,7 @@ input:focus,select:focus{
  font-size:13px;
  line-height:1.6;
  text-align:center;
+ overflow-wrap:anywhere;
 }
 
 .login{
@@ -341,4 +342,82 @@ document.getElementById("registerForm")
     !/[0-9]/.test(password)){
   showMessage(
    "Password needs 10 characters, uppercase, lowercase and a number.",
-   "#
+   "#ff7777"
+  );
+  return;
+ }
+
+ if(password!==confirm){
+  showMessage("Passwords do not match.","#ff7777");
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="CREATING ACCOUNT...";
+ showMessage("Please wait, creating your account...","#f4d77d");
+
+ try{
+
+  const {data,error}=await sb.auth.signUp({
+   email:email,
+   password:password,
+   options:{
+    data:{
+     full_name:name,
+     mobile:mobile,
+     student_class:studentClass
+    }
+   }
+  });
+
+  if(error){
+   throw error;
+  }
+
+  if(data.user && data.session){
+   showMessage(
+    "Registration successful! Redirecting to login...",
+    "#70e6a1"
+   );
+
+   document.getElementById("registerForm").reset();
+
+   setTimeout(()=>{
+    window.location.href="login.html";
+   },1800);
+
+  }else if(data.user){
+   showMessage(
+    "Account created! Please check your email and verify your account before logging in.",
+    "#70e6a1"
+   );
+
+   document.getElementById("registerForm").reset();
+  }else{
+   showMessage(
+    "Registration could not be completed. Please try again.",
+    "#ff7777"
+   );
+  }
+
+ }catch(error){
+
+  console.error("Registration error:",error);
+
+  showMessage(
+   error.message || "Something went wrong. Please try again.",
+   "#ff7777"
+  );
+
+ }finally{
+
+  button.disabled=false;
+  button.textContent="CREATE STUDENT ACCOUNT →";
+
+ }
+
+});
+</script>
+
+</body>
+</html>
