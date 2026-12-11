@@ -6,15 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BOOSTER GURU 2.0 - Admin Panel</title>
 <meta name="description" content="BOOSTER GURU 2.0 administration panel.">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex,nofollow">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
-:root{--navy:#101d36;--navy2:#1b3155;--gold:#f2b84b;--bg:#f4f6fb;--ink:#17243a;--muted:#718096;--line:#e6ebf2}
+:root{
+  --navy:#101d36;--navy2:#1b3155;--gold:#f2b84b;
+  --bg:#f4f6fb;--ink:#17243a;--muted:#718096;
+  --line:#e6ebf2;--green:#16865d;--red:#c53c48;
+}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
-.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:linear-gradient(180deg,#101d36,#0b162a);color:white;padding:25px 15px;display:flex;flex-direction:column;z-index:10}
+.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:linear-gradient(180deg,#101d36,#0b162a);color:white;padding:25px 15px;display:flex;flex-direction:column;z-index:10;overflow-y:auto}
 .brand{display:flex;gap:12px;align-items:center;padding:0 9px 25px;border-bottom:1px solid #ffffff20}
 .brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#ffdc8d,var(--gold));display:grid;place-items:center;color:#17243a;font-weight:900}
 .brand strong{display:block;font-size:14px;letter-spacing:.4px}
@@ -40,8 +44,8 @@ main{max-width:1500px;margin:auto;padding:30px 32px 55px}
 section{background:white;padding:23px;margin:0 0 21px;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 20px #17243a08;scroll-margin-top:90px}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:19px}
 h2{margin:0;color:var(--navy);font-size:17px}
-.section-sub{font-size:12px;color:var(--muted);margin:6px 0 0}
-.section-icon{width:38px;height:38px;border-radius:11px;background:#fff6e5;color:#a66c0c;display:grid;place-items:center}
+.section-sub{font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.section-icon{width:38px;height:38px;border-radius:11px;background:#fff6e5;color:#a66c0c;display:grid;place-items:center;flex-shrink:0}
 label{display:block;font-size:12px;font-weight:750;color:#45546b;margin:8px 0 5px}
 input,select,textarea{width:100%;padding:12px 13px;margin:0 0 12px;border:1px solid #dce3ed;border-radius:9px;font-size:13px;background:white;color:var(--ink);outline:none}
 input:focus,select:focus,textarea:focus{border-color:#7198d2;box-shadow:0 0 0 3px #7198d21c}
@@ -52,7 +56,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
 button.danger{background:#fff0f0;color:#c53c48;border:1px solid #f6d5d8}
 button.danger:hover{background:#ffe2e4}
 button.secondary{background:#edf1f7;color:#41516a}
-.item,.result-item,.topper-card{border:1px solid var(--line);padding:15px;border-radius:12px;margin:11px 0;background:white}
+button.success{background:#e7f7ef;color:#16734e;border:1px solid #c9ead8}
+.item,.result-item,.topper-card{border:1px solid var(--line);padding:15px;border-radius:12px;margin:11px 0;background:white;overflow-wrap:anywhere}
 .item strong{color:var(--navy);font-size:14px}
 .item p,.result-item p,.topper-card p{margin:7px 0;line-height:1.55;font-size:12px;color:#526178}
 .muted{color:var(--muted);font-size:12px}
@@ -66,21 +71,27 @@ button.secondary{background:#edf1f7;color:#41516a}
 .topper-card{background:#fbfcff}
 .topper-rank{font-size:14px;font-weight:850;color:#9b6a16;margin-bottom:10px}
 #logoutButton{background:#fff;color:#c53c48;border:1px solid #f2cdd1}
+.file-note{padding:12px;background:#f7f9fc;border:1px dashed #ccd6e4;border-radius:9px;font-size:12px;color:#526178;margin:8px 0 14px}
+a.pdf-link{display:inline-block;color:#24558e;font-size:12px;font-weight:800;margin:6px 12px 6px 0}
+.empty-state{padding:20px;text-align:center;color:var(--muted);font-size:13px;background:#fafbfd;border-radius:10px}
 footer{margin-left:245px!important;border-top:1px solid var(--line);background:white}
-@media(max-width:850px){.sidebar{width:215px}.main-area{margin-left:215px}footer{margin-left:215px!important}main{padding:23px 18px}}
+@media(max-width:850px){
+.sidebar{width:215px}.main-area{margin-left:215px}
+footer{margin-left:215px!important}main{padding:23px 18px}
+}
 @media(max-width:650px){
-.sidebar{position:relative;width:100%;height:auto;padding:13px;display:block}
+.sidebar{position:relative;width:100%;height:auto;padding:13px;display:block;overflow:visible}
 .brand{padding:0 5px 10px;border:0}
 .nav-label,.sidebar-bottom{display:none}
 .sidebar nav{display:flex;overflow-x:auto;gap:4px;padding-top:9px}
-.nav-link{white-space:nowrap;padding:9px 10px;font-size:11px}
+.nav-link{white-space:nowrap;padding:9px 10px;font-size:11px;flex-shrink:0}
 .main-area{margin-left:0}
 .topbar{height:60px;padding:0 15px}
 main{padding:19px 12px 38px}
 .welcome h1{font-size:23px}
 section{padding:16px}
 .stats-grid{grid-template-columns:1fr 1fr}
-.grid{grid-template-columns:1fr}
+.grid{grid-template-columns:1fr;gap:0}
 footer{margin-left:0!important}
 }
 </style>
@@ -98,6 +109,7 @@ footer{margin-left:0!important}
     <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span>Overview</a>
     <a class="nav-link" href="#courseSection"><span class="nav-icon">▣</span>Courses</a>
     <a class="nav-link" href="#lectureSection"><span class="nav-icon">▶</span>Lectures</a>
+    <a class="nav-link" href="#notesSection"><span class="nav-icon">▤</span>Study Materials</a>
     <a class="nav-link" href="#testCreateSection"><span class="nav-icon">✎</span>Create test</a>
     <a class="nav-link" href="#questionSection"><span class="nav-icon">☷</span>Questions</a>
     <a class="nav-link" href="#testListSection"><span class="nav-icon">▤</span>All tests</a>
@@ -146,7 +158,7 @@ footer{margin-left:0!important}
 </section>
 
 <section id="lectureSection">
-<div class="section-head"><div><h2>Manage video lectures</h2><p class="section-sub">Add chapter-wise Class 11 JEE Main and Advanced YouTube lectures.</p></div><div class="section-icon">▶</div></div>
+<div class="section-head"><div><h2>Manage video lectures</h2><p class="section-sub">Add chapter-wise Class 11, Class 12, JEE Main and Advanced YouTube lectures.</p></div><div class="section-icon">▶</div></div>
 <form id="lectureForm">
 <label for="lectureClass">Class / Exam</label>
 <select id="lectureClass" required><option value="Class 11">Class 11</option><option value="JEE Main">JEE Main</option><option value="JEE Advanced">JEE Advanced</option><option value="Class 12">Class 12</option></select>
@@ -168,6 +180,75 @@ footer{margin-left:0!important}
 <section>
 <div class="section-head"><div><h2>Lecture library</h2><p class="section-sub">Edit, publish or remove lectures.</p></div><div class="section-icon">▤</div></div>
 <div id="lectureList">Loading lectures...</div>
+</section>
+
+<!-- STUDY MATERIALS MANAGER -->
+<section id="notesSection">
+<div class="section-head">
+  <div><h2>Study Materials Manager</h2><p class="section-sub">Upload chapter-wise PDF notes for Class 11, Class 12, JEE Main and JEE Advanced.</p></div>
+  <div class="section-icon">▤</div>
+</div>
+
+<form id="noteForm">
+<div class="grid">
+<div>
+<label for="noteClass">Class / Exam</label>
+<select id="noteClass" required>
+<option value="Class 11">Class 11</option>
+<option value="Class 12">Class 12</option>
+<option value="JEE Main">JEE Main</option>
+<option value="JEE Advanced">JEE Advanced</option>
+</select>
+</div>
+<div>
+<label for="noteSubject">Subject</label>
+<select id="noteSubject" required>
+<option value="Physics">Physics</option>
+<option value="Chemistry">Chemistry</option>
+<option value="Maths">Maths</option>
+</select>
+</div>
+</div>
+
+<label for="noteType">Material type</label>
+<select id="noteType" required>
+<option value="Handwritten Notes">Handwritten Notes</option>
+<option value="PYQs">PYQs</option>
+<option value="Formula Sheets">Formula Sheets</option>
+<option value="Short Notes">Short Notes</option>
+<option value="Mind Maps">Mind Maps</option>
+<option value="Practice Sheets">Practice Sheets</option>
+<option value="Important Questions">Important Questions</option>
+<option value="NCERT Notes">NCERT Notes</option>
+</select>
+
+<label for="noteChapter">Chapter name</label>
+<input id="noteChapter" required maxlength="160" placeholder="e.g. Laws of Motion">
+
+<label for="noteTitle">Material title</label>
+<input id="noteTitle" required maxlength="200" placeholder="e.g. Laws of Motion - Complete Notes">
+
+<label for="noteDescription">Description (optional)</label>
+<textarea id="noteDescription" maxlength="2000" placeholder="Describe this PDF material"></textarea>
+
+<label for="noteFile">Upload PDF (maximum 20 MB)</label>
+<input id="noteFile" type="file" accept=".pdf,application/pdf">
+<div class="file-note">PDF only • Maximum file size 20 MB. During editing, leave the file field empty to keep the existing PDF.</div>
+
+<label for="notePublished">Publishing status</label>
+<select id="notePublished">
+<option value="false">Draft — hidden from students</option>
+<option value="true">Publish — visible to students</option>
+</select>
+
+<button type="submit" id="noteSubmit">＋ Upload material</button>
+<button type="button" class="secondary" id="cancelNoteEdit" hidden>Cancel edit</button>
+</form>
+</section>
+
+<section>
+<div class="section-head"><div><h2>Study Materials Library</h2><p class="section-sub">Edit, publish, unpublish, open or delete uploaded PDFs.</p></div><div class="section-icon">▤</div></div>
+<div id="noteList">Loading study materials...</div>
 </section>
 
 <section id="testCreateSection">
@@ -251,7 +332,6 @@ document.querySelectorAll(".nav-link").forEach(link=>{
 
 const SUPABASE_URL = "https://tjzewydxdljipdkxspni.supabase.co";
 const SUPABASE_KEY = "sb_publishable_TfjwN9PRIMxQ3xEC9vtxSw_2HPU5Bs1";
-
 const sb = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 let currentUser = null;
@@ -278,7 +358,11 @@ function validPositiveNumber(value){
 async function checkAdmin(){
   try{
     const {data,error}=await sb.auth.getUser();
-    if(error||!data.user){location.href="admin-login.html";return false;}
+    if(error||!data.user){
+      location.href="admin-login.html";
+      return false;
+    }
+
     currentUser=data.user;
 
     const {data:profile,error:profileError}=await sb
@@ -290,6 +374,7 @@ async function checkAdmin(){
       location.href="admin-login.html";
       return false;
     }
+
     showStatus("Admin access granted.");
     return true;
   }catch(error){
@@ -301,11 +386,18 @@ async function checkAdmin(){
 /* COURSES */
 async function loadCourses(){
   const {data,error}=await sb.from("courses").select("*").order("id",{ascending:false});
-  if(error){$("courseList").textContent="Course loading error: "+error.message;return;}
+  if(error){
+    $("courseList").textContent="Course loading error: "+error.message;
+    return;
+  }
 
   $("courseList").innerHTML="";
   $("testCourse").innerHTML='<option value="">Select course</option>';
-  if(!data||!data.length){$("courseList").textContent="No courses added yet.";return;}
+
+  if(!data||!data.length){
+    $("courseList").textContent="No courses added yet.";
+    return;
+  }
 
   data.forEach(course=>{
     const item=document.createElement("div");
@@ -328,6 +420,7 @@ $("courseForm").addEventListener("submit",async event=>{
   event.preventDefault();
   const button=event.submitter;
   setButtonLoading(button,true,"＋ Save course");
+
   try{
     const course={
       class_level:$("courseClass").value,
@@ -335,27 +428,39 @@ $("courseForm").addEventListener("submit",async event=>{
       title:$("courseTitle").value.trim(),
       description:$("courseDescription").value.trim()
     };
-    if(!course.subject||!course.title){alert("Please fill all required course details.");return;}
+
+    if(!course.subject||!course.title){
+      throw new Error("Please fill all required course details.");
+    }
+
     const {error}=await sb.from("courses").insert(course);
     if(error)throw error;
+
     alert("Course saved successfully!");
     event.target.reset();
     await loadCourses();
-  }catch(error){alert("Course error: "+error.message);}
-  finally{setButtonLoading(button,false,"＋ Save course");}
+  }catch(error){
+    alert("Course error: "+error.message);
+  }finally{
+    setButtonLoading(button,false,"＋ Save course");
+  }
 });
 
 $("courseList").addEventListener("click",async event=>{
   const id=event.target.dataset.deleteCourse;
   if(!id)return;
+
   if(!confirm("Delete this course? Linked materials or tests may also be affected by your database rules."))return;
+
   try{
     const {error}=await sb.from("courses").delete().eq("id",id);
     if(error)throw error;
     alert("Course deleted.");
     await loadCourses();
     await loadTests();
-  }catch(error){alert("Delete error: "+error.message);}
+  }catch(error){
+    alert("Delete error: "+error.message);
+  }
 });
 
 /* VIDEO LECTURES */
@@ -365,14 +470,19 @@ function youtubeEmbedUrl(rawUrl){
   try{
     const u=new URL(rawUrl);
     let id="";
-    if(u.hostname.includes("youtu.be")) id=u.pathname.split("/").filter(Boolean)[0]||"";
-    else if(u.hostname.includes("youtube.com")){
-      if(u.pathname==="/watch") id=u.searchParams.get("v")||"";
-      else if(u.pathname.startsWith("/embed/")) id=u.pathname.split("/")[2]||"";
-      else if(u.pathname.startsWith("/shorts/")) id=u.pathname.split("/")[2]||"";
+
+    if(u.hostname==="youtu.be")id=u.pathname.split("/").filter(Boolean)[0]||"";
+    else if(["youtube.com","www.youtube.com","m.youtube.com","youtube-nocookie.com","www.youtube-nocookie.com"].includes(u.hostname)){
+      if(u.pathname==="/watch")id=u.searchParams.get("v")||"";
+      else if(u.pathname.startsWith("/embed/"))id=u.pathname.split("/")[2]||"";
+      else if(u.pathname.startsWith("/shorts/"))id=u.pathname.split("/")[2]||"";
     }
-    return /^[A-Za-z0-9_-]{11}$/.test(id)?"https://www.youtube-nocookie.com/embed/"+id:null;
-  }catch{return null;}
+
+    return /^[A-Za-z0-9_-]{11}$/.test(id)
+      ?"https://www.youtube-nocookie.com/embed/"+id:null;
+  }catch{
+    return null;
+  }
 }
 
 function resetLectureForm(){
@@ -395,7 +505,7 @@ async function loadLectures(){
     .order("class_level").order("subject").order("chapter").order("sort_order");
 
   if(error){
-    box.textContent="Lecture loading error: "+error.message+". Check that the lectures table has been created.";
+    box.textContent="Lecture loading error: "+error.message;
     return;
   }
 
@@ -448,11 +558,11 @@ $("lectureForm").addEventListener("submit",async event=>{
 
   const button=$("lectureSubmit");
   const isEditing=Boolean(editingLectureId);
-  setButtonLoading(button,true,isEditing?"Save changes":"＋ Add lecture");
+  const normalText=isEditing?"Save changes":"＋ Add lecture";
+  setButtonLoading(button,true,normalText);
 
   try{
     const videoUrl=$("lectureVideoUrl").value.trim();
-
     if(!youtubeEmbedUrl(videoUrl)){
       throw new Error("Please enter a valid YouTube video URL.");
     }
@@ -481,7 +591,6 @@ $("lectureForm").addEventListener("submit",async event=>{
     alert(isEditing?"Lecture updated.":"Lecture added.");
     resetLectureForm();
     await loadLectures();
-
   }catch(error){
     alert("Lecture error: "+error.message);
   }finally{
@@ -499,9 +608,7 @@ $("lectureList").addEventListener("click",async event=>{
 
   try{
     if(editId){
-      const {data,error}=await sb.from("lectures")
-        .select("*").eq("id",editId).single();
-
+      const {data,error}=await sb.from("lectures").select("*").eq("id",editId).single();
       if(error)throw error;
 
       editingLectureId=data.id;
@@ -519,21 +626,268 @@ $("lectureList").addEventListener("click",async event=>{
 
     }else if(toggleId){
       const published=event.target.dataset.published==="true";
-      const {error}=await sb.from("lectures")
-        .update({is_published:!published}).eq("id",toggleId);
-
+      const {error}=await sb.from("lectures").update({is_published:!published}).eq("id",toggleId);
       if(error)throw error;
       await loadLectures();
 
     }else if(deleteId){
       if(!confirm("Delete this lecture permanently?"))return;
-
       const {error}=await sb.from("lectures").delete().eq("id",deleteId);
       if(error)throw error;
       await loadLectures();
     }
   }catch(error){
     alert("Lecture action failed: "+error.message);
+  }
+});
+
+/* STUDY MATERIALS / NOTES MANAGER */
+let editingNoteId=null;
+let editingNotePath=null;
+
+function resetNoteForm(){
+  $("noteForm").reset();
+  editingNoteId=null;
+  editingNotePath=null;
+  $("noteClass").value="Class 11";
+  $("noteSubject").value="Physics";
+  $("notePublished").value="false";
+  $("noteSubmit").textContent="＋ Upload material";
+  $("cancelNoteEdit").hidden=true;
+}
+
+function safeFileName(name){
+  return name.normalize("NFKD")
+    .replace(/[^a-zA-Z0-9._-]/g,"_")
+    .replace(/_+/g,"_")
+    .slice(-120);
+}
+
+function createNotePath(file,classLevel,subject,type){
+  const folder=[classLevel,subject,type]
+    .map(part=>String(part).replace(/[^a-zA-Z0-9_-]/g,"_"))
+    .join("/");
+
+  const uniqueName=Date.now()+"-"+crypto.randomUUID()+"-"+safeFileName(file.name);
+  return folder+"/"+uniqueName;
+}
+
+async function loadNotes(){
+  const box=$("noteList");
+  box.textContent="Loading study materials...";
+
+  const {data,error}=await sb.from("notes").select("*").order("created_at",{ascending:false});
+
+  if(error){
+    box.textContent="Notes loading error: "+error.message;
+    return;
+  }
+
+  box.innerHTML="";
+
+  if(!data||!data.length){
+    box.innerHTML='<div class="empty-state">No study materials uploaded yet.</div>';
+    return;
+  }
+
+  data.forEach(note=>{
+    const item=document.createElement("div");
+    item.className="item";
+
+    const title=document.createElement("strong");
+    title.textContent=note.title;
+
+    const details=document.createElement("p");
+    details.textContent=note.class_level+" | "+note.subject+" | "+note.chapter;
+
+    const type=document.createElement("p");
+    type.textContent="Material type: "+note.material_type;
+
+    const description=document.createElement("p");
+    description.textContent=note.description||"";
+
+    const state=document.createElement("p");
+    state.textContent=note.is_published?"Published":"Draft";
+
+    const {data:urlData}=sb.storage.from("study-notes").getPublicUrl(note.file_path);
+    const open=document.createElement("a");
+    open.href=urlData.publicUrl;
+    open.target="_blank";
+    open.rel="noopener noreferrer";
+    open.className="pdf-link";
+    open.textContent="Open PDF";
+
+    const edit=document.createElement("button");
+    edit.type="button";
+    edit.textContent="Edit";
+    edit.dataset.editNote=note.id;
+
+    const toggle=document.createElement("button");
+    toggle.type="button";
+    toggle.textContent=note.is_published?"Unpublish":"Publish";
+    toggle.dataset.toggleNote=note.id;
+    toggle.dataset.published=String(note.is_published);
+
+    const del=document.createElement("button");
+    del.type="button";
+    del.className="danger";
+    del.textContent="Delete";
+    del.dataset.deleteNote=note.id;
+
+    item.append(title,details,type,description,state,open,edit,toggle,del);
+    box.appendChild(item);
+  });
+}
+
+$("noteForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const button=$("noteSubmit");
+  const isEditing=Boolean(editingNoteId);
+  setButtonLoading(button,true,isEditing?"Save changes":"＋ Upload material");
+
+  let uploadedPath=null;
+
+  try{
+    const file=$("noteFile").files[0];
+
+    if(!isEditing&&!file){
+      throw new Error("Please select a PDF file.");
+    }
+
+    if(file){
+      if(file.type!=="application/pdf"||!file.name.toLowerCase().endsWith(".pdf")){
+        throw new Error("Only PDF files are allowed.");
+      }
+      if(file.size===0){
+        throw new Error("The selected PDF is empty.");
+      }
+      if(file.size>20*1024*1024){
+        throw new Error("PDF size must not exceed 20 MB.");
+      }
+    }
+
+    const payload={
+      class_level:$("noteClass").value,
+      subject:$("noteSubject").value,
+      material_type:$("noteType").value,
+      chapter:$("noteChapter").value.trim(),
+      title:$("noteTitle").value.trim(),
+      description:$("noteDescription").value.trim(),
+      is_published:$("notePublished").value==="true"
+    };
+
+    if(!payload.chapter||!payload.title){
+      throw new Error("Please enter chapter and material title.");
+    }
+
+    let newPath=editingNotePath;
+    let newFileName=null;
+
+    if(file){
+      newPath=createNotePath(file,payload.class_level,payload.subject,payload.material_type);
+
+      const {error:uploadError}=await sb.storage.from("study-notes").upload(newPath,file,{
+        contentType:"application/pdf",
+        upsert:false
+      });
+
+      if(uploadError)throw uploadError;
+
+      uploadedPath=newPath;
+      newFileName=file.name;
+    }
+
+    payload.file_path=newPath;
+
+    if(!isEditing||file){
+      payload.file_name=newFileName;
+    }
+
+    const result=isEditing
+      ?await sb.from("notes").update(payload).eq("id",editingNoteId)
+      :await sb.from("notes").insert(payload);
+
+    if(result.error)throw result.error;
+
+    if(isEditing&&file&&editingNotePath){
+      const {error:removeError}=await sb.storage.from("study-notes").remove([editingNotePath]);
+      if(removeError){
+        console.warn("Old PDF cleanup failed:",removeError.message);
+      }
+    }
+
+    alert(isEditing?"Study material updated.":"PDF uploaded successfully!");
+    resetNoteForm();
+    await loadNotes();
+
+  }catch(error){
+    if(uploadedPath){
+      const {error:cleanupError}=await sb.storage.from("study-notes").remove([uploadedPath]);
+      if(cleanupError)console.warn("Upload cleanup failed:",cleanupError.message);
+    }
+    alert("Study material error: "+error.message);
+  }finally{
+    button.disabled=false;
+    button.textContent=editingNoteId?"Save changes":"＋ Upload material";
+  }
+});
+
+$("cancelNoteEdit").addEventListener("click",resetNoteForm);
+
+$("noteList").addEventListener("click",async event=>{
+  const editId=event.target.dataset.editNote;
+  const toggleId=event.target.dataset.toggleNote;
+  const deleteId=event.target.dataset.deleteNote;
+
+  try{
+    if(editId){
+      const {data,error}=await sb.from("notes").select("*").eq("id",editId).single();
+      if(error)throw error;
+
+      editingNoteId=data.id;
+      editingNotePath=data.file_path;
+
+      $("noteClass").value=data.class_level;
+      $("noteSubject").value=data.subject;
+      $("noteType").value=data.material_type;
+      $("noteChapter").value=data.chapter;
+      $("noteTitle").value=data.title;
+      $("noteDescription").value=data.description||"";
+      $("notePublished").value=String(data.is_published);
+      $("noteFile").value="";
+      $("noteSubmit").textContent="Save changes";
+      $("cancelNoteEdit").hidden=false;
+      $("notesSection").scrollIntoView({behavior:"smooth"});
+
+    }else if(toggleId){
+      const published=event.target.dataset.published==="true";
+      const {error}=await sb.from("notes").update({is_published:!published}).eq("id",toggleId);
+      if(error)throw error;
+      await loadNotes();
+
+    }else if(deleteId){
+      if(!confirm("Permanently delete this study material and its PDF?"))return;
+
+      const {data:note,error:readError}=await sb.from("notes")
+        .select("file_path").eq("id",deleteId).single();
+      if(readError)throw readError;
+
+      const {error:deleteError}=await sb.from("notes").delete().eq("id",deleteId);
+      if(deleteError)throw deleteError;
+
+      const {error:storageError}=await sb.storage.from("study-notes").remove([note.file_path]);
+
+      if(storageError){
+        alert("Note record deleted, but PDF cleanup failed: "+storageError.message);
+      }else{
+        alert("Study material deleted.");
+      }
+
+      await loadNotes();
+    }
+  }catch(error){
+    alert("Study material action failed: "+error.message);
   }
 });
 
@@ -588,8 +942,7 @@ $("testForm").addEventListener("submit",async event=>{
     const endValue=$("testEnd").value;
 
     if(!validPositiveNumber($("testDuration").value)||!validPositiveNumber($("testMarks").value)){
-      alert("Duration and total marks must be greater than zero.");
-      return;
+      throw new Error("Duration and total marks must be greater than zero.");
     }
 
     const test={
@@ -604,13 +957,11 @@ $("testForm").addEventListener("submit",async event=>{
     };
 
     if(!test.course_id||!test.title){
-      alert("Please select a course and enter a test title.");
-      return;
+      throw new Error("Please select a course and enter a test title.");
     }
 
     if(test.end_at&&test.start_at&&new Date(test.end_at)<=new Date(test.start_at)){
-      alert("End time must be after start time.");
-      return;
+      throw new Error("End time must be after start time.");
     }
 
     const {error}=await sb.from("tests").insert(test);
@@ -621,7 +972,6 @@ $("testForm").addEventListener("submit",async event=>{
     $("testDuration").value=180;
     $("testMarks").value=300;
     await loadTests();
-
   }catch(error){
     alert("Test creation error: "+error.message);
   }finally{
@@ -638,23 +988,17 @@ $("questionForm").addEventListener("submit",async event=>{
 
   try{
     const testId=Number($("questionTest").value);
-
-    if(!testId){
-      alert("Please select a test.");
-      return;
-    }
+    if(!testId)throw new Error("Please select a test.");
 
     const marks=Number($("questionMarks").value);
     const negativeMarks=Number($("negativeMarks").value);
 
     if(!Number.isFinite(marks)||marks<0||!Number.isFinite(negativeMarks)||negativeMarks<0){
-      alert("Marks cannot be negative or invalid.");
-      return;
+      throw new Error("Marks cannot be negative or invalid.");
     }
 
     const {data:existing,error:countError}=await sb.from("test_questions")
       .select("id").eq("test_id",testId);
-
     if(countError)throw countError;
 
     const question={
@@ -670,18 +1014,15 @@ $("questionForm").addEventListener("submit",async event=>{
     };
 
     if(!question.question_text||!question.option_a||!question.option_b||!question.option_c||!question.option_d){
-      alert("Please fill the question and all four options.");
-      return;
+      throw new Error("Please fill the question and all four options.");
     }
 
     if(!$("correctOption").value){
-      alert("Please select the correct answer.");
-      return;
+      throw new Error("Please select the correct answer.");
     }
 
     const {data:savedQuestion,error}=await sb.from("test_questions")
       .insert(question).select("id").single();
-
     if(error)throw error;
 
     const {error:keyError}=await sb.from("test_answer_keys").insert({
@@ -701,7 +1042,6 @@ $("questionForm").addEventListener("submit",async event=>{
     $("questionTest").value=selectedTest;
     $("questionMarks").value=4;
     $("negativeMarks").value=1;
-
   }catch(error){
     alert("Question error: "+error.message);
   }finally{
@@ -716,16 +1056,12 @@ $("testList").addEventListener("click",async event=>{
 
   const currentlyPublished=event.target.dataset.published==="true";
   const action=currentlyPublished?"unpublish":"publish";
-
   if(!confirm(`Are you sure you want to ${action} this test?`))return;
 
   try{
-    const {error}=await sb.from("tests")
-      .update({is_published:!currentlyPublished}).eq("id",id);
-
+    const {error}=await sb.from("tests").update({is_published:!currentlyPublished}).eq("id",id);
     if(error)throw error;
     await loadTests();
-
   }catch(error){
     alert("Test update error: "+error.message);
   }
@@ -746,7 +1082,6 @@ function renderTopRankings(results){
   });
 
   const testIds=Object.keys(groups);
-
   if(!testIds.length){
     container.textContent="No submitted tests available yet.";
     return;
@@ -758,7 +1093,6 @@ function renderTopRankings(results){
     students.sort((a,b)=>{
       const scoreA=Number(a.score??0);
       const scoreB=Number(b.score??0);
-
       if(scoreB!==scoreA)return scoreB-scoreA;
       return new Date(a.submitted_at||0)-new Date(b.submitted_at||0);
     });
@@ -855,7 +1189,6 @@ async function loadAdminResults(){
       item.append(title,details,score,status,warnings,red,date);
       list.appendChild(item);
     });
-
   }catch(error){
     message.textContent="Results loading error: "+error.message;
     $("topperList").textContent="Could not load rankings.";
@@ -873,7 +1206,6 @@ $("logoutButton").addEventListener("click",async()=>{
     const {error}=await sb.auth.signOut();
     if(error)throw error;
     location.href="admin-login.html";
-
   }catch(error){
     alert("Logout error: "+error.message);
     button.disabled=false;
@@ -888,6 +1220,7 @@ async function init(){
 
     await loadCourses();
     await loadLectures();
+    await loadNotes();
     await loadTests();
     await loadAdminResults();
 
