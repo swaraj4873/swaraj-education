@@ -218,7 +218,6 @@ button{font-family:inherit;cursor:pointer}
  border:1px solid currentColor;font-size:12px;font-weight:800;
 }
 .test-overview .view-link{color:#70dcff}
-.danger-overview .view-link{color:#ff9be0}
 .progress-row{display:flex;align-items:center;gap:22px;margin-top:12px}
 .progress-ring{
  width:100px;height:100px;flex:none;border-radius:50%;
@@ -233,12 +232,6 @@ button{font-family:inherit;cursor:pointer}
  border:1px solid #ff5da9;font-size:13px;
 }
 
-.analysis-profile{
- grid-column:1/-1;width:100%;min-width:0;padding:22px;
- border-radius:18px;background:linear-gradient(145deg,#101d34,#0a1427);
- border:1px solid #d1a43e;box-shadow:0 0 20px #ffc83d12;overflow:hidden;
-}
-.analysis-profile .section-title{margin:0 0 18px}
 .profile{
  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;
 }
@@ -287,33 +280,17 @@ button{font-family:inherit;cursor:pointer}
 .leader-rank{font-weight:900;color:var(--gold);min-width:35px}
 .leader-name{flex:1;overflow-wrap:anywhere}
 .leader-score{font-weight:800;color:#72dfff}
-.empty{
- background:#111d32;padding:18px;border-radius:12px;
- color:#b5c1d9;grid-column:1/-1;
-}
 
 .activity-panel{
- margin-top:25px;border:1px solid #d1a43e;border-radius:18px;
- background:linear-gradient(145deg,#101d34,#080f20);
- overflow:hidden;box-shadow:0 0 22px #ffc83d12;
+ margin-top:25px;
+ border:0;
+ background:transparent;
+ overflow:hidden;
 }
-.activity-panel summary{
- display:flex;align-items:center;gap:15px;padding:22px;
- cursor:pointer;list-style:none;
-}
-.activity-panel summary::-webkit-details-marker{display:none}
-.activity-icon{
- width:50px;height:50px;flex:none;display:grid;place-items:center;
- border-radius:14px;background:#172d50;border:1px solid #04bfff;
- font-size:26px;box-shadow:0 0 15px #04bfff33;
-}
-.activity-heading{display:flex;flex-direction:column;gap:5px;min-width:0}
-.activity-heading strong{color:#ffe38a;font-size:16px}
-.activity-heading small{color:#aab5d0;font-size:11px}
-.activity-arrow{margin-left:auto;color:#ffd45a;font-size:25px;transition:transform .2s}
-.activity-panel[open] .activity-arrow{transform:rotate(180deg)}
-.activity-content{padding:0 18px 18px}
+.activity-panel summary{display:none}
+.activity-content{padding:0}
 .activity-content .data-section{margin-top:12px}
+.activity-content .data-section[hidden]{display:none}
 
 .actions{margin-top:25px}
 .logout{
@@ -361,14 +338,9 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
  .learning-heading span{display:none}
  .section-title{font-size:21px}
  .data-section{padding:14px}
- .analysis-profile{padding:16px}
  .profile{grid-template-columns:1fr}
  .info{padding:17px}
  .leader-row{flex-wrap:wrap}
- .activity-panel summary{padding:16px}
- .activity-content{padding:0 10px 12px}
- .activity-heading strong{font-size:13px}
- .activity-icon{width:44px;height:44px;font-size:23px}
 }
 </style>
 </head>
@@ -409,7 +381,7 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
    <span>📚</span>Classes
   </a>
 
-  <a class="side-link" href="#my-activity"
+  <a class="side-link" href="#tests"
      onclick="openActivitySection('tests');return false;">
    <span>📝</span>My Tests
   </a>
@@ -423,7 +395,8 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
    <span>🏆</span>My Results
   </a>
 
-  <a class="side-link" href="#profile">
+  <a class="side-link" href="#student-profile"
+     onclick="openActivitySection('student-profile');return false;">
    <span>👤</span>Student Profile
   </a>
 
@@ -522,59 +495,47 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
    <div class="overview-card danger-overview">
     <div class="overview-top">
      <h2>⚠️ Danger areas & remedies</h2>
-     <a href="#results" class="view-link"
-        onclick="openActivitySection('results');return false;">View →</a>
     </div>
     <p>Danger areas in Maths, Chemistry and Physics</p>
     <div class="danger-message">✖ &nbsp; No remedies waiting.</div>
    </div>
 
-   <div class="analysis-profile" id="profile">
-    <h2 class="section-title">👤 Student Profile</h2>
-    <div class="profile">
-     <div class="info">
-      <h3>STUDENT NAME</h3>
-      <p id="name">Loading...</p>
-     </div>
-     <div class="info">
-      <h3>MOBILE NUMBER</h3>
-      <p id="mobile">Loading...</p>
-     </div>
-     <div class="info">
-      <h3>CLASS</h3>
-      <p id="classLevel">Loading...</p>
-     </div>
-    </div>
-   </div>
-
   </section>
 
   <details class="activity-panel" id="my-activity">
-
-   <summary>
-    <span class="activity-icon">📝</span>
-    <span class="activity-heading">
-     <strong>MY TESTS & RESULTS</strong>
-     <small>Available Tests • Result History • Leaderboard</small>
-    </span>
-    <span class="activity-arrow">⌄</span>
-   </summary>
-
    <div class="activity-content">
 
-    <section class="data-section" id="tests">
+    <section class="data-section" id="student-profile" hidden>
+     <h2 class="section-title">👤 Student Profile</h2>
+     <div class="profile">
+      <div class="info">
+       <h3>STUDENT NAME</h3>
+       <p id="name">Loading...</p>
+      </div>
+      <div class="info">
+       <h3>MOBILE NUMBER</h3>
+       <p id="mobile">Loading...</p>
+      </div>
+      <div class="info">
+       <h3>CLASS</h3>
+       <p id="classLevel">Loading...</p>
+      </div>
+     </div>
+    </section>
+
+    <section class="data-section" id="tests" hidden>
      <h2 class="section-title">📝 Available Online Tests</h2>
      <p id="testMessage">Loading published tests...</p>
      <div class="test-list" id="testList"></div>
     </section>
 
-    <section class="data-section" id="results">
+    <section class="data-section" id="results" hidden>
      <h2 class="section-title">🏆 My Result History</h2>
      <p id="historyMessage">Loading your results...</p>
      <div class="result-list" id="resultList"></div>
     </section>
 
-    <section class="data-section" id="leaderboard">
+    <section class="data-section" id="leaderboard" hidden>
      <h2 class="section-title">🥇 Test Leaderboard</h2>
      <p id="leaderMessage">Loading leaderboard...</p>
      <div class="leader-list" id="leaderList"></div>
@@ -600,23 +561,34 @@ const sb = window.supabase.createClient(
  "sb_publishable_TfjwN9PRIMxQ3xEC9vtxSw_2HPU5Bs1"
 );
 
-/* OPEN TESTS OR RESULTS FROM SIDEBAR */
+/* OPEN ONLY THE SELECTED SIDEBAR SECTION */
 function openActivitySection(sectionId){
  const panel = document.getElementById("my-activity");
- const section = document.getElementById(sectionId);
 
- if(panel){
-  panel.open = true;
- }
+ const sections = [
+  "student-profile",
+  "tests",
+  "results",
+  "leaderboard"
+ ];
+
+ sections.forEach(id=>{
+  const section = document.getElementById(id);
+  if(section) section.hidden = id !== sectionId;
+ });
+
+ if(panel) panel.open = true;
 
  setTimeout(()=>{
+  const section = document.getElementById(sectionId);
+
   if(section){
    section.scrollIntoView({
     behavior:"smooth",
     block:"start"
    });
   }
- },150);
+ },100);
 }
 
 /* DASHBOARD */
