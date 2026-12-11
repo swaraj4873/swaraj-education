@@ -24,7 +24,21 @@
     .muted{color:#68758a;font-size:14px}
     .status{padding:10px;border-radius:7px;background:#edf4ff;margin:10px 0}
     .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    @media(max-width:600px){.grid{grid-template-columns:1fr}section{padding:16px}}
+
+    /* Admin Result Panel */
+    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .stat-box{border:1px solid #e0e6ef;padding:16px;border-radius:9px;background:#f8faff}
+    .stat-box strong{display:block;color:#68758a;font-size:13px;margin-bottom:8px}
+    .stat-box h3{margin:0;color:#173b70;font-size:26px}
+    .result-item{border:1px solid #e0e6ef;padding:14px;border-radius:9px;margin:10px 0}
+    .result-item p{margin:6px 0;line-height:1.5}
+    .flag{display:inline-block;padding:5px 9px;border-radius:6px;background:#fff1f1;color:#b42318;font-weight:bold}
+
+    @media(max-width:600px){
+      .grid{grid-template-columns:1fr}
+      .stats-grid{grid-template-columns:1fr}
+      section{padding:16px}
+    }
   </style>
 </head>
 <body>
@@ -51,12 +65,16 @@
         <option>Class 11</option><option>Class 12</option>
         <option>JEE Main</option><option>JEE Advanced</option>
       </select>
+
       <label>Subject</label>
       <input id="courseSubject" required placeholder="Physics / Maths / Chemistry">
+
       <label>Course title</label>
       <input id="courseTitle" required placeholder="Course title">
+
       <label>Description</label>
       <textarea id="courseDescription" placeholder="Course description"></textarea>
+
       <button type="submit">Save Course</button>
     </form>
   </section>
@@ -73,10 +91,13 @@
       <select id="testCourse" required>
         <option value="">Select course</option>
       </select>
+
       <label>Test title</label>
       <input id="testTitle" required placeholder="JEE Mock Test 1">
+
       <label>Description</label>
       <textarea id="testDescription" placeholder="Test details"></textarea>
+
       <div class="grid">
         <div>
           <label>Duration (minutes)</label>
@@ -87,15 +108,19 @@
           <input id="testMarks" type="number" min="1" value="300" required>
         </div>
       </div>
+
       <label>Start date and time (optional)</label>
       <input id="testStart" type="datetime-local">
+
       <label>End date and time (optional)</label>
       <input id="testEnd" type="datetime-local">
+
       <label>Test status</label>
       <select id="testPublished">
         <option value="false">Draft - Students cannot see it</option>
         <option value="true">Publish - Students can see it</option>
       </select>
+
       <button type="submit">Create Test</button>
     </form>
   </section>
@@ -107,14 +132,17 @@
       <select id="questionTest" required>
         <option value="">Select test</option>
       </select>
+
       <label>Question</label>
       <textarea id="questionText" required placeholder="Enter question"></textarea>
+
       <div class="grid">
         <div><label>Option A</label><input id="optionA" required></div>
         <div><label>Option B</label><input id="optionB" required></div>
         <div><label>Option C</label><input id="optionC" required></div>
         <div><label>Option D</label><input id="optionD" required></div>
       </div>
+
       <label>Correct answer</label>
       <select id="correctOption" required>
         <option value="">Select correct option</option>
@@ -123,10 +151,18 @@
         <option value="C">Option C</option>
         <option value="D">Option D</option>
       </select>
+
       <div class="grid">
-        <div><label>Marks for correct answer</label><input id="questionMarks" type="number" value="4" step="0.25" required></div>
-        <div><label>Negative marks</label><input id="negativeMarks" type="number" value="1" step="0.25" required></div>
+        <div>
+          <label>Marks for correct answer</label>
+          <input id="questionMarks" type="number" value="4" step="0.25" required>
+        </div>
+        <div>
+          <label>Negative marks</label>
+          <input id="negativeMarks" type="number" value="1" step="0.25" required>
+        </div>
       </div>
+
       <button type="submit">Save Question</button>
     </form>
   </section>
@@ -134,6 +170,36 @@
   <section>
     <h2>All Online Tests</h2>
     <div id="testList">Loading tests...</div>
+  </section>
+
+  <!-- ADMIN RESULT PANEL -->
+  <section>
+    <h2>📊 Admin Result Panel</h2>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <strong>Total Attempts</strong>
+        <h3 id="totalAttempts">0</h3>
+      </div>
+
+      <div class="stat-box">
+        <strong>Submitted Tests</strong>
+        <h3 id="submittedTests">0</h3>
+      </div>
+
+      <div class="stat-box">
+        <strong>Red Zone Flags</strong>
+        <h3 id="redZoneCount">0</h3>
+      </div>
+    </div>
+
+    <button type="button" id="refreshResults">Refresh Results</button>
+
+    <div id="adminResultsMessage" class="status">
+      Loading results...
+    </div>
+
+    <div id="adminResultsList"></div>
   </section>
 
   <button class="danger" id="logoutButton">Logout</button>
@@ -159,6 +225,7 @@ function escapeHTML(value) {
 
 async function checkAdmin() {
   const {data:{user}, error} = await sb.auth.getUser();
+
   if(error || !user) {
     location.href = "login.html";
     return false;
@@ -203,12 +270,14 @@ async function loadCourses() {
   data.forEach(course => {
     const item = document.createElement("div");
     item.className = "item";
+
     item.innerHTML = `
       <strong>${escapeHTML(course.title)}</strong>
       <p>${escapeHTML(course.class_level)} | ${escapeHTML(course.subject)}</p>
       <p class="muted">${escapeHTML(course.description || "")}</p>
       <button class="danger" data-delete-course="${course.id}">Delete</button>
     `;
+
     $("courseList").appendChild(item);
 
     const option = document.createElement("option");
@@ -220,6 +289,7 @@ async function loadCourses() {
 
 $("courseForm").addEventListener("submit", async event => {
   event.preventDefault();
+
   const course = {
     class_level: $("courseClass").value,
     subject: $("courseSubject").value.trim(),
@@ -228,6 +298,7 @@ $("courseForm").addEventListener("submit", async event => {
   };
 
   const {error} = await sb.from("courses").insert(course);
+
   if(error) return alert("Course error: " + error.message);
 
   alert("Course saved successfully!");
@@ -238,10 +309,13 @@ $("courseForm").addEventListener("submit", async event => {
 $("courseList").addEventListener("click", async event => {
   const id = event.target.dataset.deleteCourse;
   if(!id) return;
+
   if(!confirm("Delete this course? Its linked materials and tests may also be deleted.")) return;
 
   const {error} = await sb.from("courses").delete().eq("id", id);
+
   if(error) return alert(error.message);
+
   await loadCourses();
 });
 
@@ -273,6 +347,7 @@ async function loadTests() {
 
     const item = document.createElement("div");
     item.className = "item";
+
     item.innerHTML = `
       <strong>${escapeHTML(test.title)}</strong>
       <p>${test.duration_minutes} minutes | ${test.total_marks} marks</p>
@@ -282,6 +357,7 @@ async function loadTests() {
         ${test.is_published ? "Unpublish" : "Publish"}
       </button>
     `;
+
     $("testList").appendChild(item);
   });
 }
@@ -308,12 +384,14 @@ $("testForm").addEventListener("submit", async event => {
   }
 
   const {error} = await sb.from("tests").insert(test);
+
   if(error) return alert("Test creation error: " + error.message);
 
   alert("Test created successfully!");
   event.target.reset();
   $("testDuration").value = 180;
   $("testMarks").value = 300;
+
   await loadTests();
 });
 
@@ -321,6 +399,7 @@ $("questionForm").addEventListener("submit", async event => {
   event.preventDefault();
 
   const testId = Number($("questionTest").value);
+
   const {data:existing, error:countError} = await sb
     .from("test_questions")
     .select("id")
@@ -359,6 +438,7 @@ $("questionForm").addEventListener("submit", async event => {
   }
 
   alert("Question and answer key saved!");
+
   const selectedTest = $("questionTest").value;
   event.target.reset();
   $("questionTest").value = selectedTest;
@@ -371,14 +451,93 @@ $("testList").addEventListener("click", async event => {
   if(!id) return;
 
   const currentlyPublished = event.target.dataset.published === "true";
+
   const {error} = await sb
     .from("tests")
     .update({is_published: !currentlyPublished})
     .eq("id", id);
 
   if(error) return alert("Update error: " + error.message);
+
   await loadTests();
 });
+
+/* ADMIN RESULT LOADER */
+async function loadAdminResults() {
+  const message = $("adminResultsMessage");
+  const list = $("adminResultsList");
+
+  message.textContent = "Loading student results...";
+  list.innerHTML = "";
+
+  const {data, error} = await sb.rpc("get_admin_test_results");
+
+  if(error) {
+    message.textContent = "Results loading error: " + error.message;
+    return;
+  }
+
+  const results = Array.isArray(data) ? data : [];
+
+  $("totalAttempts").textContent = results.length;
+
+  $("submittedTests").textContent =
+    results.filter(r => r.status === "Submitted").length;
+
+  $("redZoneCount").textContent =
+    results.filter(r => r.is_red_zone === true).length;
+
+  if(!results.length) {
+    message.textContent = "No student attempts found yet.";
+    return;
+  }
+
+  message.textContent = results.length + " student attempt(s) found.";
+
+  results.forEach(result => {
+    const item = document.createElement("div");
+    item.className = "result-item";
+
+    const title = document.createElement("h3");
+    title.textContent = result.student_name || "Student";
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Class: " + (result.class_level || "Not added") +
+      " | Test: " + (result.test_title || "Unknown");
+
+    const score = document.createElement("p");
+    score.textContent = "Score: " +
+      (result.status === "Submitted" ? (result.score ?? "Not scored") : "Not scored") +
+      " / " + (result.total_marks ?? "N/A");
+
+    const status = document.createElement("p");
+    status.textContent = "Status: " + (result.status || "Unknown");
+
+    const warnings = document.createElement("p");
+    warnings.textContent = "Tab warnings: " + (result.warning_count ?? 0);
+
+    const red = document.createElement("p");
+    red.textContent = result.is_red_zone
+      ? "RED ZONE: Flagged for admin review"
+      : "Red Zone: No flag";
+
+    if(result.is_red_zone) {
+      red.className = "flag";
+    }
+
+    const date = document.createElement("p");
+    date.className = "muted";
+    date.textContent = result.submitted_at
+      ? "Submitted: " + new Date(result.submitted_at).toLocaleString()
+      : "Not submitted yet";
+
+    item.append(title, details, score, status, warnings, red, date);
+    list.appendChild(item);
+  });
+}
+
+$("refreshResults").addEventListener("click", loadAdminResults);
 
 $("logoutButton").addEventListener("click", async () => {
   await sb.auth.signOut();
@@ -387,9 +546,12 @@ $("logoutButton").addEventListener("click", async () => {
 
 async function init() {
   const allowed = await checkAdmin();
+
   if(!allowed) return;
+
   await loadCourses();
   await loadTests();
+  await loadAdminResults();
 }
 
 init();
