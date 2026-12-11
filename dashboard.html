@@ -4,121 +4,683 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Dashboard | SWARAJ.COM</title>
+<title>BOOSTER GURU | Student Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap');
+
+:root{
+ --bg:#050914;
+ --panel:#0b1427;
+ --gold:#ffd45a;
+ --gold2:#ffad16;
+ --blue:#04bfff;
+ --purple:#c044ff;
+ --text:#f6f7ff;
+ --muted:#aab5d0;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f4f6ff;color:#202746}
-header{background:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;box-shadow:0 3px 15px #0000000c}
-.logo{font-size:25px;font-weight:900;color:#5145cd}
-header a{text-decoration:none;color:#5145cd;font-weight:bold}
-.container{padding:35px 7%;max-width:1250px;margin:auto}
-.welcome{background:linear-gradient(120deg,#5145cd,#8873ee);color:white;padding:35px;border-radius:20px}
-.welcome h1{font-size:30px;margin-bottom:12px}
-.welcome p{color:#eceaff;line-height:1.6}
-.profile{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:25px 0}
-.info,.card,.test-card,.result-card,.leader-card{background:white;padding:24px;border-radius:16px;box-shadow:0 5px 20px #00000008}
-.info h3{font-size:14px;color:#737b96;margin-bottom:12px}
-.info p{font-size:20px;font-weight:bold;overflow-wrap:anywhere}
-.heading{margin:35px 0 18px;font-size:24px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card .emoji{font-size:36px}
-.card h3{margin:15px 0 10px}
-.card p{color:#737b96;line-height:1.5;font-size:14px}
-.card a,.test-card a{display:inline-block;margin-top:17px;background:#5145cd;color:white;text-decoration:none;padding:11px 17px;border-radius:9px;font-weight:bold;font-size:14px}
-#message,#testMessage,#historyMessage,#leaderMessage{margin:15px 0;color:#5145cd;font-weight:bold}
-.test-list,.result-list,.leader-list{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.test-card h3,.result-card h3,.leader-card h3{margin-bottom:12px;color:#273b70}
-.test-card p,.result-card p,.leader-card p{color:#737b96;line-height:1.7;font-size:14px}
-.test-status{display:inline-block;background:#e5f8ec;color:#18733a;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-top:12px}
-.result-score{font-size:25px;font-weight:bold;color:#5145cd;margin:10px 0}
-.leader-row{display:flex;justify-content:space-between;gap:10px;padding:12px 5px;border-bottom:1px solid #eee;font-size:14px}
+html{scroll-behavior:smooth}
+body{
+ font-family:Inter,Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+.topbar{
+ min-height:82px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:18px;
+ padding:14px 25px;
+ background:#050914;
+ border-bottom:1px solid #28334e;
+ position:sticky;
+ top:0;
+ z-index:20;
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ min-width:220px;
+}
+.brand-icon{
+ width:58px;height:58px;
+ display:grid;place-items:center;
+ border:2px solid var(--gold);
+ border-radius:50%;
+ color:var(--gold);
+ font-size:30px;
+ box-shadow:0 0 20px #ffc83d55;
+}
+.brand-name{
+ font-family:"Playfair Display",serif;
+ font-weight:800;
+ font-size:24px;
+ line-height:1.05;
+ color:#fff;
+}
+.brand-name span{color:var(--gold)}
+.nav{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+ justify-content:center;
+}
+.nav a{
+ padding:12px 13px;
+ border-radius:25px;
+ font-size:12px;
+ font-weight:700;
+ color:#e8edff;
+ transition:.2s;
+}
+.nav a:hover,.nav a.active{
+ background:linear-gradient(120deg,#ffe78a,#ffb51b);
+ color:#171000;
+ box-shadow:0 0 18px #ffca4c88;
+}
+.profile-menu{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ font-weight:700;
+ white-space:nowrap;
+}
+.avatar{
+ width:43px;height:43px;
+ border-radius:50%;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#ffe18a,#ad6b11);
+ border:2px solid var(--gold);
+ color:#251600;
+ font-size:19px;
+}
+.profile-name{max-width:130px;overflow:hidden;text-overflow:ellipsis}
+.search-row{
+ display:flex;
+ justify-content:center;
+ padding:14px 25px;
+ background:#080f20;
+ border-bottom:1px solid #1d2b48;
+}
+.search-box{
+ width:min(850px,100%);
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:13px 20px;
+ border-radius:30px;
+ background:#111d35;
+ border:1px solid #344361;
+ color:var(--muted);
+}
+.search-box input{
+ width:100%;
+ border:0;outline:0;
+ background:transparent;
+ color:white;
+ font-size:14px;
+}
+.layout{
+ display:grid;
+ grid-template-columns:190px minmax(0,1fr);
+ gap:18px;
+ max-width:1600px;
+ margin:auto;
+ padding:18px;
+}
+.sidebar{
+ background:linear-gradient(180deg,#0b1428,#080d19);
+ border:1px solid #263653;
+ border-radius:18px;
+ padding:18px 12px;
+ min-height:calc(100vh - 150px);
+ display:flex;
+ flex-direction:column;
+ gap:9px;
+}
+.side-link{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:14px 12px;
+ border-radius:12px;
+ color:#d9e1f5;
+ font-size:13px;
+ font-weight:700;
+ transition:.2s;
+}
+.side-link span{font-size:20px}
+.side-link:hover,.side-link.selected{
+ background:linear-gradient(110deg,#ffe27c,#d58a0b);
+ color:#1a1200;
+ box-shadow:0 0 18px #ffbd3977;
+}
+.sidebar-note{
+ margin-top:auto;
+ padding:17px 10px;
+ text-align:center;
+ border:1px solid #88621e;
+ border-radius:14px;
+ background:linear-gradient(160deg,#1b1730,#090e1e);
+}
+.sidebar-note .trophy{font-size:45px}
+.sidebar-note h3{color:var(--gold);font-size:14px;margin:8px 0}
+.sidebar-note p{font-size:11px;color:var(--muted);line-height:1.5}
+.main{min-width:0}
+.hero{
+ min-height:225px;
+ border-radius:20px;
+ overflow:hidden;
+ border:1px solid #d8a839;
+ background:
+ radial-gradient(ellipse at 75% 35%,#ff9e4b55,transparent 28%),
+ radial-gradient(ellipse at 90% 75%,#008eff55,transparent 35%),
+ linear-gradient(115deg,#07152e,#112c58 55%,#07152b);
+ position:relative;
+ padding:35px;
+ display:flex;
+ align-items:center;
+ box-shadow:0 0 25px #008cff20,inset 0 0 30px #008cff18;
+}
+.hero:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:
+ radial-gradient(circle at 78% 20%,#fff7 0 1px,transparent 2px),
+ radial-gradient(circle at 84% 60%,#ffe17b 0 2px,transparent 3px),
+ radial-gradient(circle at 67% 75%,#65cfff 0 1px,transparent 2px);
+ background-size:90px 70px,130px 90px,70px 100px;
+ opacity:.8;
+ pointer-events:none;
+}
+.hero-content{position:relative;z-index:1;max-width:700px}
+.hero h1{
+ font-size:clamp(27px,4vw,46px);
+ font-weight:900;
+ line-height:1.15;
+ letter-spacing:-1.5px;
+}
+.hero h1 span{
+ color:var(--gold);
+ text-shadow:0 0 20px #ffb72c66;
+}
+.hero p{
+ margin-top:15px;
+ color:#e7efff;
+ font-size:15px;
+ font-weight:600;
+}
+.hero-points{color:var(--gold);padding:0 7px}
+.gold-button{
+ display:inline-block;
+ margin-top:22px;
+ padding:13px 23px;
+ border-radius:30px;
+ background:linear-gradient(110deg,#fff0a5,#ffbf2e,#e88d08);
+ color:#201500;
+ font-weight:900;
+ box-shadow:0 0 22px #ffc13f88;
+}
+.hero-side{
+ position:absolute;
+ right:5%;
+ bottom:25px;
+ color:#fff;
+ font-family:"Playfair Display",serif;
+ font-style:italic;
+ font-size:clamp(16px,2.4vw,28px);
+ text-align:center;
+ text-shadow:0 2px 12px #000;
+}
+.hero-side span{display:block;color:var(--gold);font-size:13px;margin-top:8px}
+.section-title{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin:27px 0 15px;
+ font-family:"Playfair Display",serif;
+ font-size:25px;
+ color:#ffe38a;
+}
+.section-title:after{
+ content:"";
+ height:1px;
+ flex:1;
+ background:linear-gradient(90deg,#e5b53e,transparent);
+}
+.overview-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:16px;
+ margin-top:17px;
+}
+.overview-card{
+ min-height:180px;
+ border-radius:18px;
+ padding:22px;
+ position:relative;
+ overflow:hidden;
+}
+.overview-card h2{font-size:20px;margin-bottom:15px}
+.overview-card p{font-size:14px;color:#e5eaff;line-height:1.7}
+.test-overview{
+ background:linear-gradient(120deg,#041c45,#07518b,#06152e);
+ border:1px solid #00baff;
+ box-shadow:inset 0 0 30px #009cff22;
+}
+.danger-overview{
+ background:linear-gradient(120deg,#300b2d,#780d52,#160c29);
+ border:1px solid #ff39ad;
+ box-shadow:inset 0 0 30px #ff168822;
+}
+.overview-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.view-link{
+ padding:9px 16px;
+ border-radius:25px;
+ border:1px solid currentColor;
+ font-size:12px;
+ font-weight:800;
+}
+.test-overview .view-link{color:#70dcff}
+.danger-overview .view-link{color:#ff9be0}
+.progress-row{display:flex;align-items:center;gap:22px;margin-top:12px}
+.progress-ring{
+ width:100px;height:100px;flex:none;
+ border-radius:50%;
+ display:grid;place-items:center;
+ border:8px solid #08baff;
+ box-shadow:0 0 20px #00baff77,inset 0 0 18px #00baff55;
+ font-size:26px;font-weight:900;
+}
+.progress-copy strong{font-size:28px;display:block;margin:4px 0}
+.danger-message{
+ display:inline-block;
+ margin-top:15px;
+ padding:13px 17px;
+ border-radius:12px;
+ background:#8e164e;
+ border:1px solid #ff5da9;
+ font-size:13px;
+}
+.gurus-panel{
+ margin-top:18px;
+ border:1px solid #b98b2c;
+ border-radius:20px;
+ padding:18px;
+ background:linear-gradient(145deg,#0e101c,#080b16);
+ box-shadow:0 0 24px #ffbd241c;
+}
+.gurus-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:16px;
+}
+.gurus-heading h2{
+ color:#ffe38a;
+ font-family:"Playfair Display",serif;
+ font-size:25px;
+}
+.gurus-heading span{font-size:11px;color:#f7d66e}
+.guru-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.guru-card{
+ min-height:95px;
+ display:flex;
+ align-items:center;
+ gap:15px;
+ padding:14px;
+ border-radius:16px;
+ border:1px solid var(--edge);
+ background:linear-gradient(110deg,var(--c1),var(--c2));
+ box-shadow:inset 0 0 25px #ffffff0b;
+ transition:.2s;
+}
+.guru-card:hover{transform:translateY(-3px);filter:brightness(1.15)}
+.guru-icon{font-size:36px;min-width:48px;text-align:center}
+.guru-card h3{font-size:15px;line-height:1.35}
+.guru-card p{font-size:11px;color:#e5e9ff;margin-top:4px}
+.guru-arrow{
+ margin-left:auto;
+ width:34px;height:34px;flex:none;
+ border-radius:50%;
+ display:grid;place-items:center;
+ border:2px solid var(--gold);
+ color:var(--gold);
+ font-size:20px;
+}
+.guru-purple{--c1:#460b70;--c2:#170c3c;--edge:#e34bff}
+.guru-blue{--c1:#07528e;--c2:#061c4b;--edge:#16baff}
+.guru-green{--c1:#07572f;--c2:#062d24;--edge:#65ff6b}
+.guru-orange{--c1:#985000;--c2:#351805;--edge:#ffb52e}
+.guru-cyan{--c1:#006d76;--c2:#07303c;--edge:#1cf5e8}
+.guru-gold{--c1:#41200b;--c2:#190d28;--edge:#cda4ff}
+.potential{
+ margin-top:18px;
+ padding:25px 15px;
+ text-align:center;
+ border-radius:18px;
+ border:1px solid #c79b37;
+ background:radial-gradient(ellipse at 50% 100%,#16416b,#080e20 65%);
+}
+.potential .crown{font-size:35px}
+.potential h2{font-family:"Playfair Display",serif;font-size:25px;margin:10px 0;color:#ffe28a}
+.potential p{font-size:13px;color:var(--muted)}
+.data-section{
+ margin-top:28px;
+ padding:20px;
+ background:#0b1426;
+ border:1px solid #273958;
+ border-radius:18px;
+}
+.data-section .section-title{margin:0 0 15px}
+#message,#testMessage,#historyMessage,#leaderMessage{
+ margin:12px 0;
+ color:#9dcfff;
+ font-size:13px;
+}
+.test-list,.result-list,.leader-list{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+.test-card,.result-card,.leader-card{
+ background:linear-gradient(145deg,#121e35,#0a1222);
+ padding:20px;
+ border-radius:15px;
+ border:1px solid #2a3d60;
+ min-width:0;
+}
+.test-card h3,.result-card h3,.leader-card h3{margin-bottom:12px;color:#ffe18a}
+.test-card p,.result-card p,.leader-card p{color:#b5c1d9;line-height:1.7;font-size:13px;overflow-wrap:anywhere}
+.test-card a{
+ display:inline-block;margin-top:15px;padding:10px 16px;
+ background:linear-gradient(100deg,#ffe58a,#e99b17);
+ color:#171000;border-radius:9px;font-weight:900;font-size:13px;
+}
+.test-status{
+ display:inline-block;margin-top:12px;padding:6px 10px;
+ border-radius:20px;background:#123b32;color:#7affbd;font-size:11px;font-weight:800;
+}
+.result-score{font-size:25px;font-weight:900;color:#50caff;margin:10px 0}
+.leader-row{
+ display:flex;justify-content:space-between;gap:10px;
+ padding:12px 5px;border-bottom:1px solid #263550;font-size:13px;
+}
 .leader-row:last-child{border-bottom:0}
-.leader-rank{font-weight:bold;color:#5145cd;min-width:35px}
+.leader-rank{font-weight:900;color:var(--gold);min-width:35px}
 .leader-name{flex:1;overflow-wrap:anywhere}
-.leader-score{font-weight:bold}
-.empty{background:white;padding:20px;border-radius:12px;color:#737b96;grid-column:1/-1}
-.actions{margin-top:30px}
-.logout{background:#e54848;color:white;border:0;border-radius:10px;padding:13px 22px;font-weight:bold;cursor:pointer;font-size:15px}
-footer{text-align:center;padding:25px;color:#737b96}
-@media(max-width:750px){
-.profile,.cards,.test-list,.result-list,.leader-list{grid-template-columns:1fr}
-.container{padding:25px 5%}
-.welcome h1{font-size:25px}
+.leader-score{font-weight:800;color:#72dfff}
+.empty{
+ background:#111d32;padding:18px;border-radius:12px;color:#b5c1d9;
+ grid-column:1/-1;
+}
+.actions{margin-top:25px}
+.logout{
+ background:#a52236;color:white;border:1px solid #ff6177;
+ border-radius:10px;padding:12px 22px;font-weight:800;
+}
+footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
+.mobile-menu{display:none}
+@media(max-width:1050px){
+ .topbar{flex-wrap:wrap}
+ .brand{min-width:unset}
+ .nav{order:3;width:100%}
+ .layout{grid-template-columns:155px minmax(0,1fr)}
+ .hero-side{display:none}
+}
+@media(max-width:720px){
+ .topbar{padding:12px}
+ .brand-icon{width:45px;height:45px;font-size:24px}
+ .brand-name{font-size:19px}
+ .profile-name{max-width:85px;font-size:12px}
+ .nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
+ .nav a{white-space:nowrap;font-size:11px}
+ .search-row{padding:10px 12px}
+ .layout{display:block;padding:12px}
+ .sidebar{
+  min-height:unset;display:grid;grid-template-columns:repeat(4,1fr);
+  padding:8px;gap:5px;margin-bottom:13px;
+ }
+ .side-link{justify-content:center;flex-direction:column;gap:3px;padding:9px 3px;font-size:10px}
+ .side-link span{font-size:18px}
+ .sidebar-note{display:none}
+ .hero{padding:25px 20px;min-height:200px}
+ .hero h1{font-size:29px}
+ .hero p{font-size:12px;line-height:1.7}
+ .overview-grid,.guru-grid,.test-list,.result-list,.leader-list{grid-template-columns:1fr}
+ .overview-card{min-height:160px;padding:17px}
+ .gurus-panel{padding:13px}
+ .gurus-heading h2{font-size:21px}
+ .gurus-heading span{display:none}
+ .section-title{font-size:21px}
+ .data-section{padding:14px}
 }
 </style>
 </head>
 
 <body>
-<header>
- <div class="logo">SWARAJ.COM</div>
- <a href="index.html">← Back to Home</a>
+
+<header class="topbar">
+ <a href="index.html" class="brand">
+  <div class="brand-icon">👑</div>
+  <div class="brand-name">BOOSTER<br><span>GURU</span></div>
+ </a>
+
+ <nav class="nav">
+  <a href="index.html">⌂ Home</a>
+  <a href="#gurus">👑 BOOSTER GURU</a>
+  <a href="#gurus">♟ GURUS</a>
+  <a href="#analysis">▥ Student Analysis</a>
+  <a href="#jee-main">JEE Main</a>
+  <a href="#jee-advanced">JEE Advanced</a>
+ </nav>
+
+ <div class="profile-menu">
+  <div class="avatar">👤</div>
+  <span class="profile-name" id="topStudentName">Student</span>
+ </div>
 </header>
 
-<main class="container">
- <div class="welcome">
-  <h1>Welcome, <span id="studentName">Student</span>! 🎓</h1>
-  <p>Your learning journey continues here. Keep learning and keep growing!</p>
+<div class="search-row">
+ <div class="search-box">
+  <span>⌕</span>
+  <input type="search" id="dashboardSearch" placeholder="Search anything...">
  </div>
+</div>
 
- <h2 class="heading">My Profile</h2>
- <div class="profile">
-  <div class="info">
-   <h3>STUDENT NAME</h3>
-   <p id="name">Loading...</p>
+<div class="layout">
+
+ <aside class="sidebar">
+  <a class="side-link selected" href="index.html"><span>🏠</span>Home</a>
+  <a class="side-link" href="#tests"><span>📝</span>Tests</a>
+  <a class="side-link" href="#analysis"><span>📊</span>Analysis</a>
+  <a class="side-link" href="courses.html"><span>📚</span>Study Material</a>
+  <a class="side-link" href="#gurus"><span>👑</span>GURUS</a>
+  <a class="side-link" href="#profile"><span>⚙️</span>Profile</a>
+  <a class="side-link" href="#" onclick="logout();return false;"><span>↪</span>Logout</a>
+
+  <div class="sidebar-note">
+   <div class="trophy">🏆</div>
+   <h3>DREAM BIG</h3>
+   <p>Keep learning.<br>Keep growing.<br>Achieve bigger goals.</p>
   </div>
-  <div class="info">
-   <h3>MOBILE NUMBER</h3>
-   <p id="mobile">Loading...</p>
+ </aside>
+
+ <main class="main">
+
+  <section class="hero">
+   <div class="hero-content">
+    <h1>SAY HI TO YOUR <span>BOOSTER GURU</span></h1>
+    <p>Learn Smart <span class="hero-points">•</span> Practice Hard <span class="hero-points">•</span> Crack Your Goals</p>
+    <a class="gold-button" href="#gurus">Explore Now →</a>
+   </div>
+   <div class="hero-side">
+    Together<br>Towards Success...
+    <span>YOUR LEARNING JOURNEY STARTS HERE</span>
+   </div>
+  </section>
+
+  <section class="overview-grid" id="analysis">
+
+   <div class="overview-card test-overview">
+    <div class="overview-top">
+     <h2>🚀 BOOSTER Tests</h2>
+     <a href="#tests" class="view-link">View →</a>
+    </div>
+    <div class="progress-row">
+     <div class="progress-ring">0%</div>
+     <div class="progress-copy">
+      <p>Performance analysis</p>
+      <strong>0 / 20</strong>
+      <p>Questions solved today</p>
+     </div>
+    </div>
+   </div>
+
+   <div class="overview-card danger-overview">
+    <div class="overview-top">
+     <h2>⚠️ Danger areas & remedies</h2>
+     <a href="#results" class="view-link">View →</a>
+    </div>
+    <p>Danger areas in Maths, Chemistry and Physics</p>
+    <div class="danger-message">✖ &nbsp; No remedies waiting.</div>
+   </div>
+
+  </section>
+
+  <section class="gurus-panel" id="gurus">
+   <div class="gurus-heading">
+    <h2>👑 Meet Your GURUS</h2>
+    <span>Your Personalized Learning Hub</span>
+   </div>
+
+   <div class="guru-grid">
+
+    <a class="guru-card guru-purple" href="courses.html">
+     <div class="guru-icon">📚</div>
+     <div>
+      <h3>Study Material GURU</h3>
+      <p>Full Syllabus</p>
+     </div>
+     <div class="guru-arrow">›</div>
+    </a>
+
+    <a class="guru-card guru-blue" href="#tests">
+     <div class="guru-icon">✍️</div>
+     <div>
+      <h3>Practice GURU</h3>
+      <p>Practice and improve</p>
+     </div>
+     <div class="guru-arrow">›</div>
+    </a>
+
+    <a class="guru-card guru-green" href="courses.html">
+     <div class="guru-icon">📜</div>
+     <div>
+      <h3>Formula Sheet GURU</h3>
+      <p>Important formulas</p>
+     </div>
+     <div class="guru-arrow">›</div>
+    </a>
+
+    <a class="guru-card guru-orange" href="#results">
+     <div class="guru-icon">📈</div>
+     <div>
+      <h3>Backlog Remover GURU</h3>
+      <p>Organize your learning</p>
+     </div>
+     <div class="guru-arrow">›</div>
+    </a>
+
+    <a class="guru-card guru-cyan" href="courses.html">
+     <div class="guru-icon">🔄</div>
+     <div>
+      <h3>Revision GURU</h3>
+      <p>Revise your concepts</p>
+     </div>
+     <div class="guru-arrow">›</div>
+    </a>
+
+    <a class="guru-card guru-gold" href="#booster">
+     <div class="guru-icon">♟️</div>
+     <div>
+      <h3>BOOSTER GURU</h3>
+      <p>Your learning companion</p>
+     </div>
+     <div class="guru-arrow">›</div>
+    </a>
+
+   </div>
+  </section>
+
+  <section class="potential" id="booster">
+   <div class="crown">👑</div>
+   <h2>Your Potential is Limitless</h2>
+   <p>Stay focused. Stay consistent. Keep going!</p>
+   <a class="gold-button" href="#tests">Keep Going! →</a>
+  </section>
+
+  <section class="data-section" id="profile">
+   <h2 class="section-title">👤 My Profile</h2>
+   <div class="profile">
+    <div class="info">
+     <h3>STUDENT NAME</h3>
+     <p id="name">Loading...</p>
+    </div>
+    <div class="info">
+     <h3>MOBILE NUMBER</h3>
+     <p id="mobile">Loading...</p>
+    </div>
+    <div class="info">
+     <h3>CLASS</h3>
+     <p id="classLevel">Loading...</p>
+    </div>
+   </div>
+  </section>
+
+  <section class="data-section" id="tests">
+   <h2 class="section-title">📝 Available Online Tests</h2>
+   <p id="testMessage">Loading published tests...</p>
+   <div class="test-list" id="testList"></div>
+  </section>
+
+  <section class="data-section" id="results">
+   <h2 class="section-title">🏆 My Result History</h2>
+   <p id="historyMessage">Loading your results...</p>
+   <div class="result-list" id="resultList"></div>
+  </section>
+
+  <section class="data-section">
+   <h2 class="section-title">🥇 Test Leaderboard</h2>
+   <p id="leaderMessage">Loading leaderboard...</p>
+   <div class="leader-list" id="leaderList"></div>
+  </section>
+
+  <p id="message">Checking your login...</p>
+
+  <div class="actions">
+   <button class="logout" onclick="logout()">Logout</button>
   </div>
-  <div class="info">
-   <h3>CLASS</h3>
-   <p id="classLevel">Loading...</p>
-  </div>
- </div>
 
- <h2 class="heading">My Learning</h2>
- <div class="cards">
-  <div class="card">
-   <div class="emoji">📚</div>
-   <h3>My Courses</h3>
-   <p>Explore your class subjects and available courses.</p>
-   <a href="courses.html">Explore Courses</a>
-  </div>
-  <div class="card">
-   <div class="emoji">📖</div>
-   <h3>Study Materials</h3>
-   <p>Find notes and learning resources for your studies.</p>
-   <a href="courses.html">View Materials</a>
-  </div>
-  <div class="card">
-   <div class="emoji">🏠</div>
-   <h3>Home Page</h3>
-   <p>Return to the SWARAJ.COM home page.</p>
-   <a href="index.html">Go to Home</a>
-  </div>
- </div>
+ </main>
+</div>
 
- <h2 class="heading">📝 Available Online Tests</h2>
- <p id="testMessage">Loading published tests...</p>
- <div class="test-list" id="testList"></div>
-
- <h2 class="heading">🏆 My Result History</h2>
- <p id="historyMessage">Loading your results...</p>
- <div class="result-list" id="resultList"></div>
-
- <h2 class="heading">🥇 Test Leaderboard</h2>
- <p id="leaderMessage">Loading leaderboard...</p>
- <div class="leader-list" id="leaderList"></div>
-
- <p id="message">Checking your login...</p>
- <div class="actions">
-  <button class="logout" onclick="logout()">Logout</button>
- </div>
-</main>
-
-<footer>SWARAJ.COM | Learn Without Limits</footer>
+<footer>BOOSTER GURU | Learn Without Limits</footer>
 
 <script>
 const sb = window.supabase.createClient(
@@ -154,7 +716,9 @@ async function loadDashboard(){
  }
 
  const studentName = profile.full_name || "Student";
+
  document.getElementById("studentName").textContent = studentName;
+ document.getElementById("topStudentName").textContent = studentName;
  document.getElementById("name").textContent = studentName;
  document.getElementById("mobile").textContent = profile.mobile || "Not added";
  document.getElementById("classLevel").textContent = profile.class_level || "Not added";
@@ -350,7 +914,17 @@ async function logout(){
  window.location.href="login.html";
 }
 
+/* Dashboard search: filters visible GURU cards and test cards */
+document.getElementById("dashboardSearch").addEventListener("input",function(){
+ const query = this.value.toLowerCase().trim();
+
+ document.querySelectorAll(".guru-card,.test-card").forEach(card=>{
+  card.style.display = card.textContent.toLowerCase().includes(query) ? "" : "none";
+ });
+});
+
 loadDashboard();
 </script>
+
 </body>
 </html>
