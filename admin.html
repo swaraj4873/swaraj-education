@@ -1,857 +1,597 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>BOOSTER GURU 2.0 - Admin Panel</title>
 <meta name="description" content="BOOSTER GURU 2.0 administration panel.">
-<meta name="application-name" content="BOOSTER GURU 2.0">
 <meta name="robots" content="noindex, nofollow">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
-header{background:#102448;color:white;padding:20px}
-header h1{margin:0}
-main{max-width:1000px;margin:25px auto;padding:0 15px}
-section{background:white;padding:22px;margin-bottom:22px;border-radius:12px;box-shadow:0 3px 12px #0000000c}
-h2{margin-top:0;color:#173b70}
-input,select,textarea{width:100%;padding:11px;margin:7px 0 13px;border:1px solid #ccd5e2;border-radius:7px;font-size:15px}
-textarea{min-height:75px}
-button{background:#1769d2;color:white;border:0;padding:11px 17px;border-radius:7px;cursor:pointer;margin:4px}
-button:hover{background:#0d4fa7}
-button:disabled{opacity:.6;cursor:not-allowed}
-button.danger{background:#d93636}
-button.secondary{background:#52657e}
-.item{border:1px solid #e0e6ef;padding:14px;border-radius:9px;margin:10px 0}
-.muted{color:#68758a;font-size:14px}
-.status{padding:10px;border-radius:7px;background:#edf4ff;margin:10px 0}
+:root{--navy:#101d36;--navy2:#1b3155;--gold:#f2b84b;--bg:#f4f6fb;--ink:#17243a;--muted:#718096;--line:#e6ebf2}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:linear-gradient(180deg,#101d36,#0b162a);color:white;padding:25px 15px;display:flex;flex-direction:column;z-index:10}
+.brand{display:flex;gap:12px;align-items:center;padding:0 9px 25px;border-bottom:1px solid #ffffff20}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#ffdc8d,var(--gold));display:grid;place-items:center;color:#17243a;font-weight:900}
+.brand strong{display:block;font-size:14px;letter-spacing:.4px}
+.brand small{display:block;color:#aebbd0;font-size:10px;letter-spacing:1.5px;margin-top:4px}
+.nav-label{padding:24px 12px 9px;color:#8494ae;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.nav-link{display:flex;gap:12px;align-items:center;text-decoration:none;color:#c7d2e2;padding:12px;border-radius:10px;font-size:13px;font-weight:650;margin:2px 0}
+.nav-link:hover,.nav-link.active{background:#ffffff15;color:white}
+.nav-link.active{box-shadow:inset 3px 0 var(--gold)}
+.nav-icon{width:20px;text-align:center}
+.sidebar-bottom{margin-top:auto;padding:14px 10px 0;border-top:1px solid #ffffff20;color:#aebbd0;font-size:11px}
+.main-area{margin-left:245px;min-height:100vh}
+.topbar{height:74px;background:#ffffffed;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.topbar-title{font-size:12px;color:var(--muted)}
+.topbar-title strong{display:block;color:var(--ink);font-size:16px;margin-top:3px}
+.admin-chip{background:#f7f9fc;border:1px solid var(--line);border-radius:30px;padding:9px 13px;font-size:12px;font-weight:700}
+.admin-dot{display:inline-block;width:8px;height:8px;background:#20a36b;border-radius:50%;margin-right:7px}
+main{max-width:1500px;margin:auto;padding:30px 32px 55px}
+.welcome{margin-bottom:24px}
+.eyebrow{font-size:10px;font-weight:850;letter-spacing:1.7px;color:#b47a19;text-transform:uppercase}
+.welcome h1{font-size:28px;letter-spacing:-.8px;margin:7px 0 5px;color:var(--navy)}
+.welcome p{margin:0;color:var(--muted);font-size:13px}
+.status{padding:11px 14px;border-radius:10px;background:#edf4ff;border:1px solid #dce9ff;color:#28558e;margin:0 0 22px;font-size:13px}
+section{background:white;padding:23px;margin:0 0 21px;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 20px #17243a08;scroll-margin-top:90px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:19px}
+h2{margin:0;color:var(--navy);font-size:17px}
+.section-sub{font-size:12px;color:var(--muted);margin:6px 0 0}
+.section-icon{width:38px;height:38px;border-radius:11px;background:#fff6e5;color:#a66c0c;display:grid;place-items:center}
+label{display:block;font-size:12px;font-weight:750;color:#45546b;margin:8px 0 5px}
+input,select,textarea{width:100%;padding:12px 13px;margin:0 0 12px;border:1px solid #dce3ed;border-radius:9px;font-size:13px;background:white;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:#7198d2;box-shadow:0 0 0 3px #7198d21c}
+textarea{min-height:85px;resize:vertical}
+button{background:var(--navy2);color:white;border:0;padding:11px 16px;border-radius:9px;cursor:pointer;margin:4px 3px 4px 0;font-size:12px;font-weight:750}
+button:hover{background:#254879}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.danger{background:#fff0f0;color:#c53c48;border:1px solid #f6d5d8}
+button.danger:hover{background:#ffe2e4}
+button.secondary{background:#edf1f7;color:#41516a}
+.item,.result-item,.topper-card{border:1px solid var(--line);padding:15px;border-radius:12px;margin:11px 0;background:white}
+.item strong{color:var(--navy);font-size:14px}
+.item p,.result-item p,.topper-card p{margin:7px 0;line-height:1.55;font-size:12px;color:#526178}
+.muted{color:var(--muted);font-size:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat-box{border:1px solid #e0e6ef;padding:16px;border-radius:9px;background:#f8faff}
-.stat-box strong{display:block;color:#68758a;font-size:13px;margin-bottom:8px}
-.stat-box h3{margin:0;color:#173b70;font-size:26px}
-.result-item{border:1px solid #e0e6ef;padding:14px;border-radius:9px;margin:10px 0}
-.result-item p{margin:6px 0;line-height:1.5}
-.flag{display:inline-block;padding:5px 9px;border-radius:6px;background:#fff1f1;color:#b42318;font-weight:bold}
-.topper-card{border:1px solid #dce5f1;padding:15px;border-radius:10px;margin:12px 0;background:#fbfdff}
-.topper-rank{font-size:18px;font-weight:bold;color:#173b70;margin-bottom:10px}
-
-@media(max-width:600px){
- .grid{grid-template-columns:1fr}
- .stats-grid{grid-template-columns:1fr}
- section{padding:16px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:17px}
+.stat-box{border:1px solid var(--line);padding:18px;border-radius:13px;background:linear-gradient(145deg,#fff,#f8faff)}
+.stat-box strong{display:block;color:var(--muted);font-size:11px;margin-bottom:9px;text-transform:uppercase;letter-spacing:.6px}
+.stat-box h3{margin:0;color:var(--navy);font-size:29px}
+.result-item h3{margin:0 0 10px;color:var(--navy);font-size:15px}
+.flag{display:inline-block;padding:5px 9px;border-radius:7px;background:#fff0f0;color:#b42318;font-weight:800;font-size:11px}
+.topper-card{background:#fbfcff}
+.topper-rank{font-size:14px;font-weight:850;color:#9b6a16;margin-bottom:10px}
+#logoutButton{background:#fff;color:#c53c48;border:1px solid #f2cdd1}
+footer{margin-left:245px!important;border-top:1px solid var(--line);background:white}
+@media(max-width:850px){.sidebar{width:215px}.main-area{margin-left:215px}footer{margin-left:215px!important}main{padding:23px 18px}}
+@media(max-width:650px){
+.sidebar{position:relative;width:100%;height:auto;padding:13px;display:block}
+.brand{padding:0 5px 10px;border:0}
+.nav-label,.sidebar-bottom{display:none}
+.sidebar nav{display:flex;overflow-x:auto;gap:4px;padding-top:9px}
+.nav-link{white-space:nowrap;padding:9px 10px;font-size:11px}
+.main-area{margin-left:0}
+.topbar{height:60px;padding:0 15px}
+main{padding:19px 12px 38px}
+.welcome h1{font-size:23px}
+section{padding:16px}
+.stats-grid{grid-template-columns:1fr 1fr}
+.grid{grid-template-columns:1fr}
+footer{margin-left:0!important}
 }
 </style>
 </head>
 
 <body>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-mark">BG</div>
+    <div><strong>BOOSTER GURU 2.0</strong><small>ADMIN CONSOLE</small></div>
+  </div>
+  <div class="nav-label">Workspace</div>
+  <nav aria-label="Admin navigation">
+    <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span>Overview</a>
+    <a class="nav-link" href="#courseSection"><span class="nav-icon">▣</span>Courses</a>
+    <a class="nav-link" href="#testCreateSection"><span class="nav-icon">✎</span>Create test</a>
+    <a class="nav-link" href="#questionSection"><span class="nav-icon">☷</span>Questions</a>
+    <a class="nav-link" href="#testListSection"><span class="nav-icon">▤</span>All tests</a>
+    <a class="nav-link" href="#resultsSection"><span class="nav-icon">▥</span>Results</a>
+    <a class="nav-link" href="#rankingSection"><span class="nav-icon">♛</span>Rankings</a>
+  </nav>
+  <div class="sidebar-bottom">Secure administration<br>BOOSTER GURU 2.0</div>
+</aside>
 
-<header>
-<h1>BOOSTER GURU 2.0 Admin Panel</h1>
-<p>Manage courses, JEE tests and questions</p>
+<div class="main-area">
+<header class="topbar">
+  <div class="topbar-title">Workspace / Administration<strong>Admin dashboard</strong></div>
+  <div class="admin-chip"><span class="admin-dot"></span>Admin workspace</div>
 </header>
 
 <main>
-
-<div id="status" class="status" role="status" aria-live="polite">
-Checking admin access...
+<div id="overview" class="welcome">
+  <div class="eyebrow">Control center</div>
+  <h1>Welcome to your dashboard</h1>
+  <p>Manage learning content, tests and student performance from one place.</p>
 </div>
 
-<section>
-<h2>Add New Course</h2>
+<div id="status" class="status" role="status" aria-live="polite">Checking admin access...</div>
 
+<section id="courseSection">
+<div class="section-head"><div><h2>Course management</h2><p class="section-sub">Create and manage courses available to students.</p></div><div class="section-icon">▣</div></div>
 <form id="courseForm">
-<label for="courseClass">Class</label>
+<label for="courseClass">Class / Exam</label>
 <select id="courseClass" required>
 <option value="">Select Class</option>
-<option>Class 1</option><option>Class 2</option>
-<option>Class 3</option><option>Class 4</option>
-<option>Class 5</option><option>Class 6</option>
-<option>Class 7</option><option>Class 8</option>
-<option>Class 9</option><option>Class 10</option>
-<option>Class 11</option><option>Class 12</option>
-<option>JEE Main</option><option>JEE Advanced</option>
+<option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>JEE Main</option><option>JEE Advanced</option>
 </select>
-
-<label for="courseSubject">Subject</label>
-<input id="courseSubject" required maxlength="100" placeholder="Physics / Maths / Chemistry">
-
-<label for="courseTitle">Course title</label>
-<input id="courseTitle" required maxlength="200" placeholder="Course title">
-
+<div class="grid">
+<div><label for="courseSubject">Subject</label><input id="courseSubject" required maxlength="100" placeholder="Physics / Maths / Chemistry"></div>
+<div><label for="courseTitle">Course title</label><input id="courseTitle" required maxlength="200" placeholder="Course title"></div>
+</div>
 <label for="courseDescription">Description</label>
-<textarea id="courseDescription" maxlength="2000" placeholder="Course description"></textarea>
-
-<button type="submit">Save Course</button>
+<textarea id="courseDescription" maxlength="2000" placeholder="Describe this course"></textarea>
+<button type="submit">＋ Save course</button>
 </form>
 </section>
 
 <section>
-<h2>All Courses</h2>
+<div class="section-head"><div><h2>All courses</h2><p class="section-sub">Your current course library.</p></div><div class="section-icon">▤</div></div>
 <div id="courseList">Loading courses...</div>
 </section>
 
-<section>
-<h2>Create JEE Online Test</h2>
-
+<section id="testCreateSection">
+<div class="section-head"><div><h2>Create online test</h2><p class="section-sub">Set up a timed test and control student access.</p></div><div class="section-icon">✎</div></div>
 <form id="testForm">
-<label for="testCourse">Select Course</label>
-<select id="testCourse" required>
-<option value="">Select course</option>
-</select>
-
-<label for="testTitle">Test title</label>
-<input id="testTitle" required maxlength="200" placeholder="JEE Mock Test 1">
-
-<label for="testDescription">Description</label>
-<textarea id="testDescription" maxlength="2000" placeholder="Test details"></textarea>
-
+<label for="testCourse">Select course</label><select id="testCourse" required><option value="">Select course</option></select>
+<label for="testTitle">Test title</label><input id="testTitle" required maxlength="200" placeholder="JEE Mock Test 1">
+<label for="testDescription">Description</label><textarea id="testDescription" maxlength="2000" placeholder="Test details"></textarea>
 <div class="grid">
-<div>
-<label for="testDuration">Duration (minutes)</label>
-<input id="testDuration" type="number" min="1" value="180" required>
+<div><label for="testDuration">Duration (minutes)</label><input id="testDuration" type="number" min="1" value="180" required></div>
+<div><label for="testMarks">Total marks</label><input id="testMarks" type="number" min="1" value="300" required></div>
 </div>
-<div>
-<label for="testMarks">Total marks</label>
-<input id="testMarks" type="number" min="1" value="300" required>
+<div class="grid">
+<div><label for="testStart">Start date and time (optional)</label><input id="testStart" type="datetime-local"></div>
+<div><label for="testEnd">End date and time (optional)</label><input id="testEnd" type="datetime-local"></div>
 </div>
-</div>
-
-<label for="testStart">Start date and time (optional)</label>
-<input id="testStart" type="datetime-local">
-
-<label for="testEnd">End date and time (optional)</label>
-<input id="testEnd" type="datetime-local">
-
-<label for="testPublished">Test status</label>
-<select id="testPublished">
-<option value="false">Draft - Students cannot see it</option>
-<option value="true">Publish - Students can see it</option>
-</select>
-
-<button type="submit">Create Test</button>
+<label for="testPublished">Publishing status</label>
+<select id="testPublished"><option value="false">Draft — hidden from students</option><option value="true">Publish — visible to students</option></select>
+<button type="submit">＋ Create test</button>
 </form>
 </section>
 
-<section>
-<h2>Add Questions to Test</h2>
-
+<section id="questionSection">
+<div class="section-head"><div><h2>Question builder</h2><p class="section-sub">Add an MCQ and its answer key to a selected test.</p></div><div class="section-icon">☷</div></div>
 <form id="questionForm">
-<label for="questionTest">Select Test</label>
-<select id="questionTest" required>
-<option value="">Select test</option>
-</select>
-
-<label for="questionText">Question</label>
-<textarea id="questionText" required maxlength="5000" placeholder="Enter question"></textarea>
-
+<label for="questionTest">Select test</label><select id="questionTest" required><option value="">Select test</option></select>
+<label for="questionText">Question</label><textarea id="questionText" required maxlength="5000" placeholder="Enter question"></textarea>
 <div class="grid">
 <div><label for="optionA">Option A</label><input id="optionA" required maxlength="1000"></div>
 <div><label for="optionB">Option B</label><input id="optionB" required maxlength="1000"></div>
 <div><label for="optionC">Option C</label><input id="optionC" required maxlength="1000"></div>
 <div><label for="optionD">Option D</label><input id="optionD" required maxlength="1000"></div>
 </div>
-
 <label for="correctOption">Correct answer</label>
-<select id="correctOption" required>
-<option value="">Select correct option</option>
-<option value="A">Option A</option>
-<option value="B">Option B</option>
-<option value="C">Option C</option>
-<option value="D">Option D</option>
-</select>
-
+<select id="correctOption" required><option value="">Select correct option</option><option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option><option value="D">Option D</option></select>
 <div class="grid">
-<div>
-<label for="questionMarks">Marks for correct answer</label>
-<input id="questionMarks" type="number" min="0" step="0.25" value="4" required>
+<div><label for="questionMarks">Marks for correct answer</label><input id="questionMarks" type="number" min="0" step="0.25" value="4" required></div>
+<div><label for="negativeMarks">Negative marks</label><input id="negativeMarks" type="number" min="0" step="0.25" value="1" required></div>
 </div>
-<div>
-<label for="negativeMarks">Negative marks</label>
-<input id="negativeMarks" type="number" min="0" step="0.25" value="1" required>
-</div>
-</div>
-
-<button type="submit">Save Question</button>
+<button type="submit">＋ Save question</button>
 </form>
 </section>
 
-<section>
-<h2>All Online Tests</h2>
+<section id="testListSection">
+<div class="section-head"><div><h2>All online tests</h2><p class="section-sub">Review tests and change publish status.</p></div><div class="section-icon">▤</div></div>
 <div id="testList">Loading tests...</div>
 </section>
 
-<section>
-<h2>📊 Admin Result Panel</h2>
-
+<section id="resultsSection">
+<div class="section-head"><div><h2>Student results</h2><p class="section-sub">Monitor attempts, submissions and review flags.</p></div><div class="section-icon">▥</div></div>
 <div class="stats-grid">
-<div class="stat-box">
-<strong>Total Attempts</strong>
-<h3 id="totalAttempts">0</h3>
+<div class="stat-box"><strong>Total attempts</strong><h3 id="totalAttempts">0</h3></div>
+<div class="stat-box"><strong>Submitted tests</strong><h3 id="submittedTests">0</h3></div>
+<div class="stat-box"><strong>Red zone flags</strong><h3 id="redZoneCount">0</h3></div>
 </div>
-<div class="stat-box">
-<strong>Submitted Tests</strong>
-<h3 id="submittedTests">0</h3>
-</div>
-<div class="stat-box">
-<strong>Red Zone Flags</strong>
-<h3 id="redZoneCount">0</h3>
-</div>
-</div>
-
-<button type="button" id="refreshResults">Refresh Results</button>
-
+<button type="button" id="refreshResults">↻ Refresh results</button>
 <div id="adminResultsMessage" class="status">Loading results...</div>
 <div id="adminResultsList"></div>
 </section>
 
-<section>
-<h2>🏆 Test-wise Topper Rankings</h2>
-<p class="muted">Top 3 students in each test, based on submitted scores.</p>
+<section id="rankingSection">
+<div class="section-head"><div><h2>Test-wise topper rankings</h2><p class="section-sub">Top 3 students in each test, based on submitted scores.</p></div><div class="section-icon">♛</div></div>
 <div id="topperList">Loading rankings...</div>
 </section>
 
-<button class="danger" id="logoutButton" type="button">Logout</button>
-
+<button class="danger" id="logoutButton" type="button">↪ Logout</button>
 </main>
-
-<footer style="text-align:center;padding:20px;color:#68758a">
-BOOSTER GURU 2.0 | Admin Panel
-</footer>
+<footer style="text-align:center;padding:20px;color:#718096">BOOSTER GURU 2.0 • Admin Console</footer>
+</div>
+</div>
 
 <script>
 "use strict";
 
+document.querySelectorAll(".nav-link").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.querySelectorAll(".nav-link").forEach(item=>item.classList.remove("active"));
+    link.classList.add("active");
+  });
+});
+
 const SUPABASE_URL = "https://tjzewydxdljipdkxspni.supabase.co";
 const SUPABASE_KEY = "sb_publishable_TfjwN9PRIMxQ3xEC9vtxSw_2HPU5Bs1";
 
-const sb = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
+const sb = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $ = id => document.getElementById(id);
-
 let currentUser = null;
 
-function showStatus(message) {
-  $("status").textContent = message;
-}
+function showStatus(message){$("status").textContent=message;}
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[char]));
 }
 
-function setButtonLoading(button, loading, normalText) {
-  button.disabled = loading;
-  button.textContent = loading ? "Please wait..." : normalText;
+function setButtonLoading(button,loading,normalText){
+  button.disabled=loading;
+  button.textContent=loading?"Please wait...":normalText;
 }
 
-function validPositiveNumber(value) {
-  const number = Number(value);
-  return Number.isFinite(number) && number > 0;
+function validPositiveNumber(value){
+  const number=Number(value);
+  return Number.isFinite(number)&&number>0;
 }
 
 /* ADMIN ACCESS */
+async function checkAdmin(){
+  try{
+    const {data,error}=await sb.auth.getUser();
+    if(error||!data.user){location.href="admin-login.html";return false;}
+    currentUser=data.user;
 
-async function checkAdmin() {
-  try {
-    const {data, error} = await sb.auth.getUser();
+    const {data:profile,error:profileError}=await sb
+      .from("profiles").select("is_admin").eq("id",currentUser.id).single();
 
-    if(error || !data.user) {
-      location.href = "login.html";
-      return false;
-    }
-
-    currentUser = data.user;
-
-    const {data:profile, error:profileError} = await sb
-      .from("profiles")
-      .select("is_admin")
-      .eq("id", currentUser.id)
-      .single();
-
-    if(profileError || !profile || profile.is_admin !== true) {
+    if(profileError||!profile||profile.is_admin!==true){
       showStatus("Access denied. Admin account required.");
+      await sb.auth.signOut();
+      location.href="admin-login.html";
       return false;
     }
-
     showStatus("Admin access granted.");
     return true;
-
-  } catch(error) {
-    showStatus("Unable to verify admin access: " + error.message);
+  }catch(error){
+    showStatus("Unable to verify admin access: "+error.message);
     return false;
   }
 }
 
 /* COURSES */
+async function loadCourses(){
+  const {data,error}=await sb.from("courses").select("*").order("id",{ascending:false});
+  if(error){$("courseList").textContent="Course loading error: "+error.message;return;}
 
-async function loadCourses() {
-  const {data, error} = await sb
-    .from("courses")
-    .select("*")
-    .order("id", {ascending:false});
+  $("courseList").innerHTML="";
+  $("testCourse").innerHTML='<option value="">Select course</option>';
+  if(!data||!data.length){$("courseList").textContent="No courses added yet.";return;}
 
-  if(error) {
-    $("courseList").textContent =
-      "Course loading error: " + error.message;
-    return;
-  }
-
-  $("courseList").innerHTML = "";
-  $("testCourse").innerHTML =
-    '<option value="">Select course</option>';
-
-  if(!data || !data.length) {
-    $("courseList").textContent = "No courses added yet.";
-    return;
-  }
-
-  data.forEach(course => {
-    const item = document.createElement("div");
-    item.className = "item";
-
-    item.innerHTML = `
+  data.forEach(course=>{
+    const item=document.createElement("div");
+    item.className="item";
+    item.innerHTML=`
       <strong>${escapeHTML(course.title)}</strong>
       <p>${escapeHTML(course.class_level)} | ${escapeHTML(course.subject)}</p>
-      <p class="muted">${escapeHTML(course.description || "")}</p>
-      <button class="danger" type="button" data-delete-course="${escapeHTML(course.id)}">Delete</button>
-    `;
-
+      <p class="muted">${escapeHTML(course.description||"")}</p>
+      <button class="danger" type="button" data-delete-course="${escapeHTML(course.id)}">Delete</button>`;
     $("courseList").appendChild(item);
 
-    const option = document.createElement("option");
-    option.value = course.id;
-    option.textContent =
-      `${course.class_level} - ${course.subject} - ${course.title}`;
-
+    const option=document.createElement("option");
+    option.value=course.id;
+    option.textContent=`${course.class_level} - ${course.subject} - ${course.title}`;
     $("testCourse").appendChild(option);
   });
 }
 
-$("courseForm").addEventListener("submit", async event => {
+$("courseForm").addEventListener("submit",async event=>{
   event.preventDefault();
-
-  const button = event.submitter;
-  setButtonLoading(button, true, "Save Course");
-
-  try {
-    const course = {
-      class_level: $("courseClass").value,
-      subject: $("courseSubject").value.trim(),
-      title: $("courseTitle").value.trim(),
-      description: $("courseDescription").value.trim()
+  const button=event.submitter;
+  setButtonLoading(button,true,"＋ Save course");
+  try{
+    const course={
+      class_level:$("courseClass").value,
+      subject:$("courseSubject").value.trim(),
+      title:$("courseTitle").value.trim(),
+      description:$("courseDescription").value.trim()
     };
-
-    if(!course.subject || !course.title) {
-      alert("Please fill all required course details.");
-      return;
-    }
-
-    const {error} = await sb.from("courses").insert(course);
-
-    if(error) throw error;
-
+    if(!course.subject||!course.title){alert("Please fill all required course details.");return;}
+    const {error}=await sb.from("courses").insert(course);
+    if(error)throw error;
     alert("Course saved successfully!");
-
     event.target.reset();
     await loadCourses();
-
-  } catch(error) {
-    alert("Course error: " + error.message);
-  } finally {
-    setButtonLoading(button, false, "Save Course");
-  }
+  }catch(error){alert("Course error: "+error.message);}
+  finally{setButtonLoading(button,false,"＋ Save course");}
 });
 
-$("courseList").addEventListener("click", async event => {
-  const id = event.target.dataset.deleteCourse;
-
-  if(!id) return;
-
-  if(!confirm("Delete this course? Linked materials or tests may also be affected by your database rules.")) {
-    return;
-  }
-
-  try {
-    const {error} = await sb
-      .from("courses")
-      .delete()
-      .eq("id", id);
-
-    if(error) throw error;
-
+$("courseList").addEventListener("click",async event=>{
+  const id=event.target.dataset.deleteCourse;
+  if(!id)return;
+  if(!confirm("Delete this course? Linked materials or tests may also be affected by your database rules."))return;
+  try{
+    const {error}=await sb.from("courses").delete().eq("id",id);
+    if(error)throw error;
     alert("Course deleted.");
     await loadCourses();
     await loadTests();
-
-  } catch(error) {
-    alert("Delete error: " + error.message);
-  }
+  }catch(error){alert("Delete error: "+error.message);}
 });
 
 /* TESTS */
-
-async function loadTests() {
-  const {data, error} = await sb
-    .from("tests")
+async function loadTests(){
+  const {data,error}=await sb.from("tests")
     .select("id,title,description,duration_minutes,total_marks,is_published,course_id")
-    .order("id", {ascending:false});
+    .order("id",{ascending:false});
 
-  if(error) {
-    $("testList").textContent =
-      "Test loading error: " + error.message;
-
-    $("questionTest").innerHTML =
-      '<option value="">Could not load tests</option>';
-
+  if(error){
+    $("testList").textContent="Test loading error: "+error.message;
+    $("questionTest").innerHTML='<option value="">Could not load tests</option>';
     return;
   }
 
-  $("testList").innerHTML = "";
-  $("questionTest").innerHTML =
-    '<option value="">Select test</option>';
+  $("testList").innerHTML="";
+  $("questionTest").innerHTML='<option value="">Select test</option>';
+  if(!data||!data.length){$("testList").textContent="No tests created yet.";return;}
 
-  if(!data || !data.length) {
-    $("testList").textContent = "No tests created yet.";
-    return;
-  }
-
-  data.forEach(test => {
-    const option = document.createElement("option");
-
-    option.value = test.id;
-    option.textContent = `${test.title} (ID: ${test.id})`;
-
+  data.forEach(test=>{
+    const option=document.createElement("option");
+    option.value=test.id;
+    option.textContent=`${test.title} (ID: ${test.id})`;
     $("questionTest").appendChild(option);
 
-    const item = document.createElement("div");
-    item.className = "item";
-
-    item.innerHTML = `
+    const item=document.createElement("div");
+    item.className="item";
+    item.innerHTML=`
       <strong>${escapeHTML(test.title)}</strong>
       <p>${escapeHTML(test.duration_minutes)} minutes | ${escapeHTML(test.total_marks)} marks</p>
-      <p>${escapeHTML(test.description || "")}</p>
-      <p>Status: <strong>${test.is_published ? "Published" : "Draft"}</strong></p>
-      <button type="button"
-        data-toggle-test="${escapeHTML(test.id)}"
-        data-published="${test.is_published}">
-        ${test.is_published ? "Unpublish" : "Publish"}
-      </button>
-    `;
-
+      <p>${escapeHTML(test.description||"")}</p>
+      <p>Status: <strong>${test.is_published?"Published":"Draft"}</strong></p>
+      <button type="button" data-toggle-test="${escapeHTML(test.id)}" data-published="${test.is_published}">
+      ${test.is_published?"Unpublish":"Publish"}</button>`;
     $("testList").appendChild(item);
   });
 }
 
-$("testForm").addEventListener("submit", async event => {
+$("testForm").addEventListener("submit",async event=>{
   event.preventDefault();
-
-  const button = event.submitter;
-  setButtonLoading(button, true, "Create Test");
-
-  try {
-    const startValue = $("testStart").value;
-    const endValue = $("testEnd").value;
-
-    if(!validPositiveNumber($("testDuration").value) ||
-       !validPositiveNumber($("testMarks").value)) {
-      alert("Duration and total marks must be greater than zero.");
-      return;
+  const button=event.submitter;
+  setButtonLoading(button,true,"＋ Create test");
+  try{
+    const startValue=$("testStart").value;
+    const endValue=$("testEnd").value;
+    if(!validPositiveNumber($("testDuration").value)||!validPositiveNumber($("testMarks").value)){
+      alert("Duration and total marks must be greater than zero.");return;
     }
-
-    const test = {
-      course_id: Number($("testCourse").value),
-      title: $("testTitle").value.trim(),
-      description: $("testDescription").value.trim(),
-      duration_minutes: Number($("testDuration").value),
-      total_marks: Number($("testMarks").value),
-      start_at: startValue ? new Date(startValue).toISOString() : null,
-      end_at: endValue ? new Date(endValue).toISOString() : null,
-      is_published: $("testPublished").value === "true"
+    const test={
+      course_id:Number($("testCourse").value),
+      title:$("testTitle").value.trim(),
+      description:$("testDescription").value.trim(),
+      duration_minutes:Number($("testDuration").value),
+      total_marks:Number($("testMarks").value),
+      start_at:startValue?new Date(startValue).toISOString():null,
+      end_at:endValue?new Date(endValue).toISOString():null,
+      is_published:$("testPublished").value==="true"
     };
-
-    if(!test.course_id || !test.title) {
-      alert("Please select a course and enter a test title.");
-      return;
+    if(!test.course_id||!test.title){alert("Please select a course and enter a test title.");return;}
+    if(test.end_at&&test.start_at&&new Date(test.end_at)<=new Date(test.start_at)){
+      alert("End time must be after start time.");return;
     }
-
-    if(test.end_at && test.start_at &&
-       new Date(test.end_at) <= new Date(test.start_at)) {
-      alert("End time must be after start time.");
-      return;
-    }
-
-    const {error} = await sb.from("tests").insert(test);
-
-    if(error) throw error;
-
+    const {error}=await sb.from("tests").insert(test);
+    if(error)throw error;
     alert("Test created successfully!");
-
     event.target.reset();
-    $("testDuration").value = 180;
-    $("testMarks").value = 300;
-
+    $("testDuration").value=180;
+    $("testMarks").value=300;
     await loadTests();
-
-  } catch(error) {
-    alert("Test creation error: " + error.message);
-  } finally {
-    setButtonLoading(button, false, "Create Test");
-  }
+  }catch(error){alert("Test creation error: "+error.message);}
+  finally{setButtonLoading(button,false,"＋ Create test");}
 });
 
 /* QUESTIONS AND ANSWER KEYS */
-
-$("questionForm").addEventListener("submit", async event => {
+$("questionForm").addEventListener("submit",async event=>{
   event.preventDefault();
-
-  const button = event.submitter;
-  setButtonLoading(button, true, "Save Question");
-
-  try {
-    const testId = Number($("questionTest").value);
-
-    if(!testId) {
-      alert("Please select a test.");
-      return;
+  const button=event.submitter;
+  setButtonLoading(button,true,"＋ Save question");
+  try{
+    const testId=Number($("questionTest").value);
+    if(!testId){alert("Please select a test.");return;}
+    const marks=Number($("questionMarks").value);
+    const negativeMarks=Number($("negativeMarks").value);
+    if(!Number.isFinite(marks)||marks<0||!Number.isFinite(negativeMarks)||negativeMarks<0){
+      alert("Marks cannot be negative or invalid.");return;
     }
+    const {data:existing,error:countError}=await sb.from("test_questions")
+      .select("id").eq("test_id",testId);
+    if(countError)throw countError;
 
-    const marks = Number($("questionMarks").value);
-    const negativeMarks = Number($("negativeMarks").value);
-
-    if(!Number.isFinite(marks) || marks < 0 ||
-       !Number.isFinite(negativeMarks) || negativeMarks < 0) {
-      alert("Marks cannot be negative or invalid.");
-      return;
-    }
-
-    const {data:existing, error:countError} = await sb
-      .from("test_questions")
-      .select("id")
-      .eq("test_id", testId);
-
-    if(countError) throw countError;
-
-    const question = {
-      test_id: testId,
-      question_text: $("questionText").value.trim(),
-      option_a: $("optionA").value.trim(),
-      option_b: $("optionB").value.trim(),
-      option_c: $("optionC").value.trim(),
-      option_d: $("optionD").value.trim(),
+    const question={
+      test_id:testId,
+      question_text:$("questionText").value.trim(),
+      option_a:$("optionA").value.trim(),
+      option_b:$("optionB").value.trim(),
+      option_c:$("optionC").value.trim(),
+      option_d:$("optionD").value.trim(),
       marks,
-      negative_marks: negativeMarks,
-      question_order: (existing || []).length + 1
+      negative_marks:negativeMarks,
+      question_order:(existing||[]).length+1
     };
-
-    if(!question.question_text ||
-       !question.option_a ||
-       !question.option_b ||
-       !question.option_c ||
-       !question.option_d) {
-      alert("Please fill the question and all four options.");
-      return;
+    if(!question.question_text||!question.option_a||!question.option_b||!question.option_c||!question.option_d){
+      alert("Please fill the question and all four options.");return;
     }
+    if(!$("correctOption").value){alert("Please select the correct answer.");return;}
 
-    const {data:savedQuestion, error} = await sb
-      .from("test_questions")
-      .insert(question)
-      .select("id")
-      .single();
+    const {data:savedQuestion,error}=await sb.from("test_questions")
+      .insert(question).select("id").single();
+    if(error)throw error;
 
-    if(error) throw error;
-
-    const {error:keyError} = await sb
-      .from("test_answer_keys")
-      .insert({
-        question_id: savedQuestion.id,
-        correct_option: $("correctOption").value
-      });
-
-    if(keyError) {
-      await sb.from("test_questions")
-        .delete()
-        .eq("id", savedQuestion.id);
-
+    const {error:keyError}=await sb.from("test_answer_keys").insert({
+      question_id:savedQuestion.id,
+      correct_option:$("correctOption").value
+    });
+    if(keyError){
+      await sb.from("test_questions").delete().eq("id",savedQuestion.id);
       throw keyError;
     }
 
     alert("Question and answer key saved!");
-
-    const selectedTest = $("questionTest").value;
-
+    const selectedTest=$("questionTest").value;
     event.target.reset();
-
-    $("questionTest").value = selectedTest;
-    $("questionMarks").value = 4;
-    $("negativeMarks").value = 1;
-
-  } catch(error) {
-    alert("Question error: " + error.message);
-  } finally {
-    setButtonLoading(button, false, "Save Question");
-  }
+    $("questionTest").value=selectedTest;
+    $("questionMarks").value=4;
+    $("negativeMarks").value=1;
+  }catch(error){alert("Question error: "+error.message);}
+  finally{setButtonLoading(button,false,"＋ Save question");}
 });
 
 /* PUBLISH / UNPUBLISH TEST */
-
-$("testList").addEventListener("click", async event => {
-  const id = event.target.dataset.toggleTest;
-
-  if(!id) return;
-
-  const currentlyPublished =
-    event.target.dataset.published === "true";
-
-  const action = currentlyPublished ? "unpublish" : "publish";
-
-  if(!confirm(`Are you sure you want to ${action} this test?`)) {
-    return;
-  }
-
-  try {
-    const {error} = await sb
-      .from("tests")
-      .update({is_published: !currentlyPublished})
-      .eq("id", id);
-
-    if(error) throw error;
-
+$("testList").addEventListener("click",async event=>{
+  const id=event.target.dataset.toggleTest;
+  if(!id)return;
+  const currentlyPublished=event.target.dataset.published==="true";
+  const action=currentlyPublished?"unpublish":"publish";
+  if(!confirm(`Are you sure you want to ${action} this test?`))return;
+  try{
+    const {error}=await sb.from("tests").update({is_published:!currentlyPublished}).eq("id",id);
+    if(error)throw error;
     await loadTests();
-
-  } catch(error) {
-    alert("Test update error: " + error.message);
-  }
+  }catch(error){alert("Test update error: "+error.message);}
 });
 
 /* TOPPER RANKINGS */
-
-function renderTopRankings(results) {
-  const container = $("topperList");
-  container.innerHTML = "";
-
-  const submitted = results.filter(
-    r => r.status === "Submitted"
-  );
-
-  const groups = {};
-
-  submitted.forEach(result => {
-    const id = result.test_id;
-
-    if(!groups[id]) groups[id] = [];
-
+function renderTopRankings(results){
+  const container=$("topperList");
+  container.innerHTML="";
+  const submitted=results.filter(r=>r.status==="Submitted");
+  const groups={};
+  submitted.forEach(result=>{
+    const id=result.test_id;
+    if(!groups[id])groups[id]=[];
     groups[id].push(result);
   });
+  const testIds=Object.keys(groups);
+  if(!testIds.length){container.textContent="No submitted tests available yet.";return;}
 
-  const testIds = Object.keys(groups);
-
-  if(!testIds.length) {
-    container.textContent =
-      "No submitted tests available yet.";
-    return;
-  }
-
-  testIds.forEach(testId => {
-    const students = groups[testId];
-
-    students.sort((a, b) => {
-      const scoreA = Number(a.score ?? 0);
-      const scoreB = Number(b.score ?? 0);
-
-      if(scoreB !== scoreA) return scoreB - scoreA;
-
-      return new Date(a.submitted_at || 0) -
-             new Date(b.submitted_at || 0);
+  testIds.forEach(testId=>{
+    const students=groups[testId];
+    students.sort((a,b)=>{
+      const scoreA=Number(a.score??0),scoreB=Number(b.score??0);
+      if(scoreB!==scoreA)return scoreB-scoreA;
+      return new Date(a.submitted_at||0)-new Date(b.submitted_at||0);
     });
-
-    const heading = document.createElement("h3");
-    heading.textContent =
-      students[0].test_title || "Online Test";
-
+    const heading=document.createElement("h3");
+    heading.textContent=students[0].test_title||"Online Test";
     container.appendChild(heading);
 
-    students.slice(0, 3).forEach((student, index) => {
-      const card = document.createElement("div");
-      card.className = "topper-card";
-
-      const total = Number(student.total_marks || 0);
-      const score = Number(student.score || 0);
-
-      const percentage = total > 0
-        ? ((score / total) * 100).toFixed(2)
-        : "N/A";
-
-      const rank = document.createElement("div");
-      rank.className = "topper-rank";
-      rank.textContent = ["🥇 Rank 1","🥈 Rank 2","🥉 Rank 3"][index];
-
-      const name = document.createElement("p");
-      name.textContent =
-        "Student: " + (student.student_name || "Student");
-
-      const marks = document.createElement("p");
-      marks.textContent = "Score: " + score + " / " + total;
-
-      const percent = document.createElement("p");
-      percent.textContent = "Percentage: " + percentage + "%";
-
-      const zone = document.createElement("p");
-      zone.textContent = student.is_red_zone
-        ? "Red Zone: Flagged for review"
-        : "Red Zone: No flag";
-
-      card.append(rank, name, marks, percent, zone);
+    students.slice(0,3).forEach((student,index)=>{
+      const card=document.createElement("div");
+      card.className="topper-card";
+      const total=Number(student.total_marks||0);
+      const score=Number(student.score||0);
+      const percentage=total>0?((score/total)*100).toFixed(2):"N/A";
+      const rank=document.createElement("div");
+      rank.className="topper-rank";
+      rank.textContent=["🥇 Rank 1","🥈 Rank 2","🥉 Rank 3"][index];
+      const name=document.createElement("p");
+      name.textContent="Student: "+(student.student_name||"Student");
+      const marks=document.createElement("p");
+      marks.textContent="Score: "+score+" / "+total;
+      const percent=document.createElement("p");
+      percent.textContent="Percentage: "+percentage+"%";
+      const zone=document.createElement("p");
+      zone.textContent=student.is_red_zone?"Red Zone: Flagged for review":"Red Zone: No flag";
+      card.append(rank,name,marks,percent,zone);
       container.appendChild(card);
     });
   });
 }
 
 /* ADMIN RESULTS */
-
-async function loadAdminResults() {
-  const message = $("adminResultsMessage");
-  const list = $("adminResultsList");
-
-  message.textContent = "Loading student results...";
-  list.innerHTML = "";
-  $("topperList").textContent = "Loading rankings...";
-
-  try {
-    const {data, error} = await sb.rpc("get_admin_test_results");
-
-    if(error) throw error;
-
-    const results = Array.isArray(data) ? data : [];
-
-    $("totalAttempts").textContent = results.length;
-
-    $("submittedTests").textContent =
-      results.filter(r => r.status === "Submitted").length;
-
-    $("redZoneCount").textContent =
-      results.filter(r => r.is_red_zone === true).length;
-
+async function loadAdminResults(){
+  const message=$("adminResultsMessage");
+  const list=$("adminResultsList");
+  message.textContent="Loading student results...";
+  list.innerHTML="";
+  $("topperList").textContent="Loading rankings...";
+  try{
+    const {data,error}=await sb.rpc("get_admin_test_results");
+    if(error)throw error;
+    const results=Array.isArray(data)?data:[];
+    $("totalAttempts").textContent=results.length;
+    $("submittedTests").textContent=results.filter(r=>r.status==="Submitted").length;
+    $("redZoneCount").textContent=results.filter(r=>r.is_red_zone===true).length;
     renderTopRankings(results);
+    if(!results.length){message.textContent="No student attempts found yet.";return;}
+    message.textContent=results.length+" student attempt(s) found.";
 
-    if(!results.length) {
-      message.textContent = "No student attempts found yet.";
-      return;
-    }
-
-    message.textContent =
-      results.length + " student attempt(s) found.";
-
-    results.forEach(result => {
-      const item = document.createElement("div");
-      item.className = "result-item";
-
-      const title = document.createElement("h3");
-      title.textContent = result.student_name || "Student";
-
-      const details = document.createElement("p");
-      details.textContent =
-        "Class: " + (result.class_level || "Not added") +
-        " | Test: " + (result.test_title || "Unknown");
-
-      const score = document.createElement("p");
-      score.textContent =
-        "Score: " +
-        (result.status === "Submitted"
-          ? (result.score ?? "Not scored")
-          : "Not scored") +
-        " / " + (result.total_marks ?? "N/A");
-
-      const status = document.createElement("p");
-      status.textContent = "Status: " + (result.status || "Unknown");
-
-      const warnings = document.createElement("p");
-      warnings.textContent =
-        "Tab warnings: " + (result.warning_count ?? 0);
-
-      const red = document.createElement("p");
-      red.textContent = result.is_red_zone
-        ? "RED ZONE: Flagged for admin review"
-        : "Red Zone: No flag";
-
-      if(result.is_red_zone) red.className = "flag";
-
-      const date = document.createElement("p");
-      date.className = "muted";
-      date.textContent = result.submitted_at
-        ? "Submitted: " + new Date(result.submitted_at).toLocaleString()
-        : "Not submitted yet";
-
-      item.append(title, details, score, status, warnings, red, date);
+    results.forEach(result=>{
+      const item=document.createElement("div");
+      item.className="result-item";
+      const title=document.createElement("h3");
+      title.textContent=result.student_name||"Student";
+      const details=document.createElement("p");
+      details.textContent="Class: "+(result.class_level||"Not added")+" | Test: "+(result.test_title||"Unknown");
+      const score=document.createElement("p");
+      score.textContent="Score: "+(result.status==="Submitted"?(result.score??"Not scored"):"Not scored")+" / "+(result.total_marks??"N/A");
+      const status=document.createElement("p");
+      status.textContent="Status: "+(result.status||"Unknown");
+      const warnings=document.createElement("p");
+      warnings.textContent="Tab warnings: "+(result.warning_count??0);
+      const red=document.createElement("p");
+      red.textContent=result.is_red_zone?"RED ZONE: Flagged for admin review":"Red Zone: No flag";
+      if(result.is_red_zone)red.className="flag";
+      const date=document.createElement("p");
+      date.className="muted";
+      date.textContent=result.submitted_at?"Submitted: "+new Date(result.submitted_at).toLocaleString():"Not submitted yet";
+      item.append(title,details,score,status,warnings,red,date);
       list.appendChild(item);
     });
-
-  } catch(error) {
-    message.textContent =
-      "Results loading error: " + error.message;
-
-    $("topperList").textContent =
-      "Could not load rankings.";
+  }catch(error){
+    message.textContent="Results loading error: "+error.message;
+    $("topperList").textContent="Could not load rankings.";
   }
 }
-
-$("refreshResults").addEventListener(
-  "click",
-  loadAdminResults
-);
+$("refreshResults").addEventListener("click",loadAdminResults);
 
 /* LOGOUT */
-
-$("logoutButton").addEventListener("click", async () => {
-  const button = $("logoutButton");
-  button.disabled = true;
-
-  try {
-    const {error} = await sb.auth.signOut();
-
-    if(error) throw error;
-
-    location.href = "login.html";
-
-  } catch(error) {
-    alert("Logout error: " + error.message);
-    button.disabled = false;
+$("logoutButton").addEventListener("click",async()=>{
+  const button=$("logoutButton");
+  button.disabled=true;
+  try{
+    const {error}=await sb.auth.signOut();
+    if(error)throw error;
+    location.href="admin-login.html";
+  }catch(error){
+    alert("Logout error: "+error.message);
+    button.disabled=false;
   }
 });
 
 /* INITIALIZE */
-
-async function init() {
-  try {
-    const allowed = await checkAdmin();
-
-    if(!allowed) return;
-
+async function init(){
+  try{
+    const allowed=await checkAdmin();
+    if(!allowed)return;
     await loadCourses();
     await loadTests();
     await loadAdminResults();
-
-  } catch(error) {
-    showStatus("Admin panel error: " + error.message);
-  }
+  }catch(error){showStatus("Admin panel error: "+error.message);}
 }
-
 init();
 </script>
-
 </body>
 </html>
-```
