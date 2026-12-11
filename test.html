@@ -81,12 +81,61 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </div>
  </section>
 
- <section class="panel" id="result">
+ <section class="panel" id="result" style="display:none">
   <h2>Test Submitted Successfully!</h2>
-  <h1 id="score"></h1>
+
+  <h1 id="score">Score: 0</h1>
+
+  <div class="result-grid">
+    <div class="panel">
+      <h3>Total Marks</h3>
+      <h2 id="totalMarks">0</h2>
+    </div>
+
+    <div class="panel">
+      <h3>Correct</h3>
+      <h2 id="correctCount">0</h2>
+    </div>
+
+    <div class="panel">
+      <h3>Wrong</h3>
+      <h2 id="wrongCount">0</h2>
+    </div>
+
+    <div class="panel">
+      <h3>Unattempted</h3>
+      <h2 id="unattemptedCount">0</h2>
+    </div>
+  </div>
+
   <p id="resultInfo"></p>
-  <button onclick="location.href='dashboard.html'">Back to Dashboard</button>
- </section>
+
+  <button onclick="location.href='dashboard.html'">
+    Back to Dashboard
+  </button>
+  .result-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin:20px 0;
+}
+
+.result-grid .panel{
+  text-align:center;
+  background:#f2f5fb;
+}
+
+.result-grid h2{
+  color:#5145cd;
+  font-size:28px;
+}
+
+@media(max-width:500px){
+  .result-grid{
+    grid-template-columns:1fr 1fr;
+  }
+}
+</section>
 </main>
 
 <script>
