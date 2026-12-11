@@ -9,6 +9,7 @@
 <meta name="application-name" content="BOOSTER GURU 2.0">
 <meta name="robots" content="noindex,nofollow">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap');
 :root{--bg:#050914;--gold:#ffd45a;--muted:#aab5d0}
@@ -40,12 +41,13 @@ a{text-decoration:none;color:inherit}
 .info{padding:20px;border-radius:13px;background:#1b2a43;border:1px solid #344361;overflow-wrap:anywhere}
 .info h3{color:#aab5d0;font-size:11px;margin-bottom:10px}
 .info p{font-size:16px;font-weight:700}
-#message{margin-top:16px;color:#9dcfff;font-size:13px}
+#message{margin-top:16px;color:#9dcfff;font-size:13px;line-height:1.6}
 footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
 @media(max-width:800px){.layout{grid-template-columns:150px minmax(0,1fr)}}
 @media(max-width:600px){.layout{display:block;padding:10px}.sidebar{min-height:unset;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:13px;padding:8px}.side-link{justify-content:center;flex-direction:column;gap:3px;padding:9px 3px;font-size:10px;text-align:center}.side-link span{font-size:18px}.sidebar-note{display:none}.info-grid{grid-template-columns:1fr}.profile-card{padding:17px}}
 </style>
 </head>
+
 <body>
 
 <header class="topbar">
@@ -64,6 +66,7 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
   <a class="side-link" href="results.html"><span>🏆</span>My Results</a>
   <a class="side-link selected" href="profile.html"><span>👤</span>Student Profile</a>
   <a class="side-link" href="#" onclick="logout();return false;"><span>↪</span>Logout</a>
+
   <div class="sidebar-note">
    <div style="font-size:40px">🏆</div>
    <h3>DREAM BIG</h3>
@@ -90,6 +93,7 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
     <div class="info"><h3>ACCOUNT STATUS</h3><p id="status">Checking...</p></div>
     <div class="info"><h3>USER ID</h3><p id="userId">Loading...</p></div>
    </div>
+
    <p id="message">Loading your profile...</p>
   </section>
  </main>
@@ -103,5 +107,68 @@ const sb=window.supabase.createClient(
  "sb_publishable_TfjwN9PRIMxQ3xEC9vtxSw_2HPU5Bs1"
 );
 
+function setText(id,value){
+ document.getElementById(id).textContent=value || "Not available";
+}
+
 async function loadProfile(){
- const message=document
+
+ const message=document.getElementById("message");
+
+ try{
+
+  const {data:{session},error}=await sb.auth.getSession();
+
+  if(error) throw error;
+
+  if(!session || !session.user){
+   message.textContent="Please login to view your profile.";
+   window.location.replace("login.html");
+   return;
+  }
+
+  const user=session.user;
+  const metadata=user.user_metadata || {};
+
+  const fullName=metadata.full_name || metadata.name || "Student";
+  const mobile=metadata.mobile || "Not added";
+  const studentClass=metadata.student_class || metadata.class || "Not selected";
+
+  setText("studentName",fullName);
+  setText("name",fullName);
+  setText("email",user.email);
+  setText("mobile",mobile);
+  setText("classLevel",studentClass);
+  setText("status",user.email_confirmed_at ? "Verified" : "Email not verified");
+  setText("userId",user.id);
+
+  message.textContent="Your profile has been loaded successfully.";
+
+ }catch(error){
+
+  console.error("Profile loading error:",error);
+
+  message.textContent="Unable to load your profile. Please login again.";
+  message.style.color="#ff7777";
+
+ }
+}
+
+async function logout(){
+
+ const {error}=await sb.auth.signOut();
+
+ if(error){
+  alert("Logout failed. Please try again.");
+  console.error(error);
+  return;
+ }
+
+ window.location.replace("login.html");
+}
+
+loadProfile();
+</script>
+
+</body>
+</html>
