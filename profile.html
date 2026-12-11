@@ -1,10 +1,13 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOOSTER GURU | Student Profile</title>
+<title>BOOSTER GURU 2.0 | Student Profile</title>
+<meta name="description" content="Manage your student account on BOOSTER GURU 2.0.">
+<meta name="application-name" content="BOOSTER GURU 2.0">
+<meta name="robots" content="noindex,nofollow">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap');
@@ -48,7 +51,7 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
 <header class="topbar">
  <a href="dashboard.html" class="brand">
   <div class="brand-icon">👑</div>
-  <div class="brand-name">BOOSTER<br><span>GURU</span></div>
+  <div class="brand-name">BOOSTER<br><span>GURU 2.0</span></div>
  </a>
 </header>
 
@@ -77,7 +80,7 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
   <section class="profile-card">
    <div class="avatar">👨‍🎓</div>
    <h2 id="studentName">Loading...</h2>
-   <p class="sub">BOOSTER GURU Student Account</p>
+   <p class="sub">BOOSTER GURU 2.0 Student Account</p>
 
    <div class="info-grid">
     <div class="info"><h3>FULL NAME</h3><p id="name">Loading...</p></div>
@@ -92,7 +95,7 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
  </main>
 </div>
 
-<footer>BOOSTER GURU | Learn Without Limits</footer>
+<footer>BOOSTER GURU 2.0 | Learn Without Limits</footer>
 
 <script>
 const sb=window.supabase.createClient(
@@ -101,53 +104,4 @@ const sb=window.supabase.createClient(
 );
 
 async function loadProfile(){
- const message=document.getElementById("message");
-
- const {data:{user},error}=await sb.auth.getUser();
-
- if(error||!user){
-  message.textContent="Please login first. Redirecting...";
-  setTimeout(()=>location.href="login.html",1200);
-  return;
- }
-
- const {data:profile,error:profileError}=await sb
-  .from("profiles")
-  .select("full_name,mobile,class_level")
-  .eq("id",user.id)
-  .maybeSingle();
-
- if(profileError){
-  message.textContent="Profile loading failed: "+profileError.message;
-  return;
- }
-
- if(!profile){
-  message.textContent="Student profile not found.";
-  return;
- }
-
- const name=profile.full_name||"Student";
-
- document.getElementById("studentName").textContent=name;
- document.getElementById("name").textContent=name;
- document.getElementById("email").textContent=user.email||"Not available";
- document.getElementById("mobile").textContent=profile.mobile||"Not added";
- document.getElementById("classLevel").textContent=profile.class_level||"Not added";
- document.getElementById("status").textContent="Active";
- document.getElementById("userId").textContent=user.id;
-
- message.textContent="Your profile loaded successfully.";
-}
-
-async function logout(){
- const {error}=await sb.auth.signOut();
- if(error){alert("Logout failed: "+error.message);return;}
- location.href="login.html";
-}
-
-loadProfile();
-</script>
-</body>
-</html>
-```
+ const message=document
