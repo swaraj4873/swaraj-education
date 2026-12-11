@@ -1,0 +1,334 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Admin Login | BOOSTER GURU 2.0</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="application-name" content="BOOSTER GURU 2.0">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:22px;
+ color:#fff;
+ background:
+ radial-gradient(circle at 15% 15%,#263d70 0%,transparent 35%),
+ radial-gradient(circle at 85% 85%,#493719 0%,transparent 30%),
+ #080d20;
+}
+
+.card{
+ width:100%;
+ max-width:440px;
+ padding:36px;
+ border-radius:24px;
+ background:linear-gradient(145deg,#172544,#101a34);
+ border:1px solid #35456b;
+ box-shadow:0 25px 70px #0008;
+}
+
+.logo{
+ text-align:center;
+ font-size:29px;
+ font-weight:900;
+ color:#f4c95d;
+}
+.logo span{color:#fff}
+
+.subtitle{
+ text-align:center;
+ color:#aebbd9;
+ margin:12px 0 28px;
+ font-size:14px;
+}
+
+.tag{
+ display:block;
+ text-align:center;
+ color:#f4d77d;
+ font-size:11px;
+ letter-spacing:2px;
+ font-weight:bold;
+ margin-bottom:25px;
+}
+
+h2{font-size:26px;margin-bottom:10px}
+
+.desc{
+ color:#aebbd9;
+ font-size:14px;
+ line-height:1.6;
+ margin-bottom:24px;
+}
+
+label{
+ display:block;
+ font-weight:bold;
+ font-size:13px;
+ margin:18px 0 8px;
+ color:#e1e8fa;
+}
+
+input{
+ width:100%;
+ padding:15px;
+ border:1px solid #35466d;
+ border-radius:11px;
+ background:#0c1630;
+ color:#fff;
+ font-size:14px;
+ outline:none;
+}
+
+input::placeholder{color:#8290b0}
+
+input:focus{
+ border-color:#f4c95d;
+ box-shadow:0 0 0 3px #f4c95d18;
+}
+
+.password{position:relative}
+.password input{padding-right:75px}
+
+.show{
+ position:absolute;
+ right:13px;
+ top:14px;
+ background:none;
+ border:0;
+ color:#f4c95d;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.submit{
+ width:100%;
+ padding:16px;
+ margin-top:27px;
+ border:0;
+ border-radius:11px;
+ background:linear-gradient(100deg,#d9ad43,#f6d978);
+ color:#111a30;
+ font-size:15px;
+ font-weight:900;
+ cursor:pointer;
+}
+
+.submit:disabled{
+ opacity:.6;
+ cursor:not-allowed;
+}
+
+.message{
+ font-size:13px;
+ margin-top:17px;
+ text-align:center;
+ line-height:1.6;
+ overflow-wrap:anywhere;
+}
+
+.home{
+ text-align:center;
+ margin-top:25px;
+}
+
+.home a{
+ color:#aebbd9;
+ font-size:13px;
+ text-decoration:none;
+}
+
+.home a:hover{color:#f4c95d}
+
+.secure{
+ text-align:center;
+ color:#7e8daf;
+ font-size:11px;
+ margin-top:27px;
+}
+
+@media(max-width:480px){
+ .card{padding:27px 22px}
+ .logo{font-size:26px}
+ h2{font-size:23px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+ <div class="logo">BOOSTER <span>GURU 2.0</span></div>
+
+ <p class="subtitle">Administrator Control Center</p>
+
+ <span class="tag">AUTHORIZED ADMINISTRATORS ONLY</span>
+
+ <h2>Admin Login 🔐</h2>
+
+ <p class="desc">
+  Sign in to manage lectures, notes, papers, PYQs and student learning materials.
+ </p>
+
+ <form id="adminLoginForm">
+
+  <label for="email">Admin Email Address</label>
+
+  <input
+   type="email"
+   id="email"
+   placeholder="Enter admin email"
+   autocomplete="username"
+   required
+  >
+
+  <label for="password">Password</label>
+
+  <div class="password">
+   <input
+    type="password"
+    id="password"
+    placeholder="Enter admin password"
+    autocomplete="current-password"
+    required
+   >
+
+   <button
+    type="button"
+    class="show"
+    onclick="togglePassword()"
+   >Show</button>
+  </div>
+
+  <button
+   type="submit"
+   class="submit"
+   id="loginButton"
+  >
+   ADMIN LOGIN →
+  </button>
+
+  <p
+   id="message"
+   class="message"
+   role="status"
+   aria-live="polite"
+  ></p>
+
+ </form>
+
+ <div class="home">
+  <a href="index.html">← Back to Homepage</a>
+ </div>
+
+ <div class="secure">
+  🔒 Protected Admin Access | BOOSTER GURU 2.0
+ </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const sb = window.supabase.createClient(
+ "https://tjzewydxdljipdkxspni.supabase.co",
+ "sb_publishable_TfjwN9PRIMxQ3xEC9vtxSw_2HPU5Bs1"
+);
+
+const form = document.getElementById("adminLoginForm");
+const button = document.getElementById("loginButton");
+const message = document.getElementById("message");
+
+function showMessage(text,color){
+ message.style.color=color;
+ message.textContent=text;
+}
+
+function togglePassword(){
+ const input=document.getElementById("password");
+ const show=document.querySelector(".show");
+
+ input.type=input.type==="password"?"text":"password";
+ show.textContent=input.type==="password"?"Show":"Hide";
+}
+
+form.addEventListener("submit",async function(e){
+
+ e.preventDefault();
+
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ button.disabled=true;
+ button.textContent="VERIFYING ADMIN...";
+ showMessage("Checking administrator credentials...","#f4c95d");
+
+ try{
+
+  // Sign in using Supabase Auth.
+  const {data,error}=await sb.auth.signInWithPassword({
+   email:email,
+   password:password
+  });
+
+  if(error) throw error;
+
+  if(!data.user){
+   throw new Error("User authentication failed.");
+  }
+
+  // Check admin permission in the profiles table.
+  const {data:profile,error:profileError}=await sb
+   .from("profiles")
+   .select("is_admin")
+   .eq("id",data.user.id)
+   .single();
+
+  if(profileError || !profile || profile.is_admin!==true){
+
+   // Sign out unauthorized users.
+   await sb.auth.signOut();
+
+   throw new Error(
+    "Access denied. This account is not an authorized administrator."
+   );
+  }
+
+  showMessage(
+   "Admin verified! Opening control panel...",
+   "#70e6a1"
+  );
+
+  setTimeout(function(){
+   window.location.replace("admin.html");
+  },800);
+
+ }catch(error){
+
+  console.error("Admin login error:",error);
+
+  showMessage(
+   error.message || "Login failed. Please try again.",
+   "#ff7777"
+  );
+
+  button.disabled=false;
+  button.textContent="ADMIN LOGIN →";
+ }
+
+});
+</script>
+
+</body>
+</html>
+```
