@@ -1,0 +1,237 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOOSTER GURU | My Results</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap');
+:root{--gold:#ffd45a;--muted:#aab5d0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:#050914;color:#f6f7ff;min-height:100vh}
+a{text-decoration:none;color:inherit}
+.topbar{height:78px;display:flex;align-items:center;padding:12px 25px;border-bottom:1px solid #28334e}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{width:52px;height:52px;display:grid;place-items:center;border:2px solid var(--gold);border-radius:50%;font-size:27px}
+.brand-name{font-family:"Playfair Display",serif;font-size:23px;font-weight:800}
+.brand-name span{color:var(--gold)}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;max-width:1600px;margin:auto;padding:18px}
+.sidebar{background:linear-gradient(180deg,#0b1428,#080d19);border:1px solid #263653;border-radius:18px;padding:15px 10px;min-height:calc(100vh - 120px);display:flex;flex-direction:column;gap:8px}
+.side-link{display:flex;align-items:center;gap:12px;padding:14px 12px;border-radius:12px;color:#d9e1f5;font-size:13px;font-weight:700}
+.side-link span{font-size:20px}
+.side-link:hover,.side-link.selected{background:linear-gradient(110deg,#ffe27c,#d58a0b);color:#1a1200}
+.sidebar-note{margin-top:auto;padding:17px 10px;text-align:center;border:1px solid #88621e;border-radius:14px}
+.sidebar-note h3{color:var(--gold);font-size:14px;margin:8px 0}
+.sidebar-note p{font-size:11px;color:var(--muted);line-height:1.5}
+.main{min-width:0}
+.heading{padding:30px;border:1px solid #b98b2c;border-radius:18px;background:linear-gradient(120deg,#21133d,#4b176c,#10142d)}
+.heading h1{font-size:clamp(25px,4vw,38px);color:#ffe38a}
+.heading p{margin-top:10px;color:#e5dcff;font-size:13px}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
+.summary-card{padding:20px;border-radius:15px;background:#111d35;border:1px solid #344361}
+.summary-card p{color:var(--muted);font-size:12px}
+.summary-card h2{font-size:27px;color:var(--gold);margin-top:9px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.tools input{flex:1;min-width:200px;padding:14px 16px;border:1px solid #344361;border-radius:12px;background:#111d35;color:white;outline:none;font-size:14px}
+.tools button{padding:13px 18px;border:1px solid var(--gold);border-radius:12px;background:#251d0c;color:var(--gold);font-weight:800;cursor:pointer}
+.result-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.result-card{padding:22px;border-radius:16px;border:1px solid #2a3d60;background:linear-gradient(145deg,#121e35,#0a1222);min-width:0}
+.result-card h2{font-size:18px;color:#ffe18a;overflow-wrap:anywhere}
+.result-score{font-size:28px;font-weight:900;color:#50caff;margin:15px 0}
+.result-card p{color:#b5c1d9;line-height:1.8;font-size:13px;overflow-wrap:anywhere}
+.result-label{display:inline-block;margin-top:12px;padding:7px 12px;border-radius:20px;background:#123b32;color:#7affbd;font-size:11px;font-weight:800}
+#message{margin:18px 0;color:#9dcfff;font-size:13px}
+.empty{padding:25px;text-align:center;border:1px dashed #344361;border-radius:15px;color:var(--muted);grid-column:1/-1}
+footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
+@media(max-width:800px){.layout{grid-template-columns:150px minmax(0,1fr)}}
+@media(max-width:600px){.layout{display:block;padding:10px}.sidebar{min-height:unset;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:13px;padding:8px}.side-link{justify-content:center;flex-direction:column;gap:3px;padding:9px 3px;font-size:10px;text-align:center}.side-link span{font-size:18px}.sidebar-note{display:none}.result-list{grid-template-columns:1fr}.summary{grid-template-columns:1fr}.heading{padding:22px}.result-card{padding:17px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+ <a href="dashboard.html" class="brand">
+  <div class="brand-icon">👑</div>
+  <div class="brand-name">BOOSTER<br><span>GURU</span></div>
+ </a>
+</header>
+
+<div class="layout">
+ <aside class="sidebar">
+  <a class="side-link" href="dashboard.html"><span>🏠</span>Home</a>
+  <a class="side-link" href="courses.html"><span>📚</span>Classes</a>
+  <a class="side-link" href="tests.html"><span>📝</span>My Tests</a>
+  <a class="side-link" href="analysis.html"><span>📊</span>Analysis</a>
+  <a class="side-link selected" href="results.html"><span>🏆</span>My Results</a>
+  <a class="side-link" href="profile.html"><span>👤</span>Student Profile</a>
+  <a class="side-link" href="#" onclick="logout();return false;"><span>↪</span>Logout</a>
+  <div class="sidebar-note">
+   <div style="font-size:40px">🏆</div>
+   <h3>DREAM BIG</h3>
+   <p>Keep learning.<br>Keep growing.<br>Achieve bigger goals.</p>
+  </div>
+ </aside>
+
+ <main class="main">
+  <section class="heading">
+   <h1>🏆 MY TEST RESULTS</h1>
+   <p>Review your submitted tests and track your learning journey.</p>
+  </section>
+
+  <section class="summary">
+   <div class="summary-card">
+    <p>COMPLETED TESTS</p>
+    <h2 id="totalTests">—</h2>
+   </div>
+   <div class="summary-card">
+    <p>TOTAL MARKS SCORED</p>
+    <h2 id="totalScore">—</h2>
+   </div>
+   <div class="summary-card">
+    <p>AVERAGE PERCENTAGE</p>
+    <h2 id="averageScore">—</h2>
+   </div>
+  </section>
+
+  <div class="tools">
+   <input type="search" id="resultSearch" placeholder="Search your test results...">
+   <button onclick="loadResults()">↻ Refresh Results</button>
+  </div>
+
+  <p id="message">Checking login and loading results...</p>
+  <div class="result-list" id="resultList"></div>
+ </main>
+</div>
+
+<footer>BOOSTER GURU | Learn Without Limits</footer>
+
+<script>
+const sb=window.supabase.createClient(
+ "https://tjzewydxdljipdkxspni.supabase.co",
+ "sb_publishable_TfjwN9PRIMxQ3xEC9vtxSw_2HPU5Bs1"
+);
+
+let allResults=[];
+
+async function checkLogin(){
+ const {data:{user},error}=await sb.auth.getUser();
+
+ if(error||!user){
+  document.getElementById("message").textContent="Please login first. Redirecting...";
+  setTimeout(()=>location.href="login.html",1200);
+  return false;
+ }
+ return true;
+}
+
+async function loadResults(){
+ const message=document.getElementById("message");
+ const list=document.getElementById("resultList");
+
+ message.textContent="Loading your result history...";
+ list.innerHTML="";
+
+ const {data,error}=await sb.rpc("get_my_test_history");
+
+ if(error){
+  message.textContent="Results could not be loaded: "+error.message;
+  return;
+ }
+
+ allResults=Array.isArray(data)?data:[];
+ updateSummary();
+ renderResults();
+}
+
+function updateSummary(){
+ const total=allResults.length;
+ let score=0;
+ let maximum=0;
+
+ allResults.forEach(result=>{
+  score+=Number(result.score)||0;
+  maximum+=Number(result.total_marks)||0;
+ });
+
+ const percentage=maximum>0?(score/maximum)*100:0;
+
+ document.getElementById("totalTests").textContent=total;
+ document.getElementById("totalScore").textContent=score+" / "+maximum;
+ document.getElementById("averageScore").textContent=maximum>0?percentage.toFixed(1)+"%":"—";
+}
+
+function renderResults(){
+ const message=document.getElementById("message");
+ const list=document.getElementById("resultList");
+ const query=document.getElementById("resultSearch").value.toLowerCase().trim();
+
+ list.innerHTML="";
+
+ const filtered=allResults.filter(result=>
+  (result.title||"Online Test").toLowerCase().includes(query)
+ );
+
+ if(allResults.length===0){
+  message.textContent="You have not submitted any tests yet.";
+  list.innerHTML='<div class="empty">📭 Your completed test results will appear here.</div>';
+  return;
+ }
+
+ if(filtered.length===0){
+  message.textContent="No results match your search.";
+  list.innerHTML='<div class="empty">No matching results found.</div>';
+  return;
+ }
+
+ message.textContent=filtered.length+" result(s) found.";
+
+ filtered.forEach(result=>{
+  const card=document.createElement("article");
+  card.className="result-card";
+
+  const title=document.createElement("h2");
+  title.textContent="🏆 "+(result.title||"Online Test");
+
+  const score=document.createElement("div");
+  score.className="result-score";
+  score.textContent=(result.score??0)+" / "+(result.total_marks??0);
+
+  const date=document.createElement("p");
+  date.textContent="Submitted: "+formatDate(result.submitted_at);
+
+  const status=document.createElement("span");
+  status.className="result-label";
+  status.textContent="SUBMITTED";
+
+  card.append(title,score,date,status);
+  list.appendChild(card);
+ });
+}
+
+function formatDate(value){
+ if(!value)return "Not available";
+ const date=new Date(value);
+ if(Number.isNaN(date.getTime()))return "Not available";
+ return date.toLocaleString();
+}
+
+async function logout(){
+ const {error}=await sb.auth.signOut();
+ if(error){alert("Logout failed: "+error.message);return;}
+ location.href="login.html";
+}
+
+document.getElementById("resultSearch").addEventListener("input",renderResults);
+
+async function startPage(){
+ const loggedIn=await checkLogin();
+ if(loggedIn)await loadResults();
+}
+
+startPage();
+</script>
+</body>
+</html>
+```
