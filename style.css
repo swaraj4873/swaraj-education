@@ -452,3 +452,13 @@ footer small {
     font-size: 20px;
   }
 }
+.test-start-button{
+  display:inline-block;
+  margin-top:15px;
+  background:#1769d2;
+  color:white;
+  text-decoration:none;
+  padding:12px 20px;
+  border-radius:8px;
+  font-weight:bold;
+}
