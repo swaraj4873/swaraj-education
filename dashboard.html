@@ -5,85 +5,58 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Student Dashboard | SWARAJ.COM</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{
- font-family:Arial,sans-serif;
- background:#f4f6ff;color:#202746;
-}
-header{
- background:#fff;padding:18px 6%;
- display:flex;justify-content:space-between;
- align-items:center;flex-wrap:wrap;gap:15px;
- box-shadow:0 3px 15px #0000000c;
-}
+body{font-family:Arial,sans-serif;background:#f4f6ff;color:#202746}
+header{background:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;box-shadow:0 3px 15px #0000000c}
 .logo{font-size:25px;font-weight:900;color:#5145cd}
 header a{text-decoration:none;color:#5145cd;font-weight:bold}
 .container{padding:35px 7%;max-width:1250px;margin:auto}
-.welcome{
- background:linear-gradient(120deg,#5145cd,#8873ee);
- color:white;padding:35px;border-radius:20px;
-}
+.welcome{background:linear-gradient(120deg,#5145cd,#8873ee);color:white;padding:35px;border-radius:20px}
 .welcome h1{font-size:30px;margin-bottom:12px}
 .welcome p{color:#eceaff;line-height:1.6}
-.profile{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:18px;margin:25px 0;
-}
-.info,.card{
- background:white;padding:24px;border-radius:16px;
- box-shadow:0 5px 20px #00000008;
-}
+.profile{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:25px 0}
+.info,.card,.test-card{background:white;padding:24px;border-radius:16px;box-shadow:0 5px 20px #00000008}
 .info h3{font-size:14px;color:#737b96;margin-bottom:12px}
 .info p{font-size:20px;font-weight:bold;overflow-wrap:anywhere}
 .heading{margin:35px 0 18px;font-size:24px}
-.cards{
- display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
-}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card .emoji{font-size:36px}
 .card h3{margin:15px 0 10px}
 .card p{color:#737b96;line-height:1.5;font-size:14px}
-.card a{
- display:inline-block;margin-top:17px;
- background:#5145cd;color:white;
- text-decoration:none;padding:11px 17px;
- border-radius:9px;font-weight:bold;font-size:14px;
-}
-.actions{margin-top:30px}
-.logout{
- background:#e54848;color:white;border:0;
- border-radius:10px;padding:13px 22px;
- font-weight:bold;cursor:pointer;font-size:15px;
-}
+.card a,.test-card a{display:inline-block;margin-top:17px;background:#5145cd;color:white;text-decoration:none;padding:11px 17px;border-radius:9px;font-weight:bold;font-size:14px}
 #message{margin:20px 0;color:#5145cd;font-weight:bold}
+#testMessage{margin-bottom:15px;color:#5145cd}
+.test-list{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.test-card h3{margin-bottom:12px;color:#273b70}
+.test-card p{color:#737b96;line-height:1.7;font-size:14px}
+.test-status{display:inline-block;background:#e5f8ec;color:#18733a;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-top:12px}
+.actions{margin-top:30px}
+.logout{background:#e54848;color:white;border:0;border-radius:10px;padding:13px 22px;font-weight:bold;cursor:pointer;font-size:15px}
 footer{text-align:center;padding:25px;color:#737b96}
 @media(max-width:750px){
- .profile,.cards{grid-template-columns:1fr}
- .container{padding:25px 5%}
- .welcome h1{font-size:25px}
+.profile,.cards,.test-list{grid-template-columns:1fr}
+.container{padding:25px 5%}
+.welcome h1{font-size:25px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
  <div class="logo">SWARAJ.COM</div>
  <a href="index.html">← Back to Home</a>
 </header>
 
 <main class="container">
-
  <div class="welcome">
   <h1>Welcome, <span id="studentName">Student</span>! 🎓</h1>
   <p>Your learning journey continues here. Keep learning and keep growing!</p>
  </div>
 
  <h2 class="heading">My Profile</h2>
-
  <div class="profile">
   <div class="info">
    <h3>STUDENT NAME</h3>
@@ -100,7 +73,6 @@ footer{text-align:center;padding:25px;color:#737b96}
  </div>
 
  <h2 class="heading">My Learning</h2>
-
  <div class="cards">
   <div class="card">
    <div class="emoji">📚</div>
@@ -108,14 +80,12 @@ footer{text-align:center;padding:25px;color:#737b96}
    <p>Explore your class subjects and available courses.</p>
    <a href="courses.html">Explore Courses</a>
   </div>
-
   <div class="card">
    <div class="emoji">📖</div>
    <h3>Study Materials</h3>
    <p>Find notes and learning resources for your studies.</p>
    <a href="courses.html">View Materials</a>
   </div>
-
   <div class="card">
    <div class="emoji">🏠</div>
    <h3>Home Page</h3>
@@ -124,17 +94,17 @@ footer{text-align:center;padding:25px;color:#737b96}
   </div>
  </div>
 
- <p id="message">Checking your login...</p>
+ <h2 class="heading">📝 Available Online Tests</h2>
+ <p id="testMessage">Loading published tests...</p>
+ <div class="test-list" id="testList"></div>
 
+ <p id="message">Checking your login...</p>
  <div class="actions">
   <button class="logout" onclick="logout()">Logout</button>
  </div>
-
 </main>
 
-<footer>
- SWARAJ.COM | Learn Without Limits
-</footer>
+<footer>SWARAJ.COM | Learn Without Limits</footer>
 
 <script>
 const sb = window.supabase.createClient(
@@ -160,7 +130,7 @@ async function loadDashboard(){
   .maybeSingle();
 
  if(profileError){
-  message.textContent = "Profile could not be loaded. Please try again.";
+  message.textContent = "Profile could not be loaded: " + profileError.message;
   return;
  }
 
@@ -170,13 +140,71 @@ async function loadDashboard(){
  }
 
  const studentName = profile.full_name || "Student";
-
  document.getElementById("studentName").textContent = studentName;
  document.getElementById("name").textContent = studentName;
  document.getElementById("mobile").textContent = profile.mobile || "Not added";
  document.getElementById("classLevel").textContent = profile.class_level || "Not added";
 
  message.textContent = "You are successfully logged in!";
+
+ await loadPublishedTests();
+}
+
+async function loadPublishedTests(){
+ const testMessage = document.getElementById("testMessage");
+ const testList = document.getElementById("testList");
+
+ const {data:tests,error} = await sb
+  .from("tests")
+  .select("id,title,description,duration_minutes,total_marks,start_at,end_at")
+  .eq("is_published",true)
+  .order("id",{ascending:false});
+
+ if(error){
+  testMessage.textContent = "Tests could not be loaded: " + error.message;
+  return;
+ }
+
+ testList.innerHTML = "";
+
+ const now = new Date();
+
+ const availableTests = (tests || []).filter(test => {
+  if(test.start_at && new Date(test.start_at) > now) return false;
+  if(test.end_at && new Date(test.end_at) <= now) return false;
+  return true;
+ });
+
+ if(availableTests.length === 0){
+  testMessage.textContent = "No published tests are available right now.";
+  return;
+ }
+
+ testMessage.textContent = availableTests.length + " published test(s) available.";
+
+ availableTests.forEach(test => {
+  const card = document.createElement("div");
+  card.className = "test-card";
+
+  const title = document.createElement("h3");
+  title.textContent = "📝 " + test.title;
+
+  const description = document.createElement("p");
+  description.textContent = test.description || "JEE Online Test";
+
+  const duration = document.createElement("p");
+  duration.textContent = "Duration: " + test.duration_minutes + " minutes";
+
+  const marks = document.createElement("p");
+  marks.textContent = "Total Marks: " + test.total_marks;
+
+  const status = document.createElement("span");
+  status.className = "test-status";
+  status.textContent = "PUBLISHED";
+
+  card.append(title,description,duration,marks,status);
+  testList.appendChild(card);
+ });
 }
 
 async function logout(){
@@ -192,6 +220,5 @@ async function logout(){
 
 loadDashboard();
 </script>
-
 </body>
 </html>
