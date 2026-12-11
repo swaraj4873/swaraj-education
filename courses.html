@@ -190,6 +190,11 @@ nav a:hover{color:#f4c95d}
  border-color:#eac65d;
 }
 
+.subject-list button:focus-visible{
+ outline:2px solid white;
+ outline-offset:3px;
+}
+
 .empty{
  display:none;
  text-align:center;
@@ -257,30 +262,24 @@ footer p{
 <body>
 
 <header>
-
  <div class="logo">
   BOOSTER GURU
   <span>2.0</span>
  </div>
 
- <nav>
+ <nav aria-label="Main navigation">
   <a href="index.html">Home</a>
   <a href="courses.html">Courses</a>
   <a href="dashboard.html">Dashboard</a>
   <a href="login.html">Login</a>
  </nav>
-
 </header>
 
 <section class="hero">
-
  <div class="tag">YOUR LEARNING JOURNEY STARTS HERE</div>
-
  <h1>LEARN. PRACTICE. <span>SUCCEED.</span></h1>
-
  <p>Class 11 • Class 12 • JEE Main • JEE Advanced</p>
  <p>Quality learning for your academic and competitive goals.</p>
-
 </section>
 
 <main class="container">
@@ -288,7 +287,7 @@ footer p{
  <div class="search-box">
   <input
    id="search"
-   type="text"
+   type="search"
    placeholder="Search Class 11, Class 12, Physics, JEE Main..."
    aria-label="Search courses and subjects"
   >
@@ -301,19 +300,13 @@ footer p{
 
  <div class="course-grid" id="courseGrid">
 
-  <article
-   class="course-card"
+  <article class="course-card"
    data-category="class-11"
-   data-search="class 11 physics chemistry mathematics maths english information technology it"
-  >
+   data-search="class 11 physics chemistry mathematics maths english information technology it">
    <div class="emoji">📘</div>
    <div class="label">HIGHER SECONDARY</div>
    <h3>Class 11</h3>
-
-   <p>
-    Build strong concepts and prepare your foundation for
-    Class 12 and competitive exams.
-   </p>
+   <p>Build strong concepts and prepare your foundation for Class 12 and competitive exams.</p>
 
    <div class="subject-list">
     <button type="button" onclick="selectSubject('Class 11','Physics',this)">Physics</button>
@@ -324,19 +317,13 @@ footer p{
    </div>
   </article>
 
-  <article
-   class="course-card"
+  <article class="course-card"
    data-category="class-12"
-   data-search="class 12 physics chemistry mathematics maths english information technology it board"
-  >
+   data-search="class 12 physics chemistry mathematics maths english information technology it board">
    <div class="emoji">🎓</div>
    <div class="label">BOARD EXAM PREPARATION</div>
    <h3>Class 12</h3>
-
-   <p>
-    Prepare for board examinations with subject-wise
-    learning and concept revision.
-   </p>
+   <p>Prepare for board examinations with subject-wise learning and concept revision.</p>
 
    <div class="subject-list">
     <button type="button" onclick="selectSubject('Class 12','Physics',this)">Physics</button>
@@ -347,19 +334,13 @@ footer p{
    </div>
   </article>
 
-  <article
-   class="course-card"
+  <article class="course-card"
    data-category="jee-main"
-   data-search="jee main entrance exam physics chemistry mathematics maths"
-  >
+   data-search="jee main entrance exam physics chemistry mathematics maths">
    <div class="emoji">⚡</div>
    <div class="label">ENGINEERING ENTRANCE</div>
    <h3>JEE Main</h3>
-
-   <p>
-    Strengthen concepts, practise questions and prepare
-    for engineering entrance examinations.
-   </p>
+   <p>Strengthen concepts, practise questions and prepare for engineering entrance examinations.</p>
 
    <div class="subject-list">
     <button type="button" onclick="selectSubject('JEE Main','Physics',this)">Physics</button>
@@ -368,19 +349,13 @@ footer p{
    </div>
   </article>
 
-  <article
-   class="course-card"
+  <article class="course-card"
    data-category="jee-advanced"
-   data-search="jee advanced iit physics chemistry mathematics maths"
-  >
+   data-search="jee advanced iit physics chemistry mathematics maths">
    <div class="emoji">🏆</div>
    <div class="label">ADVANCED PREPARATION</div>
    <h3>JEE Advanced</h3>
-
-   <p>
-    Develop deeper problem-solving skills and prepare
-    for advanced-level questions.
-   </p>
+   <p>Develop deeper problem-solving skills and prepare for advanced-level questions.</p>
 
    <div class="subject-list">
     <button type="button" onclick="selectSubject('JEE Advanced','Physics',this)">Physics</button>
@@ -391,19 +366,15 @@ footer p{
 
  </div>
 
- <div class="empty" id="empty">
+ <div class="empty" id="empty" role="status" aria-live="polite">
   No matching course found. Try another search.
  </div>
 
- <section class="materials" id="materials">
+ <section class="materials" id="materials" aria-labelledby="materialsHeading">
+  <h2 id="materialsHeading">📚 Study Materials</h2>
+  <p>Select a subject from any learning path to explore its resources.</p>
 
-  <h2>📚 Study Materials</h2>
-
-  <p>
-   Select a subject from any learning path to explore its resources.
-  </p>
-
-  <div class="selected" id="selectedSubject">
+  <div class="selected" id="selectedSubject" aria-live="polite">
    No subject selected yet.
   </div>
 
@@ -411,7 +382,6 @@ footer p{
    <p><strong>Study resources will appear here.</strong></p>
    <p>Notes • PDFs • Video Lectures • Practice Questions • Tests</p>
   </div>
-
  </section>
 
 </main>
@@ -423,13 +393,14 @@ footer p{
 </footer>
 
 <script>
+"use strict";
+
 const params = new URLSearchParams(window.location.search);
 
 const classParam = params.get("class");
 const categoryParam = params.get("category");
 
 const cards = [...document.querySelectorAll(".course-card")];
-
 const searchInput = document.getElementById("search");
 const emptyMessage = document.getElementById("empty");
 
@@ -442,7 +413,7 @@ function applyFilter(){
  cards.forEach(card=>{
 
   const category = card.dataset.category;
-  const searchText = card.dataset.search;
+  const searchText = card.dataset.search.toLowerCase();
 
   let categoryMatch = true;
 
@@ -479,7 +450,8 @@ function selectSubject(course,subject,button){
  button.classList.add("active");
 
  document.getElementById("materials").scrollIntoView({
-  behavior:"smooth"
+  behavior:"smooth",
+  block:"start"
  });
 
 }
