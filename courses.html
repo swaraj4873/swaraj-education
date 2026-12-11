@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,9 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Courses | BOOSTER GURU 2.0</title>
-<meta name="description" content="Explore Class 11, Class 12, JEE Main and JEE Advanced learning paths at BOOSTER GURU 2.0.">
+<meta name="description" content="Class 11, Class 12, JEE Main and JEE Advanced video lectures at BOOSTER GURU 2.0.">
 <meta name="application-name" content="BOOSTER GURU 2.0">
 <meta name="robots" content="index, follow">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -44,11 +46,7 @@ header{
  text-align:center;
 }
 
-nav{
- display:flex;
- gap:20px;
- flex-wrap:wrap;
-}
+nav{display:flex;gap:20px;flex-wrap:wrap}
 
 nav a{
  color:#dce4ff;
@@ -77,17 +75,9 @@ nav a:hover{color:#f4c95d}
  margin-bottom:20px;
 }
 
-.hero h1{
- font-size:43px;
- margin-bottom:15px;
-}
-
+.hero h1{font-size:43px;margin-bottom:15px}
 .hero h1 span{color:#f4c95d}
-
-.hero p{
- color:#b9c5e6;
- line-height:1.7;
-}
+.hero p{color:#b9c5e6;line-height:1.7}
 
 .container{
  max-width:1250px;
@@ -95,7 +85,7 @@ nav a:hover{color:#f4c95d}
  padding:45px 6%;
 }
 
-.search-box{margin-bottom:35px}
+.search-box{margin-bottom:30px}
 
 .search-box input{
  width:100%;
@@ -111,16 +101,8 @@ nav a:hover{color:#f4c95d}
 .search-box input:focus{border-color:#eac65d}
 
 .section-heading{margin-bottom:25px}
-
-.section-heading h2{
- font-size:27px;
- margin-bottom:8px;
-}
-
-.section-heading p{
- color:#9eaccd;
- font-size:14px;
-}
+.section-heading h2{font-size:27px;margin-bottom:8px}
+.section-heading p{color:#9eaccd;font-size:14px}
 
 .course-grid{
  display:grid;
@@ -129,8 +111,6 @@ nav a:hover{color:#f4c95d}
 }
 
 .course-card{
- position:relative;
- overflow:hidden;
  background:linear-gradient(145deg,#172548,#101a35);
  border:1px solid #2b3a60;
  border-radius:20px;
@@ -139,14 +119,14 @@ nav a:hover{color:#f4c95d}
 }
 
 .course-card:hover{
- transform:translateY(-5px);
+ transform:translateY(-4px);
  border-color:#eac65d;
  box-shadow:0 12px 35px #0006;
 }
 
-.course-card .emoji{font-size:38px}
+.emoji{font-size:38px}
 
-.course-card .label{
+.label{
  display:inline-block;
  margin-top:15px;
  color:#f4d77d;
@@ -155,16 +135,8 @@ nav a:hover{color:#f4c95d}
  font-weight:bold;
 }
 
-.course-card h3{
- font-size:25px;
- margin:10px 0;
-}
-
-.course-card p{
- color:#aebbd9;
- font-size:14px;
- line-height:1.6;
-}
+.course-card h3{font-size:25px;margin:10px 0}
+.course-card p{color:#aebbd9;font-size:14px;line-height:1.6}
 
 .subject-list{
  display:flex;
@@ -198,12 +170,12 @@ nav a:hover{color:#f4c95d}
 .empty{
  display:none;
  text-align:center;
- padding:35px;
+ padding:30px;
  color:#b9c5e6;
 }
 
 .materials{
- margin-top:55px;
+ margin-top:45px;
  padding:30px;
  background:#111c38;
  border:1px solid #2b3a60;
@@ -211,28 +183,73 @@ nav a:hover{color:#f4c95d}
  scroll-margin-top:25px;
 }
 
-.materials h2{
- font-size:25px;
- margin-bottom:10px;
-}
+.materials h2{font-size:25px;margin-bottom:10px}
+.materials-intro{color:#aebbd9;line-height:1.7}
 
-.materials p{
- color:#aebbd9;
- line-height:1.7;
-}
-
-.materials .selected{
+.selected{
  color:#f4d77d;
  font-weight:bold;
  margin:15px 0;
 }
 
-.material-box{
- margin-top:20px;
+.status{
  padding:20px;
+ margin-top:20px;
  background:#182747;
  border-radius:12px;
- border:1px dashed #53658c;
+ color:#c5d1ee;
+ line-height:1.6;
+}
+
+.chapter-title{
+ margin-top:28px;
+ margin-bottom:14px;
+ color:#f4d77d;
+ font-size:19px;
+ border-bottom:1px solid #35466f;
+ padding-bottom:10px;
+}
+
+.lecture-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:18px;
+ margin-top:18px;
+}
+
+.lecture-card{
+ background:#172747;
+ border:1px solid #35466f;
+ border-radius:14px;
+ overflow:hidden;
+}
+
+.video-frame{
+ width:100%;
+ aspect-ratio:16/9;
+ background:#050918;
+}
+
+.video-frame iframe{
+ width:100%;
+ height:100%;
+ border:0;
+}
+
+.lecture-info{padding:17px}
+.lecture-info h4{font-size:17px;margin-bottom:9px}
+.lecture-info p{
+ color:#aebbd9;
+ font-size:13px;
+ line-height:1.6;
+}
+
+.lecture-meta{
+ display:inline-block;
+ color:#f4d77d;
+ font-size:11px;
+ margin-bottom:9px;
+ font-weight:bold;
 }
 
 footer{
@@ -250,11 +267,12 @@ footer p{
 }
 
 @media(max-width:700px){
- .course-grid{grid-template-columns:1fr}
+ .course-grid,.lecture-grid{grid-template-columns:1fr}
  .hero h1{font-size:32px}
  header{justify-content:center}
  nav{justify-content:center}
  .container{padding:35px 5%}
+ .materials{padding:20px}
 }
 </style>
 </head>
@@ -279,7 +297,7 @@ footer p{
  <div class="tag">YOUR LEARNING JOURNEY STARTS HERE</div>
  <h1>LEARN. PRACTICE. <span>SUCCEED.</span></h1>
  <p>Class 11 • Class 12 • JEE Main • JEE Advanced</p>
- <p>Quality learning for your academic and competitive goals.</p>
+ <p>Physics, Chemistry and Mathematics — all in one place.</p>
 </section>
 
 <main class="container">
@@ -288,100 +306,95 @@ footer p{
   <input
    id="search"
    type="search"
-   placeholder="Search Class 11, Class 12, Physics, JEE Main..."
-   aria-label="Search courses and subjects"
+   placeholder="Search class, subject, chapter or lecture..."
+   aria-label="Search lectures"
   >
  </div>
 
  <div class="section-heading">
   <h2>Choose Your Learning Path 🚀</h2>
-  <p>Select your class or entrance exam to explore subjects.</p>
+  <p>Select a category and subject to explore video lectures.</p>
  </div>
 
  <div class="course-grid" id="courseGrid">
 
   <article class="course-card"
-   data-category="class-11"
-   data-search="class 11 physics chemistry mathematics maths english information technology it">
+   data-category="Class 11"
+   data-search="class 11 physics chemistry maths mathematics">
    <div class="emoji">📘</div>
    <div class="label">HIGHER SECONDARY</div>
    <h3>Class 11</h3>
    <p>Build strong concepts and prepare your foundation for Class 12 and competitive exams.</p>
-
    <div class="subject-list">
     <button type="button" onclick="selectSubject('Class 11','Physics',this)">Physics</button>
     <button type="button" onclick="selectSubject('Class 11','Chemistry',this)">Chemistry</button>
-    <button type="button" onclick="selectSubject('Class 11','Mathematics',this)">Mathematics</button>
-    <button type="button" onclick="selectSubject('Class 11','English',this)">English</button>
-    <button type="button" onclick="selectSubject('Class 11','IT',this)">IT</button>
+    <button type="button" onclick="selectSubject('Class 11','Maths',this)">Mathematics</button>
    </div>
   </article>
 
   <article class="course-card"
-   data-category="class-12"
-   data-search="class 12 physics chemistry mathematics maths english information technology it board">
+   data-category="Class 12"
+   data-search="class 12 physics chemistry maths mathematics">
    <div class="emoji">🎓</div>
    <div class="label">BOARD EXAM PREPARATION</div>
    <h3>Class 12</h3>
-   <p>Prepare for board examinations with subject-wise learning and concept revision.</p>
-
+   <p>Prepare for board examinations with subject-wise concept learning and revision.</p>
    <div class="subject-list">
     <button type="button" onclick="selectSubject('Class 12','Physics',this)">Physics</button>
     <button type="button" onclick="selectSubject('Class 12','Chemistry',this)">Chemistry</button>
-    <button type="button" onclick="selectSubject('Class 12','Mathematics',this)">Mathematics</button>
-    <button type="button" onclick="selectSubject('Class 12','English',this)">English</button>
-    <button type="button" onclick="selectSubject('Class 12','IT',this)">IT</button>
+    <button type="button" onclick="selectSubject('Class 12','Maths',this)">Mathematics</button>
    </div>
   </article>
 
   <article class="course-card"
-   data-category="jee-main"
-   data-search="jee main entrance exam physics chemistry mathematics maths">
+   data-category="JEE Main"
+   data-search="jee main entrance exam physics chemistry maths mathematics">
    <div class="emoji">⚡</div>
    <div class="label">ENGINEERING ENTRANCE</div>
    <h3>JEE Main</h3>
    <p>Strengthen concepts, practise questions and prepare for engineering entrance examinations.</p>
-
    <div class="subject-list">
     <button type="button" onclick="selectSubject('JEE Main','Physics',this)">Physics</button>
     <button type="button" onclick="selectSubject('JEE Main','Chemistry',this)">Chemistry</button>
-    <button type="button" onclick="selectSubject('JEE Main','Mathematics',this)">Mathematics</button>
+    <button type="button" onclick="selectSubject('JEE Main','Maths',this)">Mathematics</button>
    </div>
   </article>
 
   <article class="course-card"
-   data-category="jee-advanced"
-   data-search="jee advanced iit physics chemistry mathematics maths">
+   data-category="JEE Advanced"
+   data-search="jee advanced iit physics chemistry maths mathematics">
    <div class="emoji">🏆</div>
    <div class="label">ADVANCED PREPARATION</div>
    <h3>JEE Advanced</h3>
    <p>Develop deeper problem-solving skills and prepare for advanced-level questions.</p>
-
    <div class="subject-list">
     <button type="button" onclick="selectSubject('JEE Advanced','Physics',this)">Physics</button>
     <button type="button" onclick="selectSubject('JEE Advanced','Chemistry',this)">Chemistry</button>
-    <button type="button" onclick="selectSubject('JEE Advanced','Mathematics',this)">Mathematics</button>
+    <button type="button" onclick="selectSubject('JEE Advanced','Maths',this)">Mathematics</button>
    </div>
   </article>
 
  </div>
 
  <div class="empty" id="empty" role="status" aria-live="polite">
-  No matching course found. Try another search.
+  No matching learning path found.
  </div>
 
- <section class="materials" id="materials" aria-labelledby="materialsHeading">
-  <h2 id="materialsHeading">📚 Study Materials</h2>
-  <p>Select a subject from any learning path to explore its resources.</p>
+ <section class="materials" id="materials">
+  <h2>📚 Video Lectures</h2>
+  <p class="materials-intro">
+   Select a learning path and subject to see published lectures.
+  </p>
 
   <div class="selected" id="selectedSubject" aria-live="polite">
    No subject selected yet.
   </div>
 
-  <div class="material-box">
-   <p><strong>Study resources will appear here.</strong></p>
-   <p>Notes • PDFs • Video Lectures • Practice Questions • Tests</p>
+  <div id="lectureStatus" class="status" role="status" aria-live="polite">
+   Choose Class 11, Class 12, JEE Main or JEE Advanced and then select a subject.
   </div>
+
+  <div id="lectureContainer"></div>
  </section>
 
 </main>
@@ -395,53 +408,32 @@ footer p{
 <script>
 "use strict";
 
-const params = new URLSearchParams(window.location.search);
+/* SUPABASE CONNECTION */
+const SUPABASE_URL = "https://tjzewydxdljipdkxspni.supabase.co";
+const SUPABASE_KEY = "sb_publishable_TfjwN9PRIMxQ3xEC9vtxSw_2HPU5Bs1";
 
-const classParam = params.get("class");
-const categoryParam = params.get("category");
+const supabaseClient = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
 
-const cards = [...document.querySelectorAll(".course-card")];
 const searchInput = document.getElementById("search");
+const cards = [...document.querySelectorAll(".course-card")];
 const emptyMessage = document.getElementById("empty");
 
-function applyFilter(){
+const selectedSubject = document.getElementById("selectedSubject");
+const lectureStatus = document.getElementById("lectureStatus");
+const lectureContainer = document.getElementById("lectureContainer");
 
- const searchValue = searchInput.value.toLowerCase().trim();
+let allLectures = [];
+let selectedCourse = "";
+let selectedSub = "";
 
- let count = 0;
+/* CATEGORY AND SUBJECT SELECTION */
+async function selectSubject(course,subject,button){
 
- cards.forEach(card=>{
-
-  const category = card.dataset.category;
-  const searchText = card.dataset.search.toLowerCase();
-
-  let categoryMatch = true;
-
-  if(classParam === "11" || classParam === "12"){
-   categoryMatch = category === "class-" + classParam;
-  }
-  else if(categoryParam === "jee-main" ||
-          categoryParam === "jee-advanced"){
-   categoryMatch = category === categoryParam;
-  }
-
-  const searchMatch = searchText.includes(searchValue);
-
-  const visible = categoryMatch && searchMatch;
-
-  card.style.display = visible ? "" : "none";
-
-  if(visible) count++;
-
- });
-
- emptyMessage.style.display = count ? "none" : "block";
-}
-
-function selectSubject(course,subject,button){
-
- document.getElementById("selectedSubject").textContent =
-  course + " → " + subject;
+ selectedCourse = course;
+ selectedSub = subject;
 
  document.querySelectorAll(".subject-list button").forEach(btn=>{
   btn.classList.remove("active");
@@ -449,18 +441,230 @@ function selectSubject(course,subject,button){
 
  button.classList.add("active");
 
+ selectedSubject.textContent = course + " → " + subject;
+
+ lectureContainer.innerHTML = "";
+ lectureStatus.style.display = "block";
+ lectureStatus.textContent = "Loading lectures...";
+
  document.getElementById("materials").scrollIntoView({
   behavior:"smooth",
   block:"start"
  });
 
+ await loadLectures(course,subject);
+}
+
+/* YOUTUBE URL TO EMBED URL */
+function getYouTubeEmbedUrl(url){
+
+ try{
+  const parsed = new URL(url);
+  let videoId = "";
+
+  if(parsed.hostname === "youtu.be"){
+   videoId = parsed.pathname.slice(1).split("/")[0];
+  }
+  else if(
+   parsed.hostname.includes("youtube.com") ||
+   parsed.hostname.includes("youtube-nocookie.com")
+  ){
+   if(parsed.pathname === "/watch"){
+    videoId = parsed.searchParams.get("v") || "";
+   }
+   else if(
+    parsed.pathname.startsWith("/embed/") ||
+    parsed.pathname.startsWith("/shorts/")
+   ){
+    videoId = parsed.pathname.split("/")[2] || "";
+   }
+  }
+
+  if(!/^[a-zA-Z0-9_-]{11}$/.test(videoId)){
+   return null;
+  }
+
+  return "https://www.youtube-nocookie.com/embed/" + videoId;
+
+ }catch(error){
+  return null;
+ }
+}
+
+/* LOAD PUBLISHED LECTURES */
+async function loadLectures(course,subject){
+
+ const {data,error} = await supabaseClient
+  .from("lectures")
+  .select("id,class_level,subject,chapter,title,description,video_url,sort_order,is_published")
+  .eq("is_published",true)
+  .order("sort_order",{ascending:true});
+
+ if(error){
+  console.error("Lecture loading error:",error);
+  lectureStatus.textContent =
+   "Lectures load nahi ho paaye. Please refresh the page or try again.";
+  return;
+ }
+
+ allLectures = data || [];
+
+ const normalizedCourse = normalize(course);
+ const normalizedSubject = normalize(subject);
+
+ const filtered = allLectures.filter(lecture=>{
+  return normalize(lecture.class_level) === normalizedCourse &&
+   normalize(lecture.subject) === normalizedSubject;
+ });
+
+ if(filtered.length === 0){
+  lectureStatus.textContent =
+   "Is category aur subject ke lectures abhi publish nahi hue hain.";
+  return;
+ }
+
+ lectureStatus.style.display = "none";
+
+ renderLectures(filtered);
+}
+
+/* NORMALIZE VALUES FOR COMPARISON */
+function normalize(value){
+ return String(value || "")
+  .trim()
+  .toLowerCase()
+  .replace(/\s+/g," ");
+}
+
+/* DISPLAY LECTURES GROUPED BY CHAPTER */
+function renderLectures(lectures){
+
+ lectureContainer.innerHTML = "";
+
+ const groups = {};
+
+ lectures.forEach(lecture=>{
+  const chapter = lecture.chapter || "Other Lectures";
+
+  if(!groups[chapter]){
+   groups[chapter] = [];
+  }
+
+  groups[chapter].push(lecture);
+ });
+
+ Object.keys(groups).forEach(chapter=>{
+
+  const heading = document.createElement("h3");
+  heading.className = "chapter-title";
+  heading.textContent = "📖 " + chapter;
+
+  lectureContainer.appendChild(heading);
+
+  const grid = document.createElement("div");
+  grid.className = "lecture-grid";
+
+  groups[chapter].forEach(lecture=>{
+
+   const embedUrl = getYouTubeEmbedUrl(lecture.video_url);
+
+   const card = document.createElement("article");
+   card.className = "lecture-card";
+
+   if(embedUrl){
+
+    const frame = document.createElement("div");
+    frame.className = "video-frame";
+
+    const iframe = document.createElement("iframe");
+    iframe.src = embedUrl;
+    iframe.title = lecture.title || "Video lecture";
+    iframe.loading = "lazy";
+    iframe.allow =
+     "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+
+    frame.appendChild(iframe);
+    card.appendChild(frame);
+
+   }else{
+
+    const invalid = document.createElement("div");
+    invalid.className = "status";
+    invalid.textContent = "This lecture has an invalid YouTube URL.";
+    card.appendChild(invalid);
+   }
+
+   const info = document.createElement("div");
+   info.className = "lecture-info";
+
+   const meta = document.createElement("span");
+   meta.className = "lecture-meta";
+   meta.textContent = selectedCourse + " • " + selectedSub;
+
+   const title = document.createElement("h4");
+   title.textContent = lecture.title || "Untitled Lecture";
+
+   const description = document.createElement("p");
+   description.textContent = lecture.description || "Video lecture";
+
+   info.appendChild(meta);
+   info.appendChild(title);
+   info.appendChild(description);
+
+   card.appendChild(info);
+   grid.appendChild(card);
+  });
+
+  lectureContainer.appendChild(grid);
+ });
+}
+
+/* SEARCH LEARNING PATHS */
+function applyFilter(){
+
+ const value = searchInput.value.toLowerCase().trim();
+ let count = 0;
+
+ cards.forEach(card=>{
+
+  const text = (
+   card.dataset.category + " " + card.dataset.search
+  ).toLowerCase();
+
+  const visible = text.includes(value);
+
+  card.style.display = visible ? "" : "none";
+
+  if(visible) count++;
+ });
+
+ emptyMessage.style.display = count ? "none" : "block";
 }
 
 searchInput.addEventListener("input",applyFilter);
+
+/* OPTIONAL URL FILTER */
+const params = new URLSearchParams(window.location.search);
+const classParam = params.get("class");
+const categoryParam = params.get("category");
+
+if(classParam || categoryParam){
+
+ let target = "";
+
+ if(classParam === "11") target = "Class 11";
+ if(classParam === "12") target = "Class 12";
+ if(categoryParam === "jee-main") target = "JEE Main";
+ if(categoryParam === "jee-advanced") target = "JEE Advanced";
+
+ if(target){
+  searchInput.value = target.toLowerCase();
+ }
+}
 
 applyFilter();
 </script>
 
 </body>
 </html>
-```
