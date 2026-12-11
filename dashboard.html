@@ -159,8 +159,45 @@ button{font-family:inherit;cursor:pointer}
  background:linear-gradient(90deg,#e5b53e,transparent);
 }
 
+.learning-panel{
+ margin-top:22px;border:1px solid #b98b2c;border-radius:20px;
+ padding:20px;background:linear-gradient(145deg,#0e101c,#080b16);
+ box-shadow:0 0 24px #ffbd241c;
+}
+.learning-heading{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;margin-bottom:17px;
+}
+.learning-heading h2{
+ color:#ffe38a;font-family:"Playfair Display",serif;font-size:25px;
+}
+.learning-heading span{font-size:11px;color:#f7d66e}
+.learning-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;
+}
+.learning-card{
+ min-height:125px;display:flex;align-items:center;gap:15px;
+ padding:18px;border-radius:16px;border:1px solid var(--edge);
+ background:linear-gradient(110deg,var(--c1),var(--c2));
+ box-shadow:inset 0 0 25px #ffffff0b;transition:.2s;min-width:0;
+}
+.learning-card:hover{transform:translateY(-3px);filter:brightness(1.15)}
+.learning-icon{font-size:38px;min-width:48px;text-align:center}
+.learning-card h3{font-size:17px;line-height:1.35}
+.learning-card p{font-size:12px;color:#e5e9ff;margin-top:6px}
+.learning-arrow{
+ margin-left:auto;width:34px;height:34px;flex:none;
+ border-radius:50%;display:grid;place-items:center;
+ border:2px solid var(--gold);color:var(--gold);font-size:20px;
+}
+.learning-11{--c1:#07528e;--c2:#061c4b;--edge:#16baff}
+.learning-12{--c1:#460b70;--c2:#170c3c;--edge:#e34bff}
+.learning-jee{--c1:#41200b;--c2:#190d28;--edge:#ffd45a}
+.learning-main{--c1:#07572f;--c2:#062d24;--edge:#65ff6b}
+.learning-advanced{--c1:#006d76;--c2:#07303c;--edge:#1cf5e8}
+
 .overview-grid{
- display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:17px;
+ display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;
 }
 .overview-card{
  min-height:180px;border-radius:18px;padding:22px;
@@ -213,54 +250,6 @@ button{font-family:inherit;cursor:pointer}
 .info h3{color:#aab5d0;font-size:12px;margin-bottom:10px}
 .info p{color:#fff;font-size:17px;font-weight:700;overflow-wrap:anywhere}
 
-.gurus-panel{
- margin-top:18px;border:1px solid #b98b2c;border-radius:20px;
- padding:18px;background:linear-gradient(145deg,#0e101c,#080b16);
- box-shadow:0 0 24px #ffbd241c;
-}
-.gurus-heading{
- display:flex;justify-content:space-between;align-items:center;
- gap:10px;margin-bottom:16px;
-}
-.gurus-heading h2{
- color:#ffe38a;font-family:"Playfair Display",serif;font-size:25px;
-}
-.gurus-heading span{font-size:11px;color:#f7d66e}
-.guru-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.guru-card{
- min-height:95px;display:flex;align-items:center;gap:15px;
- padding:14px;border-radius:16px;border:1px solid var(--edge);
- background:linear-gradient(110deg,var(--c1),var(--c2));
- box-shadow:inset 0 0 25px #ffffff0b;transition:.2s;min-width:0;
-}
-.guru-card:hover{transform:translateY(-3px);filter:brightness(1.15)}
-.guru-icon{font-size:36px;min-width:48px;text-align:center}
-.guru-card h3{font-size:15px;line-height:1.35}
-.guru-card p{font-size:11px;color:#e5e9ff;margin-top:4px}
-.guru-arrow{
- margin-left:auto;width:34px;height:34px;flex:none;
- border-radius:50%;display:grid;place-items:center;
- border:2px solid var(--gold);color:var(--gold);font-size:20px;
-}
-.guru-purple{--c1:#460b70;--c2:#170c3c;--edge:#e34bff}
-.guru-blue{--c1:#07528e;--c2:#061c4b;--edge:#16baff}
-.guru-green{--c1:#07572f;--c2:#062d24;--edge:#65ff6b}
-.guru-orange{--c1:#985000;--c2:#351805;--edge:#ffb52e}
-.guru-cyan{--c1:#006d76;--c2:#07303c;--edge:#1cf5e8}
-.guru-gold{--c1:#41200b;--c2:#190d28;--edge:#cda4ff}
-
-.potential{
- margin-top:18px;padding:25px 15px;text-align:center;
- border-radius:18px;border:1px solid #c79b37;
- background:radial-gradient(ellipse at 50% 100%,#16416b,#080e20 65%);
-}
-.potential .crown{font-size:35px}
-.potential h2{
- font-family:"Playfair Display",serif;font-size:25px;
- margin:10px 0;color:#ffe28a;
-}
-.potential p{font-size:13px;color:var(--muted)}
-
 .data-section{
  margin-top:20px;padding:20px;background:#0b1426;
  border:1px solid #273958;border-radius:18px;
@@ -304,47 +293,30 @@ button{font-family:inherit;cursor:pointer}
  color:#b5c1d9;grid-column:1/-1;
 }
 
-/* MY TESTS & RESULTS - SINGLE EXPANDABLE PANEL */
+/* MY TESTS AND RESULTS */
 .activity-panel{
- margin-top:25px;
- border:1px solid #d1a43e;
- border-radius:18px;
+ margin-top:25px;border:1px solid #d1a43e;border-radius:18px;
  background:linear-gradient(145deg,#101d34,#080f20);
- overflow:hidden;
- box-shadow:0 0 22px #ffc83d12;
+ overflow:hidden;box-shadow:0 0 22px #ffc83d12;
 }
 .activity-panel summary{
- display:flex;
- align-items:center;
- gap:15px;
- padding:22px;
- cursor:pointer;
- list-style:none;
+ display:flex;align-items:center;gap:15px;padding:22px;
+ cursor:pointer;list-style:none;
 }
 .activity-panel summary::-webkit-details-marker{display:none}
 .activity-icon{
- width:50px;height:50px;flex:none;
- display:grid;place-items:center;
- border-radius:14px;
- background:#172d50;
- border:1px solid #04bfff;
- font-size:26px;
- box-shadow:0 0 15px #04bfff33;
+ width:50px;height:50px;flex:none;display:grid;place-items:center;
+ border-radius:14px;background:#172d50;border:1px solid #04bfff;
+ font-size:26px;box-shadow:0 0 15px #04bfff33;
 }
-.activity-heading{
- display:flex;flex-direction:column;gap:5px;min-width:0;
-}
+.activity-heading{display:flex;flex-direction:column;gap:5px;min-width:0}
 .activity-heading strong{color:#ffe38a;font-size:16px}
 .activity-heading small{color:#aab5d0;font-size:11px}
-.activity-arrow{
- margin-left:auto;color:#ffd45a;font-size:25px;
- transition:transform .2s;
-}
+.activity-arrow{margin-left:auto;color:#ffd45a;font-size:25px;transition:transform .2s}
 .activity-panel[open] .activity-arrow{transform:rotate(180deg)}
 .activity-content{padding:0 18px 18px}
 .activity-content .data-section{margin-top:12px}
 
-/* FOOTER AND BUTTONS */
 .actions{margin-top:25px}
 .logout{
  background:#a52236;color:white;border:1px solid #ff6177;
@@ -381,13 +353,13 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
  .hero{padding:25px 20px;min-height:200px}
  .hero h1{font-size:29px}
  .hero p{font-size:12px;line-height:1.7}
- .overview-grid,.guru-grid,.test-list,.result-list,.leader-list{
+ .overview-grid,.learning-grid,.test-list,.result-list,.leader-list{
   grid-template-columns:1fr;
  }
  .overview-card{min-height:160px;padding:17px}
- .gurus-panel{padding:13px}
- .gurus-heading h2{font-size:21px}
- .gurus-heading span{display:none}
+ .learning-panel{padding:13px}
+ .learning-heading h2{font-size:21px}
+ .learning-heading span{display:none}
  .section-title{font-size:21px}
  .data-section{padding:14px}
  .analysis-profile{padding:16px}
@@ -412,18 +384,17 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
 
  <nav class="nav">
   <a href="index.html">⌂ Home</a>
-  <a href="#gurus">👑 BOOSTER GURU</a>
-  <a href="#gurus">♟ GURUS</a>
-  <a href="#analysis">▥ Student Analysis</a>
+  <a href="#classes">📚 Classes</a>
   <a href="#jee-main">JEE Main</a>
   <a href="#jee-advanced">JEE Advanced</a>
+  <a href="#analysis">▥ Student Analysis</a>
  </nav>
 </header>
 
 <div class="search-row">
  <div class="search-box">
   <span>⌕</span>
-  <input type="search" id="dashboardSearch" placeholder="Search anything...">
+  <input type="search" id="dashboardSearch" placeholder="Search classes, JEE, tests...">
  </div>
 </div>
 
@@ -431,10 +402,9 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
 
  <aside class="sidebar">
   <a class="side-link selected" href="index.html"><span>🏠</span>Home</a>
+  <a class="side-link" href="#classes"><span>📚</span>Classes</a>
   <a class="side-link" href="#my-activity"><span>📝</span>My Tests</a>
   <a class="side-link" href="#analysis"><span>📊</span>Analysis</a>
-  <a class="side-link" href="courses.html"><span>📚</span>Study Material</a>
-  <a class="side-link" href="#gurus"><span>👑</span>GURUS</a>
   <a class="side-link" href="#profile"><span>👤</span>Profile</a>
   <a class="side-link" href="#" onclick="logout();return false;"><span>↪</span>Logout</a>
 
@@ -451,11 +421,59 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
    <div class="hero-content">
     <h1>SAY HI TO YOUR <span>BOOSTER GURU</span></h1>
     <p>Learn Smart <span class="hero-points">•</span> Practice Hard <span class="hero-points">•</span> Crack Your Goals</p>
-    <a class="gold-button" href="#gurus">Explore Now →</a>
+    <a class="gold-button" href="#classes">Explore Now →</a>
    </div>
    <div class="hero-side">
     Together<br>Towards Success...
     <span>YOUR LEARNING JOURNEY STARTS HERE</span>
+   </div>
+  </section>
+
+  <!-- ONLY CLASS 11, CLASS 12 AND JEE -->
+  <section class="learning-panel" id="classes">
+   <div class="learning-heading">
+    <h2>📚 SELECT YOUR LEARNING PATH</h2>
+    <span>Choose your class or exam</span>
+   </div>
+
+   <div class="learning-grid">
+
+    <a class="learning-card learning-11" href="courses.html?class=11">
+     <div class="learning-icon">📘</div>
+     <div>
+      <h3>CLASS 11th</h3>
+      <p>Complete Class 11 Study Material</p>
+     </div>
+     <div class="learning-arrow">›</div>
+    </a>
+
+    <a class="learning-card learning-12" href="courses.html?class=12">
+     <div class="learning-icon">📗</div>
+     <div>
+      <h3>CLASS 12th</h3>
+      <p>Complete Class 12 Study Material</p>
+     </div>
+     <div class="learning-arrow">›</div>
+    </a>
+
+    <a class="learning-card learning-main" id="jee-main" href="courses.html?category=jee-main">
+     <div class="learning-icon">🚀</div>
+     <div>
+      <h3>JEE MAIN</h3>
+      <p>JEE Main Preparation</p>
+     </div>
+     <div class="learning-arrow">›</div>
+    </a>
+
+    <a class="learning-card learning-advanced" id="jee-advanced" href="courses.html?category=jee-advanced">
+     <div class="learning-icon">🏆</div>
+     <div>
+      <h3>JEE ADVANCED</h3>
+      <p>Advanced Level Preparation</p>
+     </div>
+     <div class="learning-arrow">›</div>
+    </a>
+
    </div>
   </section>
 
@@ -506,63 +524,7 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
 
   </section>
 
-  <!-- GURUS -->
-  <section class="gurus-panel" id="gurus">
-   <div class="gurus-heading">
-    <h2>👑 Meet Your GURUS</h2>
-    <span>Your Personalized Learning Hub</span>
-   </div>
-
-   <div class="guru-grid">
-
-    <a class="guru-card guru-purple" href="courses.html">
-     <div class="guru-icon">📚</div>
-     <div><h3>Study Material GURU</h3><p>Full Syllabus</p></div>
-     <div class="guru-arrow">›</div>
-    </a>
-
-    <a class="guru-card guru-blue" href="#my-activity">
-     <div class="guru-icon">✍️</div>
-     <div><h3>Practice GURU</h3><p>Practice and improve</p></div>
-     <div class="guru-arrow">›</div>
-    </a>
-
-    <a class="guru-card guru-green" href="courses.html">
-     <div class="guru-icon">📜</div>
-     <div><h3>Formula Sheet GURU</h3><p>Important formulas</p></div>
-     <div class="guru-arrow">›</div>
-    </a>
-
-    <a class="guru-card guru-orange" href="#my-activity">
-     <div class="guru-icon">📈</div>
-     <div><h3>Backlog Remover GURU</h3><p>Organize your learning</p></div>
-     <div class="guru-arrow">›</div>
-    </a>
-
-    <a class="guru-card guru-cyan" href="courses.html">
-     <div class="guru-icon">🔄</div>
-     <div><h3>Revision GURU</h3><p>Revise your concepts</p></div>
-     <div class="guru-arrow">›</div>
-    </a>
-
-    <a class="guru-card guru-gold" href="#booster">
-     <div class="guru-icon">♟️</div>
-     <div><h3>BOOSTER GURU</h3><p>Your learning companion</p></div>
-     <div class="guru-arrow">›</div>
-    </a>
-
-   </div>
-  </section>
-
-  <!-- BOOSTER -->
-  <section class="potential" id="booster">
-   <div class="crown">👑</div>
-   <h2>Your Potential is Limitless</h2>
-   <p>Stay focused. Stay consistent. Keep going!</p>
-   <a class="gold-button" href="#my-activity">Keep Going! →</a>
-  </section>
-
-  <!-- ALL TEST FEATURES INSIDE ONE EXPANDABLE PANEL -->
+  <!-- ALL TEST FEATURES INSIDE ONE PANEL -->
   <details class="activity-panel" id="my-activity">
 
    <summary>
@@ -641,9 +603,7 @@ async function loadDashboard(){
   return;
  }
 
- const studentName = profile.full_name || "Student";
-
- document.getElementById("name").textContent = studentName;
+ document.getElementById("name").textContent = profile.full_name || "Student";
  document.getElementById("mobile").textContent = profile.mobile || "Not added";
  document.getElementById("classLevel").textContent = profile.class_level || "Not added";
 
@@ -838,11 +798,11 @@ async function logout(){
  window.location.href="login.html";
 }
 
-/* Search filters GURU cards and test cards */
+/* Search learning cards and tests */
 document.getElementById("dashboardSearch").addEventListener("input",function(){
  const query = this.value.toLowerCase().trim();
 
- document.querySelectorAll(".guru-card,.test-card").forEach(card=>{
+ document.querySelectorAll(".learning-card,.test-card").forEach(card=>{
   card.style.display = card.textContent.toLowerCase().includes(query) ? "" : "none";
  });
 });
