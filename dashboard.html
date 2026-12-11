@@ -203,6 +203,11 @@ async function loadPublishedTests(){
   status.textContent = "PUBLISHED";
 
   card.append(title,description,duration,marks,status);
+  const startButton = document.createElement("a");
+startButton.href = "test.html?id=" + test.id;
+startButton.textContent = "Start Test";
+startButton.className = "test-start-button";
+card.appendChild(startButton);
   testList.appendChild(card);
  });
 }
