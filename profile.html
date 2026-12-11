@@ -1,0 +1,153 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOOSTER GURU | Student Profile</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap');
+:root{--bg:#050914;--gold:#ffd45a;--muted:#aab5d0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:#f6f7ff;min-height:100vh}
+a{text-decoration:none;color:inherit}
+.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;padding:12px 25px;border-bottom:1px solid #28334e}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{width:52px;height:52px;display:grid;place-items:center;border:2px solid var(--gold);border-radius:50%;font-size:27px}
+.brand-name{font-family:"Playfair Display",serif;font-size:23px;font-weight:800}
+.brand-name span{color:var(--gold)}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;max-width:1600px;margin:auto;padding:18px}
+.sidebar{background:linear-gradient(180deg,#0b1428,#080d19);border:1px solid #263653;border-radius:18px;padding:15px 10px;min-height:calc(100vh - 120px);display:flex;flex-direction:column;gap:8px}
+.side-link{display:flex;align-items:center;gap:12px;padding:14px 12px;border-radius:12px;color:#d9e1f5;font-size:13px;font-weight:700}
+.side-link span{font-size:20px}
+.side-link:hover,.side-link.selected{background:linear-gradient(110deg,#ffe27c,#d58a0b);color:#1a1200}
+.sidebar-note{margin-top:auto;padding:17px 10px;text-align:center;border:1px solid #88621e;border-radius:14px}
+.sidebar-note h3{color:var(--gold);font-size:14px;margin:8px 0}
+.sidebar-note p{font-size:11px;color:var(--muted);line-height:1.5}
+.main{min-width:0}
+.heading{padding:30px;border:1px solid #b98b2c;border-radius:18px;background:linear-gradient(120deg,#07152e,#112c58)}
+.heading h1{font-size:clamp(25px,4vw,38px);color:var(--gold)}
+.heading p{margin-top:10px;color:#dce7ff;font-size:13px}
+.profile-card{margin-top:22px;padding:25px;border:1px solid #344361;border-radius:18px;background:linear-gradient(145deg,#111d35,#080f20)}
+.avatar{width:90px;height:90px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffe27c,#d58a0b);color:#211500;font-size:42px;margin-bottom:18px}
+.profile-card h2{font-size:23px;color:var(--gold);margin-bottom:6px}
+.profile-card .sub{font-size:13px;color:var(--muted);margin-bottom:25px}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.info{padding:20px;border-radius:13px;background:#1b2a43;border:1px solid #344361;overflow-wrap:anywhere}
+.info h3{color:#aab5d0;font-size:11px;margin-bottom:10px}
+.info p{font-size:16px;font-weight:700}
+#message{margin-top:16px;color:#9dcfff;font-size:13px}
+footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
+@media(max-width:800px){.layout{grid-template-columns:150px minmax(0,1fr)}}
+@media(max-width:600px){.layout{display:block;padding:10px}.sidebar{min-height:unset;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:13px;padding:8px}.side-link{justify-content:center;flex-direction:column;gap:3px;padding:9px 3px;font-size:10px;text-align:center}.side-link span{font-size:18px}.sidebar-note{display:none}.info-grid{grid-template-columns:1fr}.profile-card{padding:17px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+ <a href="dashboard.html" class="brand">
+  <div class="brand-icon">👑</div>
+  <div class="brand-name">BOOSTER<br><span>GURU</span></div>
+ </a>
+</header>
+
+<div class="layout">
+ <aside class="sidebar">
+  <a class="side-link" href="dashboard.html"><span>🏠</span>Home</a>
+  <a class="side-link" href="courses.html"><span>📚</span>Classes</a>
+  <a class="side-link" href="tests.html"><span>📝</span>My Tests</a>
+  <a class="side-link" href="analysis.html"><span>📊</span>Analysis</a>
+  <a class="side-link" href="results.html"><span>🏆</span>My Results</a>
+  <a class="side-link selected" href="profile.html"><span>👤</span>Student Profile</a>
+  <a class="side-link" href="#" onclick="logout();return false;"><span>↪</span>Logout</a>
+  <div class="sidebar-note">
+   <div style="font-size:40px">🏆</div>
+   <h3>DREAM BIG</h3>
+   <p>Keep learning.<br>Keep growing.<br>Achieve bigger goals.</p>
+  </div>
+ </aside>
+
+ <main class="main">
+  <section class="heading">
+   <h1>👤 STUDENT PROFILE</h1>
+   <p>Your personal learning account information.</p>
+  </section>
+
+  <section class="profile-card">
+   <div class="avatar">👨‍🎓</div>
+   <h2 id="studentName">Loading...</h2>
+   <p class="sub">BOOSTER GURU Student Account</p>
+
+   <div class="info-grid">
+    <div class="info"><h3>FULL NAME</h3><p id="name">Loading...</p></div>
+    <div class="info"><h3>EMAIL ADDRESS</h3><p id="email">Loading...</p></div>
+    <div class="info"><h3>MOBILE NUMBER</h3><p id="mobile">Loading...</p></div>
+    <div class="info"><h3>CLASS / STANDARD</h3><p id="classLevel">Loading...</p></div>
+    <div class="info"><h3>ACCOUNT STATUS</h3><p id="status">Checking...</p></div>
+    <div class="info"><h3>USER ID</h3><p id="userId">Loading...</p></div>
+   </div>
+   <p id="message">Loading your profile...</p>
+  </section>
+ </main>
+</div>
+
+<footer>BOOSTER GURU | Learn Without Limits</footer>
+
+<script>
+const sb=window.supabase.createClient(
+ "https://tjzewydxdljipdkxspni.supabase.co",
+ "sb_publishable_TfjwN9PRIMxQ3xEC9vtxSw_2HPU5Bs1"
+);
+
+async function loadProfile(){
+ const message=document.getElementById("message");
+
+ const {data:{user},error}=await sb.auth.getUser();
+
+ if(error||!user){
+  message.textContent="Please login first. Redirecting...";
+  setTimeout(()=>location.href="login.html",1200);
+  return;
+ }
+
+ const {data:profile,error:profileError}=await sb
+  .from("profiles")
+  .select("full_name,mobile,class_level")
+  .eq("id",user.id)
+  .maybeSingle();
+
+ if(profileError){
+  message.textContent="Profile loading failed: "+profileError.message;
+  return;
+ }
+
+ if(!profile){
+  message.textContent="Student profile not found.";
+  return;
+ }
+
+ const name=profile.full_name||"Student";
+
+ document.getElementById("studentName").textContent=name;
+ document.getElementById("name").textContent=name;
+ document.getElementById("email").textContent=user.email||"Not available";
+ document.getElementById("mobile").textContent=profile.mobile||"Not added";
+ document.getElementById("classLevel").textContent=profile.class_level||"Not added";
+ document.getElementById("status").textContent="Active";
+ document.getElementById("userId").textContent=user.id;
+
+ message.textContent="Your profile loaded successfully.";
+}
+
+async function logout(){
+ const {error}=await sb.auth.signOut();
+ if(error){alert("Logout failed: "+error.message);return;}
+ location.href="login.html";
+}
+
+loadProfile();
+</script>
+</body>
+</html>
+```
