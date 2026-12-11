@@ -7,216 +7,392 @@
   <title>SWARAJ.COM - Admin Panel</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    body { margin:0; font-family:Arial,sans-serif; background:#f3f5f9; color:#172033; }
-    header { background:#14213d; color:white; padding:20px; }
-    main { max-width:850px; margin:25px auto; padding:20px; }
-    .card { background:white; padding:22px; margin-bottom:20px; border-radius:12px; box-shadow:0 3px 12px #0001; }
-    input, textarea, select { width:100%; box-sizing:border-box; padding:12px; margin:8px 0 15px; border:1px solid #ccd2dc; border-radius:7px; }
-    button { padding:11px 16px; border:0; border-radius:7px; background:#2457d6; color:white; cursor:pointer; margin:4px; }
-    .delete { background:#c62828; }
-    .course { border:1px solid #ddd; padding:14px; border-radius:8px; margin:10px 0; }
-    #status { font-weight:bold; }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
+    header{background:#102448;color:white;padding:20px}
+    header h1{margin:0}
+    main{max-width:1000px;margin:25px auto;padding:0 15px}
+    section{background:white;padding:22px;margin-bottom:22px;border-radius:12px;box-shadow:0 3px 12px #0000000c}
+    h2{margin-top:0;color:#173b70}
+    input,select,textarea{width:100%;padding:11px;margin:7px 0 13px;border:1px solid #ccd5e2;border-radius:7px;font-size:15px}
+    textarea{min-height:75px}
+    button{background:#1769d2;color:white;border:0;padding:11px 17px;border-radius:7px;cursor:pointer;margin:4px}
+    button:hover{background:#0d4fa7}
+    button.danger{background:#d93636}
+    button.secondary{background:#52657e}
+    .item{border:1px solid #e0e6ef;padding:14px;border-radius:9px;margin:10px 0}
+    .muted{color:#68758a;font-size:14px}
+    .status{padding:10px;border-radius:7px;background:#edf4ff;margin:10px 0}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:600px){.grid{grid-template-columns:1fr}section{padding:16px}}
   </style>
 </head>
 <body>
+
 <header>
-  <h2>SWARAJ.COM — Admin Panel</h2>
-  <p>Manage your courses</p>
+  <h1>SWARAJ.COM Admin Panel</h1>
+  <p>Manage courses, JEE tests and questions</p>
 </header>
 
 <main>
-  <p id="status">Checking admin access...</p>
+  <div id="status" class="status">Checking admin access...</div>
 
-  <section id="panel" hidden>
-    <div class="card">
-      <h2 id="formTitle">Add New Course</h2>
-      <form id="courseForm">
-        <label>Class</label>
-        <select id="classLevel" required>
-          <option value="">Select Class</option>
-          <option>1</option><option>2</option><option>3</option>
-          <option>4</option><option>5</option><option>6</option>
-          <option>7</option><option>8</option><option>9</option>
-          <option>10</option><option>11</option><option>12</option>
-        </select>
-
-        <label>Subject</label>
-        <input id="subject" placeholder="e.g. Mathematics" required>
-
-        <label>Course title</label>
-        <input id="title" placeholder="e.g. Algebra - Chapter 1" required>
-
-        <label>Description</label>
-        <textarea id="description" placeholder="Course description"></textarea>
-
-        <button type="submit">Save Course</button>
-        <button type="button" id="cancelEdit" hidden>Cancel Edit</button>
-      </form>
-    </div>
-
-    <div class="card">
-      <h2>All Courses</h2>
-      <div id="courseList">Loading courses...</div>
-    </div>
-
-    <button id="logout">Logout</button>
+  <section>
+    <h2>Add New Course</h2>
+    <form id="courseForm">
+      <label>Class</label>
+      <select id="courseClass" required>
+        <option value="">Select Class</option>
+        <option>Class 1</option><option>Class 2</option>
+        <option>Class 3</option><option>Class 4</option>
+        <option>Class 5</option><option>Class 6</option>
+        <option>Class 7</option><option>Class 8</option>
+        <option>Class 9</option><option>Class 10</option>
+        <option>Class 11</option><option>Class 12</option>
+        <option>JEE Main</option><option>JEE Advanced</option>
+      </select>
+      <label>Subject</label>
+      <input id="courseSubject" required placeholder="Physics / Maths / Chemistry">
+      <label>Course title</label>
+      <input id="courseTitle" required placeholder="Course title">
+      <label>Description</label>
+      <textarea id="courseDescription" placeholder="Course description"></textarea>
+      <button type="submit">Save Course</button>
+    </form>
   </section>
+
+  <section>
+    <h2>All Courses</h2>
+    <div id="courseList">Loading courses...</div>
+  </section>
+
+  <section>
+    <h2>Create JEE Online Test</h2>
+    <form id="testForm">
+      <label>Select Course</label>
+      <select id="testCourse" required>
+        <option value="">Select course</option>
+      </select>
+      <label>Test title</label>
+      <input id="testTitle" required placeholder="JEE Mock Test 1">
+      <label>Description</label>
+      <textarea id="testDescription" placeholder="Test details"></textarea>
+      <div class="grid">
+        <div>
+          <label>Duration (minutes)</label>
+          <input id="testDuration" type="number" min="1" value="180" required>
+        </div>
+        <div>
+          <label>Total marks</label>
+          <input id="testMarks" type="number" min="1" value="300" required>
+        </div>
+      </div>
+      <label>Start date and time (optional)</label>
+      <input id="testStart" type="datetime-local">
+      <label>End date and time (optional)</label>
+      <input id="testEnd" type="datetime-local">
+      <label>Test status</label>
+      <select id="testPublished">
+        <option value="false">Draft - Students cannot see it</option>
+        <option value="true">Publish - Students can see it</option>
+      </select>
+      <button type="submit">Create Test</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Add Questions to Test</h2>
+    <form id="questionForm">
+      <label>Select Test</label>
+      <select id="questionTest" required>
+        <option value="">Select test</option>
+      </select>
+      <label>Question</label>
+      <textarea id="questionText" required placeholder="Enter question"></textarea>
+      <div class="grid">
+        <div><label>Option A</label><input id="optionA" required></div>
+        <div><label>Option B</label><input id="optionB" required></div>
+        <div><label>Option C</label><input id="optionC" required></div>
+        <div><label>Option D</label><input id="optionD" required></div>
+      </div>
+      <label>Correct answer</label>
+      <select id="correctOption" required>
+        <option value="">Select correct option</option>
+        <option value="A">Option A</option>
+        <option value="B">Option B</option>
+        <option value="C">Option C</option>
+        <option value="D">Option D</option>
+      </select>
+      <div class="grid">
+        <div><label>Marks for correct answer</label><input id="questionMarks" type="number" value="4" step="0.25" required></div>
+        <div><label>Negative marks</label><input id="negativeMarks" type="number" value="1" step="0.25" required></div>
+      </div>
+      <button type="submit">Save Question</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>All Online Tests</h2>
+    <div id="testList">Loading tests...</div>
+  </section>
+
+  <button class="danger" id="logoutButton">Logout</button>
 </main>
 
 <script>
-  const SUPABASE_URL = "https://tjzewydxdljipdkxspni.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_TfjwN9PRIMxQ3xEC9vtxSw_2HPU5Bs1";
-  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL = "https://tjzewydxdljipdkxspni.supabase.co";
+const SUPABASE_KEY = "sb_publishable_TfjwN9PRIMxQ3xEC9vtxSw_2HPU5Bs1";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  const statusText = document.getElementById("status");
-  const panel = document.getElementById("panel");
-  const form = document.getElementById("courseForm");
-  const courseList = document.getElementById("courseList");
+const $ = id => document.getElementById(id);
+let currentUser = null;
 
-  let editingId = null;
-
-  async function start() {
-    const { data: { user }, error } = await sb.auth.getUser();
-
-    if (error || !user) {
-      location.href = "login.html";
-      return;
-    }
-
-    const { data: profile, error: profileError } = await sb
-      .from("profiles")
-      .select("is_admin")
-      .eq("id", user.id)
-      .single();
-
-    if (profileError || !profile || profile.is_admin !== true) {
-  statusText.textContent =
-    "Email: " + user.email +
-    " | Admin: " + (profile ? profile.is_admin : "No profile") +
-    " | Error: " + (profileError ? profileError.message : "None");
-  return;
+function showStatus(message) {
+  $("status").textContent = message;
 }
 
-    statusText.textContent = "Admin access granted.";
-    panel.hidden = false;
-    loadCourses();
-  }
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[char]));
+}
 
-  async function loadCourses() {
-    courseList.textContent = "Loading...";
-
-    const { data, error } = await sb
-      .from("courses")
-      .select("*")
-      .order("id", { ascending: false });
-
-    if (error) {
-      courseList.textContent = "Error: " + error.message;
-      return;
-    }
-
-    courseList.replaceChildren();
-
-    if (!data.length) {
-      courseList.textContent = "No courses added yet.";
-      return;
-    }
-
-    data.forEach(course => {
-      const item = document.createElement("div");
-      item.className = "course";
-
-      const heading = document.createElement("h3");
-      heading.textContent = "Class " + course.class_level + " - " + course.title;
-
-      const subject = document.createElement("p");
-      subject.textContent = "Subject: " + course.subject;
-
-      const description = document.createElement("p");
-      description.textContent = course.description || "";
-
-      const edit = document.createElement("button");
-      edit.textContent = "Edit";
-      edit.addEventListener("click", () => editCourse(course));
-
-      const remove = document.createElement("button");
-      remove.textContent = "Delete";
-      remove.className = "delete";
-      remove.addEventListener("click", () => deleteCourse(course.id));
-
-      item.append(heading, subject, description, edit, remove);
-      courseList.append(item);
-    });
-  }
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const course = {
-      class_level: document.getElementById("classLevel").value,
-      subject: document.getElementById("subject").value.trim(),
-      title: document.getElementById("title").value.trim(),
-      description: document.getElementById("description").value.trim()
-    };
-
-    let result;
-
-    if (editingId) {
-      result = await sb.from("courses").update(course).eq("id", editingId);
-    } else {
-      result = await sb.from("courses").insert(course);
-    }
-
-    if (result.error) {
-      alert("Error: " + result.error.message);
-      return;
-    }
-
-    alert("Course saved successfully!");
-    resetForm();
-    loadCourses();
-  });
-
-  function editCourse(course) {
-    editingId = course.id;
-    document.getElementById("classLevel").value = course.class_level;
-    document.getElementById("subject").value = course.subject;
-    document.getElementById("title").value = course.title;
-    document.getElementById("description").value = course.description || "";
-    document.getElementById("formTitle").textContent = "Edit Course";
-    document.getElementById("cancelEdit").hidden = false;
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  async function deleteCourse(id) {
-    if (!confirm("Are you sure you want to delete this course?")) return;
-
-    const { error } = await sb.from("courses").delete().eq("id", id);
-
-    if (error) {
-      alert("Error: " + error.message);
-      return;
-    }
-
-    alert("Course deleted.");
-    loadCourses();
-  }
-
-  function resetForm() {
-    editingId = null;
-    form.reset();
-    document.getElementById("formTitle").textContent = "Add New Course";
-    document.getElementById("cancelEdit").hidden = true;
-  }
-
-  document.getElementById("cancelEdit").addEventListener("click", resetForm);
-
-  document.getElementById("logout").addEventListener("click", async () => {
-    await sb.auth.signOut();
+async function checkAdmin() {
+  const {data:{user}, error} = await sb.auth.getUser();
+  if(error || !user) {
     location.href = "login.html";
+    return false;
+  }
+
+  currentUser = user;
+
+  const {data:profile, error:profileError} = await sb
+    .from("profiles")
+    .select("is_admin")
+    .eq("id", user.id)
+    .single();
+
+  if(profileError || !profile || profile.is_admin !== true) {
+    showStatus("Access denied. Admin account required.");
+    return false;
+  }
+
+  showStatus("Admin access granted.");
+  return true;
+}
+
+async function loadCourses() {
+  const {data, error} = await sb
+    .from("courses")
+    .select("*")
+    .order("id", {ascending:false});
+
+  if(error) {
+    $("courseList").textContent = "Course loading error: " + error.message;
+    return;
+  }
+
+  $("courseList").innerHTML = "";
+  $("testCourse").innerHTML = '<option value="">Select course</option>';
+
+  if(!data.length) {
+    $("courseList").textContent = "No courses added yet.";
+    return;
+  }
+
+  data.forEach(course => {
+    const item = document.createElement("div");
+    item.className = "item";
+    item.innerHTML = `
+      <strong>${escapeHTML(course.title)}</strong>
+      <p>${escapeHTML(course.class_level)} | ${escapeHTML(course.subject)}</p>
+      <p class="muted">${escapeHTML(course.description || "")}</p>
+      <button class="danger" data-delete-course="${course.id}">Delete</button>
+    `;
+    $("courseList").appendChild(item);
+
+    const option = document.createElement("option");
+    option.value = course.id;
+    option.textContent = `${course.class_level} - ${course.subject} - ${course.title}`;
+    $("testCourse").appendChild(option);
+  });
+}
+
+$("courseForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const course = {
+    class_level: $("courseClass").value,
+    subject: $("courseSubject").value.trim(),
+    title: $("courseTitle").value.trim(),
+    description: $("courseDescription").value.trim()
+  };
+
+  const {error} = await sb.from("courses").insert(course);
+  if(error) return alert("Course error: " + error.message);
+
+  alert("Course saved successfully!");
+  event.target.reset();
+  await loadCourses();
+});
+
+$("courseList").addEventListener("click", async event => {
+  const id = event.target.dataset.deleteCourse;
+  if(!id) return;
+  if(!confirm("Delete this course? Its linked materials and tests may also be deleted.")) return;
+
+  const {error} = await sb.from("courses").delete().eq("id", id);
+  if(error) return alert(error.message);
+  await loadCourses();
+});
+
+async function loadTests() {
+  const {data, error} = await sb
+    .from("tests")
+    .select("id,title,description,duration_minutes,total_marks,is_published,course_id")
+    .order("id", {ascending:false});
+
+  if(error) {
+    $("testList").textContent = "Test loading error: " + error.message;
+    $("questionTest").innerHTML = '<option value="">Could not load tests</option>';
+    return;
+  }
+
+  $("testList").innerHTML = "";
+  $("questionTest").innerHTML = '<option value="">Select test</option>';
+
+  if(!data.length) {
+    $("testList").textContent = "No tests created yet.";
+    return;
+  }
+
+  data.forEach(test => {
+    const option = document.createElement("option");
+    option.value = test.id;
+    option.textContent = `${test.title} (ID: ${test.id})`;
+    $("questionTest").appendChild(option);
+
+    const item = document.createElement("div");
+    item.className = "item";
+    item.innerHTML = `
+      <strong>${escapeHTML(test.title)}</strong>
+      <p>${test.duration_minutes} minutes | ${test.total_marks} marks</p>
+      <p>${escapeHTML(test.description || "")}</p>
+      <p>Status: <strong>${test.is_published ? "Published" : "Draft"}</strong></p>
+      <button data-toggle-test="${test.id}" data-published="${test.is_published}">
+        ${test.is_published ? "Unpublish" : "Publish"}
+      </button>
+    `;
+    $("testList").appendChild(item);
+  });
+}
+
+$("testForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const startValue = $("testStart").value;
+  const endValue = $("testEnd").value;
+
+  const test = {
+    course_id: Number($("testCourse").value),
+    title: $("testTitle").value.trim(),
+    description: $("testDescription").value.trim(),
+    duration_minutes: Number($("testDuration").value),
+    total_marks: Number($("testMarks").value),
+    start_at: startValue ? new Date(startValue).toISOString() : null,
+    end_at: endValue ? new Date(endValue).toISOString() : null,
+    is_published: $("testPublished").value === "true"
+  };
+
+  if(test.end_at && test.start_at && new Date(test.end_at) <= new Date(test.start_at)) {
+    return alert("End time must be after start time.");
+  }
+
+  const {error} = await sb.from("tests").insert(test);
+  if(error) return alert("Test creation error: " + error.message);
+
+  alert("Test created successfully!");
+  event.target.reset();
+  $("testDuration").value = 180;
+  $("testMarks").value = 300;
+  await loadTests();
+});
+
+$("questionForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const testId = Number($("questionTest").value);
+  const {data:existing, error:countError} = await sb
+    .from("test_questions")
+    .select("id")
+    .eq("test_id", testId);
+
+  if(countError) return alert(countError.message);
+
+  const question = {
+    test_id: testId,
+    question_text: $("questionText").value.trim(),
+    option_a: $("optionA").value.trim(),
+    option_b: $("optionB").value.trim(),
+    option_c: $("optionC").value.trim(),
+    option_d: $("optionD").value.trim(),
+    marks: Number($("questionMarks").value),
+    negative_marks: Number($("negativeMarks").value),
+    question_order: existing.length + 1
+  };
+
+  const {data:savedQuestion, error} = await sb
+    .from("test_questions")
+    .insert(question)
+    .select("id")
+    .single();
+
+  if(error) return alert("Question error: " + error.message);
+
+  const {error:keyError} = await sb.from("test_answer_keys").insert({
+    question_id: savedQuestion.id,
+    correct_option: $("correctOption").value
   });
 
-  start();
+  if(keyError) {
+    await sb.from("test_questions").delete().eq("id", savedQuestion.id);
+    return alert("Answer key error: " + keyError.message);
+  }
+
+  alert("Question and answer key saved!");
+  const selectedTest = $("questionTest").value;
+  event.target.reset();
+  $("questionTest").value = selectedTest;
+  $("questionMarks").value = 4;
+  $("negativeMarks").value = 1;
+});
+
+$("testList").addEventListener("click", async event => {
+  const id = event.target.dataset.toggleTest;
+  if(!id) return;
+
+  const currentlyPublished = event.target.dataset.published === "true";
+  const {error} = await sb
+    .from("tests")
+    .update({is_published: !currentlyPublished})
+    .eq("id", id);
+
+  if(error) return alert("Update error: " + error.message);
+  await loadTests();
+});
+
+$("logoutButton").addEventListener("click", async () => {
+  await sb.auth.signOut();
+  location.href = "login.html";
+});
+
+async function init() {
+  const allowed = await checkAdmin();
+  if(!allowed) return;
+  await loadCourses();
+  await loadTests();
+}
+
+init();
 </script>
 </body>
 </html>
