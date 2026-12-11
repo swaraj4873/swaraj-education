@@ -1,0 +1,214 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOOSTER GURU | My Tests</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap');
+:root{--bg:#050914;--gold:#ffd45a;--muted:#aab5d0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:#f6f7ff;min-height:100vh}
+a{text-decoration:none;color:inherit}
+.topbar{height:78px;display:flex;align-items:center;padding:12px 25px;border-bottom:1px solid #28334e}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{width:52px;height:52px;display:grid;place-items:center;border:2px solid var(--gold);border-radius:50%;font-size:27px}
+.brand-name{font-family:"Playfair Display",serif;font-size:23px;font-weight:800}
+.brand-name span{color:var(--gold)}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;max-width:1600px;margin:auto;padding:18px}
+.sidebar{background:linear-gradient(180deg,#0b1428,#080d19);border:1px solid #263653;border-radius:18px;padding:15px 10px;min-height:calc(100vh - 120px);display:flex;flex-direction:column;gap:8px}
+.side-link{display:flex;align-items:center;gap:12px;padding:14px 12px;border-radius:12px;color:#d9e1f5;font-size:13px;font-weight:700}
+.side-link span{font-size:20px}
+.side-link:hover,.side-link.selected{background:linear-gradient(110deg,#ffe27c,#d58a0b);color:#1a1200}
+.sidebar-note{margin-top:auto;padding:17px 10px;text-align:center;border:1px solid #88621e;border-radius:14px}
+.sidebar-note h3{color:var(--gold);font-size:14px;margin:8px 0}
+.sidebar-note p{font-size:11px;color:var(--muted);line-height:1.5}
+.main{min-width:0}
+.heading{padding:30px;border:1px solid #00baff;border-radius:18px;background:linear-gradient(120deg,#041c45,#07518b,#06152e)}
+.heading h1{font-size:clamp(25px,4vw,38px);color:#fff}
+.heading p{margin-top:10px;color:#dce7ff;font-size:13px}
+.test-tools{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.test-tools input{flex:1;min-width:200px;padding:14px 16px;border:1px solid #344361;border-radius:12px;background:#111d35;color:white;outline:none;font-size:14px}
+.test-tools button{padding:13px 18px;border:1px solid var(--gold);border-radius:12px;background:#251d0c;color:var(--gold);font-weight:800}
+.test-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.test-card{padding:22px;border-radius:16px;border:1px solid #2a3d60;background:linear-gradient(145deg,#121e35,#0a1222);min-width:0}
+.test-card h2{font-size:19px;color:#ffe18a;margin-bottom:12px;overflow-wrap:anywhere}
+.test-card p{color:#b5c1d9;line-height:1.8;font-size:13px;overflow-wrap:anywhere}
+.test-status{display:inline-block;margin-top:14px;padding:7px 12px;border-radius:20px;background:#123b32;color:#7affbd;font-size:11px;font-weight:800}
+.start-button{display:inline-block;margin-top:16px;padding:12px 20px;background:linear-gradient(100deg,#ffe58a,#e99b17);color:#171000;border-radius:9px;font-weight:900;font-size:13px}
+.start-button:hover{filter:brightness(1.1)}
+#message{margin:18px 0;color:#9dcfff;font-size:13px}
+.empty{padding:25px;text-align:center;border:1px dashed #344361;border-radius:15px;color:var(--muted);grid-column:1/-1}
+footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
+@media(max-width:800px){.layout{grid-template-columns:150px minmax(0,1fr)}}
+@media(max-width:600px){.layout{display:block;padding:10px}.sidebar{min-height:unset;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:13px;padding:8px}.side-link{justify-content:center;flex-direction:column;gap:3px;padding:9px 3px;font-size:10px;text-align:center}.side-link span{font-size:18px}.sidebar-note{display:none}.test-list{grid-template-columns:1fr}.heading{padding:22px}.test-card{padding:17px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+ <a href="dashboard.html" class="brand">
+  <div class="brand-icon">👑</div>
+  <div class="brand-name">BOOSTER<br><span>GURU</span></div>
+ </a>
+</header>
+
+<div class="layout">
+ <aside class="sidebar">
+  <a class="side-link" href="dashboard.html"><span>🏠</span>Home</a>
+  <a class="side-link" href="courses.html"><span>📚</span>Classes</a>
+  <a class="side-link selected" href="tests.html"><span>📝</span>My Tests</a>
+  <a class="side-link" href="analysis.html"><span>📊</span>Analysis</a>
+  <a class="side-link" href="results.html"><span>🏆</span>My Results</a>
+  <a class="side-link" href="profile.html"><span>👤</span>Student Profile</a>
+  <a class="side-link" href="#" onclick="logout();return false;"><span>↪</span>Logout</a>
+  <div class="sidebar-note">
+   <div style="font-size:40px">🏆</div>
+   <h3>DREAM BIG</h3>
+   <p>Keep learning.<br>Keep growing.<br>Achieve bigger goals.</p>
+  </div>
+ </aside>
+
+ <main class="main">
+  <section class="heading">
+   <h1>📝 MY ONLINE TESTS</h1>
+   <p>Practice regularly. Track your progress. Achieve your goals.</p>
+  </section>
+
+  <div class="test-tools">
+   <input type="search" id="testSearch" placeholder="Search tests by name...">
+   <button onclick="loadTests()">↻ Refresh Tests</button>
+  </div>
+
+  <p id="message">Checking login and loading tests...</p>
+  <div class="test-list" id="testList"></div>
+ </main>
+</div>
+
+<footer>BOOSTER GURU | Learn Without Limits</footer>
+
+<script>
+const sb=window.supabase.createClient(
+ "https://tjzewydxdljipdkxspni.supabase.co",
+ "sb_publishable_TfjwN9PRIMxQ3xEC9vtxSw_2HPU5Bs1"
+);
+
+let allTests=[];
+
+async function checkLogin(){
+ const {data:{user},error}=await sb.auth.getUser();
+
+ if(error||!user){
+  document.getElementById("message").textContent="Please login first. Redirecting...";
+  setTimeout(()=>location.href="login.html",1200);
+  return false;
+ }
+ return true;
+}
+
+async function loadTests(){
+ const message=document.getElementById("message");
+ const list=document.getElementById("testList");
+
+ message.textContent="Loading published tests...";
+ list.innerHTML="";
+
+ const {data:tests,error}=await sb
+  .from("tests")
+  .select("id,title,description,duration_minutes,total_marks,start_at,end_at")
+  .eq("is_published",true)
+  .order("id",{ascending:false});
+
+ if(error){
+  message.textContent="Tests could not be loaded: "+error.message;
+  return;
+ }
+
+ const now=new Date();
+
+ allTests=(tests||[]).filter(test=>{
+  if(test.start_at && new Date(test.start_at)>now) return false;
+  if(test.end_at && new Date(test.end_at)<=now) return false;
+  return true;
+ });
+
+ renderTests();
+
+}
+
+function renderTests(){
+ const message=document.getElementById("message");
+ const list=document.getElementById("testList");
+ const query=document.getElementById("testSearch").value.toLowerCase().trim();
+
+ list.innerHTML="";
+
+ const filtered=allTests.filter(test=>{
+  return (test.title||"").toLowerCase().includes(query) ||
+         (test.description||"").toLowerCase().includes(query);
+ });
+
+ if(allTests.length===0){
+  message.textContent="No published tests are available right now.";
+  list.innerHTML='<div class="empty">📭 No tests available. Please check again later.</div>';
+  return;
+ }
+
+ if(filtered.length===0){
+  message.textContent="No tests match your search.";
+  list.innerHTML='<div class="empty">No matching tests found.</div>';
+  return;
+ }
+
+ message.textContent=filtered.length+" available test(s).";
+
+ filtered.forEach(test=>{
+  const card=document.createElement("article");
+  card.className="test-card";
+
+  const title=document.createElement("h2");
+  title.textContent="📝 "+(test.title||"Online Test");
+
+  const description=document.createElement("p");
+  description.textContent=test.description||"JEE Online Test";
+
+  const duration=document.createElement("p");
+  duration.textContent="Duration: "+(test.duration_minutes??"Not set")+" minutes";
+
+  const marks=document.createElement("p");
+  marks.textContent="Total Marks: "+(test.total_marks??"Not set");
+
+  const status=document.createElement("span");
+  status.className="test-status";
+  status.textContent="PUBLISHED";
+
+  const button=document.createElement("a");
+  button.className="start-button";
+  button.href="test.html?id="+encodeURIComponent(test.id);
+  button.textContent="Start Test →";
+
+  card.append(title,description,duration,marks,status,button);
+  list.appendChild(card);
+ });
+}
+
+async function logout(){
+ const {error}=await sb.auth.signOut();
+ if(error){alert("Logout failed: "+error.message);return;}
+ location.href="login.html";
+}
+
+document.getElementById("testSearch").addEventListener("input",renderTests);
+
+async function startPage(){
+ const loggedIn=await checkLogin();
+ if(loggedIn) await loadTests();
+}
+
+startPage();
+</script>
+</body>
+</html>
+```
