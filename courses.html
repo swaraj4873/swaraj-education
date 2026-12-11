@@ -10,77 +10,114 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{
  font-family:Arial,sans-serif;
- background:#f6f7ff;
- color:#202746;
+ background:#080d20;
+ color:#fff;
 }
 header{
- background:white;padding:18px 7%;
+ padding:18px 7%;
  display:flex;justify-content:space-between;
  align-items:center;flex-wrap:wrap;gap:15px;
- box-shadow:0 3px 15px #0000000c;
+ background:#101832;border-bottom:1px solid #263253;
 }
-.logo{font-size:25px;font-weight:900;color:#5145cd}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{text-decoration:none;color:#303957;font-weight:bold;font-size:14px}
-nav a:hover{color:#5145cd}
+.logo{font-size:25px;font-weight:900;color:#f4c95d}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#dce4ff;text-decoration:none;font-size:14px;font-weight:bold}
+nav a:hover{color:#f4c95d}
+
 .hero{
- background:linear-gradient(120deg,#5145cd,#8873ee);
- color:white;padding:55px 8%;text-align:center;
+ padding:65px 7%;
+ text-align:center;
+ background:radial-gradient(circle at top,#293b75,#111a38 55%,#080d20);
 }
-.hero h1{font-size:40px;margin-bottom:15px}
-.hero p{color:#eceaff;line-height:1.6}
-.container{max-width:1200px;margin:auto;padding:45px 6%}
-.search-box{
- display:flex;gap:10px;margin-bottom:30px;
+.hero .tag{
+ display:inline-block;padding:8px 16px;
+ border:1px solid #d7b65c;border-radius:30px;
+ color:#f4d77d;font-size:12px;font-weight:bold;
+ letter-spacing:1px;margin-bottom:20px;
 }
+.hero h1{font-size:43px;margin-bottom:15px}
+.hero h1 span{color:#f4c95d}
+.hero p{color:#b9c5e6;line-height:1.7}
+
+.container{max-width:1250px;margin:auto;padding:45px 6%}
+.search-box{margin-bottom:35px}
 .search-box input{
- width:100%;padding:15px;border:1px solid #ddd;
- border-radius:10px;font-size:15px;
+ width:100%;padding:16px 20px;
+ background:#131e3b;border:1px solid #334269;
+ border-radius:12px;color:white;font-size:15px;outline:none;
 }
-.section-title{margin:35px 0 20px}
-.section-title h2{font-size:26px;margin-bottom:8px}
-.section-title p{color:#737b96}
-.class-grid{
- display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+.search-box input:focus{border-color:#eac65d}
+
+.section-heading{margin-bottom:25px}
+.section-heading h2{font-size:27px;margin-bottom:8px}
+.section-heading p{color:#9eaccd;font-size:14px}
+
+.course-grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:22px;
 }
-.class-card{
- background:white;border:1px solid #ececff;
- border-radius:17px;padding:23px;
- box-shadow:0 5px 18px #00000007;
+.course-card{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,#172548,#101a35);
+ border:1px solid #2b3a60;border-radius:20px;
+ padding:27px;transition:.25s;
 }
-.class-card .emoji{font-size:35px}
-.class-card h3{margin:12px 0 7px}
-.class-card p{color:#737b96;font-size:14px;line-height:1.5}
-.class-card button{
- margin-top:15px;padding:11px 17px;
- border:0;border-radius:9px;background:#5145cd;
- color:white;font-weight:bold;cursor:pointer;
+.course-card:hover{
+ transform:translateY(-5px);
+ border-color:#eac65d;
+ box-shadow:0 12px 35px #0006;
 }
-.subjects{
- display:none;margin-top:18px;padding-top:15px;
- border-top:1px solid #eee;
+.course-card .emoji{font-size:38px}
+.course-card .label{
+ display:inline-block;margin-top:15px;
+ color:#f4d77d;font-size:11px;
+ letter-spacing:1px;font-weight:bold;
 }
-.subjects a{
- display:block;padding:10px 0;
- color:#5145cd;text-decoration:none;
- font-weight:bold;border-bottom:1px solid #f0f0f0;
+.course-card h3{font-size:25px;margin:10px 0}
+.course-card p{color:#aebbd9;font-size:14px;line-height:1.6}
+.subject-list{
+ display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;
 }
-.subjects p{margin-top:8px}
-.empty{display:none;text-align:center;padding:25px;color:#737b96}
+.subject-list button{
+ padding:9px 13px;border-radius:9px;
+ border:1px solid #35466f;background:#202e50;
+ color:#e7edff;font-weight:bold;cursor:pointer;
+}
+.subject-list button:hover,
+.subject-list button.active{
+ background:#eac65d;color:#101832;border-color:#eac65d;
+}
+.empty{
+ display:none;text-align:center;
+ padding:35px;color:#b9c5e6;
+}
+.materials{
+ margin-top:55px;padding:30px;
+ background:#111c38;border:1px solid #2b3a60;
+ border-radius:18px;scroll-margin-top:25px;
+}
+.materials h2{font-size:25px;margin-bottom:10px}
+.materials p{color:#aebbd9;line-height:1.7}
+.materials .selected{
+ color:#f4d77d;font-weight:bold;margin:15px 0;
+}
+.material-box{
+ margin-top:20px;padding:20px;
+ background:#182747;border-radius:12px;
+ border:1px dashed #53658c;
+}
 footer{
- background:#151a35;color:white;text-align:center;
- padding:30px 15px;margin-top:35px;
+ margin-top:60px;padding:30px 15px;
+ text-align:center;background:#050918;
+ color:#f4c95d;
 }
-footer p{color:#c6c9dc;margin-top:10px}
-@media(max-width:800px){
- .class-grid{grid-template-columns:repeat(2,1fr)}
+footer p{color:#9eaccd;margin-top:10px;font-size:13px}
+
+@media(max-width:700px){
+ .course-grid{grid-template-columns:1fr}
  .hero h1{font-size:32px}
-}
-@media(max-width:520px){
- .class-grid{grid-template-columns:1fr}
  header{justify-content:center}
  nav{justify-content:center}
- .container{padding:30px 5%}
+ .container{padding:35px 5%}
 }
 </style>
 </head>
@@ -93,180 +130,166 @@ footer p{color:#c6c9dc;margin-top:10px}
   <a href="index.html">Home</a>
   <a href="courses.html">Courses</a>
   <a href="dashboard.html">Dashboard</a>
-  <a href="register.html">Register</a>
   <a href="login.html">Login</a>
  </nav>
 </header>
 
-<div class="hero">
- <h1>Explore Our Courses 📚</h1>
- <p>Choose your class, explore subjects and start learning.</p>
- <p>English + Hindi Learning Support</p>
-</div>
+<section class="hero">
+ <div class="tag">YOUR LEARNING JOURNEY STARTS HERE</div>
+ <h1>LEARN. PRACTICE. <span>SUCCEED.</span></h1>
+ <p>Class 11 • Class 12 • JEE Main • JEE Advanced</p>
+ <p>Quality learning for your academic and competitive goals.</p>
+</section>
 
 <main class="container">
 
  <div class="search-box">
-  <input type="text" id="search" placeholder="Search your class... (e.g. Class 10)">
+  <input id="search" type="text"
+   placeholder="Search Class 11, Class 12, Physics, JEE Main...">
  </div>
 
- <div class="section-title">
-  <h2>School Classes (1–12)</h2>
-  <p>Select a class to view its subjects and learning sections.</p>
+ <div class="section-heading">
+  <h2>Choose Your Learning Path 🚀</h2>
+  <p>Select your class or entrance exam to explore subjects.</p>
  </div>
 
- <div class="class-grid" id="classGrid">
+ <div class="course-grid" id="courseGrid">
 
-  <div class="class-card" data-search="class 1">
-   <div class="emoji">🌱</div><h3>Class 1</h3>
-   <p>Foundation Learning</p>
-   <button onclick="toggleSubjects(1)">View Subjects</button>
-   <div class="subjects" id="subjects1">
-    <a href="#materials">English</a><a href="#materials">Hindi</a><a href="#materials">Mathematics</a><a href="#materials">EVS</a>
+  <article class="course-card" data-category="class-11"
+   data-search="class 11 physics chemistry mathematics maths english information technology it">
+   <div class="emoji">📘</div>
+   <div class="label">HIGHER SECONDARY</div>
+   <h3>Class 11</h3>
+   <p>Build strong concepts and prepare your foundation for Class 12 and competitive exams.</p>
+   <div class="subject-list">
+    <button onclick="selectSubject('Class 11','Physics')">Physics</button>
+    <button onclick="selectSubject('Class 11','Chemistry')">Chemistry</button>
+    <button onclick="selectSubject('Class 11','Mathematics')">Mathematics</button>
+    <button onclick="selectSubject('Class 11','English')">English</button>
+    <button onclick="selectSubject('Class 11','IT')">IT</button>
    </div>
-  </div>
+  </article>
 
-  <div class="class-card" data-search="class 2">
-   <div class="emoji">🌱</div><h3>Class 2</h3>
-   <p>Foundation Learning</p>
-   <button onclick="toggleSubjects(2)">View Subjects</button>
-   <div class="subjects" id="subjects2">
-    <a href="#materials">English</a><a href="#materials">Hindi</a><a href="#materials">Mathematics</a><a href="#materials">EVS</a>
+  <article class="course-card" data-category="class-12"
+   data-search="class 12 physics chemistry mathematics maths english information technology it board">
+   <div class="emoji">🎓</div>
+   <div class="label">BOARD EXAM PREPARATION</div>
+   <h3>Class 12</h3>
+   <p>Prepare for board examinations with subject-wise learning and concept revision.</p>
+   <div class="subject-list">
+    <button onclick="selectSubject('Class 12','Physics')">Physics</button>
+    <button onclick="selectSubject('Class 12','Chemistry')">Chemistry</button>
+    <button onclick="selectSubject('Class 12','Mathematics')">Mathematics</button>
+    <button onclick="selectSubject('Class 12','English')">English</button>
+    <button onclick="selectSubject('Class 12','IT')">IT</button>
    </div>
-  </div>
+  </article>
 
-  <div class="class-card" data-search="class 3">
-   <div class="emoji">🌱</div><h3>Class 3</h3>
-   <p>Foundation Learning</p>
-   <button onclick="toggleSubjects(3)">View Subjects</button>
-   <div class="subjects" id="subjects3">
-    <a href="#materials">English</a><a href="#materials">Hindi</a><a href="#materials">Mathematics</a><a href="#materials">EVS</a>
+  <article class="course-card" data-category="jee-main"
+   data-search="jee main entrance exam physics chemistry mathematics maths">
+   <div class="emoji">⚡</div>
+   <div class="label">ENGINEERING ENTRANCE</div>
+   <h3>JEE Main</h3>
+   <p>Strengthen concepts, practise questions and prepare for engineering entrance examinations.</p>
+   <div class="subject-list">
+    <button onclick="selectSubject('JEE Main','Physics')">Physics</button>
+    <button onclick="selectSubject('JEE Main','Chemistry')">Chemistry</button>
+    <button onclick="selectSubject('JEE Main','Mathematics')">Mathematics</button>
    </div>
-  </div>
+  </article>
 
-  <div class="class-card" data-search="class 4">
-   <div class="emoji">📘</div><h3>Class 4</h3>
-   <p>Primary Learning</p>
-   <button onclick="toggleSubjects(4)">View Subjects</button>
-   <div class="subjects" id="subjects4">
-    <a href="#materials">English</a><a href="#materials">Hindi</a><a href="#materials">Mathematics</a><a href="#materials">EVS</a>
+  <article class="course-card" data-category="jee-advanced"
+   data-search="jee advanced iit physics chemistry mathematics maths">
+   <div class="emoji">🏆</div>
+   <div class="label">ADVANCED PREPARATION</div>
+   <h3>JEE Advanced</h3>
+   <p>Develop deeper problem-solving skills and prepare for advanced-level questions.</p>
+   <div class="subject-list">
+    <button onclick="selectSubject('JEE Advanced','Physics')">Physics</button>
+    <button onclick="selectSubject('JEE Advanced','Chemistry')">Chemistry</button>
+    <button onclick="selectSubject('JEE Advanced','Mathematics')">Mathematics</button>
    </div>
-  </div>
-
-  <div class="class-card" data-search="class 5">
-   <div class="emoji">📘</div><h3>Class 5</h3>
-   <p>Primary Learning</p>
-   <button onclick="toggleSubjects(5)">View Subjects</button>
-   <div class="subjects" id="subjects5">
-    <a href="#materials">English</a><a href="#materials">Hindi</a><a href="#materials">Mathematics</a><a href="#materials">Science</a><a href="#materials">Social Studies</a>
-   </div>
-  </div>
-
-  <div class="class-card" data-search="class 6">
-   <div class="emoji">📗</div><h3>Class 6</h3>
-   <p>Middle School</p>
-   <button onclick="toggleSubjects(6)">View Subjects</button>
-   <div class="subjects" id="subjects6">
-    <a href="#materials">English</a><a href="#materials">Hindi</a><a href="#materials">Mathematics</a><a href="#materials">Science</a><a href="#materials">Social Science</a>
-   </div>
-  </div>
-
-  <div class="class-card" data-search="class 7">
-   <div class="emoji">📗</div><h3>Class 7</h3>
-   <p>Middle School</p>
-   <button onclick="toggleSubjects(7)">View Subjects</button>
-   <div class="subjects" id="subjects7">
-    <a href="#materials">English</a><a href="#materials">Hindi</a><a href="#materials">Mathematics</a><a href="#materials">Science</a><a href="#materials">Social Science</a>
-   </div>
-  </div>
-
-  <div class="class-card" data-search="class 8">
-   <div class="emoji">📗</div><h3>Class 8</h3>
-   <p>Middle School</p>
-   <button onclick="toggleSubjects(8)">View Subjects</button>
-   <div class="subjects" id="subjects8">
-    <a href="#materials">English</a><a href="#materials">Hindi</a><a href="#materials">Mathematics</a><a href="#materials">Science</a><a href="#materials">Social Science</a>
-   </div>
-  </div>
-
-  <div class="class-card" data-search="class 9">
-   <div class="emoji">🎯</div><h3>Class 9</h3>
-   <p>Board Foundation</p>
-   <button onclick="toggleSubjects(9)">View Subjects</button>
-   <div class="subjects" id="subjects9">
-    <a href="#materials">English</a><a href="#materials">Hindi</a><a href="#materials">Mathematics</a><a href="#materials">Science</a><a href="#materials">History & Civics</a><a href="#materials">Geography</a>
-   </div>
-  </div>
-
-  <div class="class-card" data-search="class 10">
-   <div class="emoji">🎯</div><h3>Class 10</h3>
-   <p>Board Preparation</p>
-   <button onclick="toggleSubjects(10)">View Subjects</button>
-   <div class="subjects" id="subjects10">
-    <a href="#materials">English</a><a href="#materials">Hindi</a><a href="#materials">Mathematics</a><a href="#materials">Science</a><a href="#materials">History & Civics</a><a href="#materials">Geography</a>
-   </div>
-  </div>
-
-  <div class="class-card" data-search="class 11">
-   <div class="emoji">🚀</div><h3>Class 11</h3>
-   <p>Higher Secondary</p>
-   <button onclick="toggleSubjects(11)">View Subjects</button>
-   <div class="subjects" id="subjects11">
-    <a href="#materials">Physics</a><a href="#materials">Chemistry</a><a href="#materials">Mathematics</a><a href="#materials">Biology</a><a href="#materials">English</a><a href="#materials">Computer Science / IT</a>
-   </div>
-  </div>
-
-  <div class="class-card" data-search="class 12">
-   <div class="emoji">🚀</div><h3>Class 12</h3>
-   <p>Board & Entrance Preparation</p>
-   <button onclick="toggleSubjects(12)">View Subjects</button>
-   <div class="subjects" id="subjects12">
-    <a href="#materials">Physics</a><a href="#materials">Chemistry</a><a href="#materials">Mathematics</a><a href="#materials">Biology</a><a href="#materials">English</a><a href="#materials">Computer Science / IT</a>
-   </div>
-  </div>
+  </article>
 
  </div>
 
- <div class="empty" id="empty">No matching class found.</div>
+ <div class="empty" id="empty">
+  No matching course found. Try another search.
+ </div>
 
- <section id="materials" class="section-title" style="margin-top:60px">
-  <h2>Study Materials 📖</h2>
-  <p>Subject select karne ke baad yahan study resources add kiye jayenge.</p>
-  <p style="margin-top:12px">Notes, PDFs, Videos and Practice Tests – Coming Soon!</p>
+ <section class="materials" id="materials">
+  <h2>📚 Study Materials</h2>
+  <p>Select a subject from any learning path to explore its resources.</p>
+  <div class="selected" id="selectedSubject">
+   No subject selected yet.
+  </div>
+  <div class="material-box">
+   <p><strong>Study resources will appear here.</strong></p>
+   <p>Notes • PDFs • Video Lectures • Practice Questions • Tests</p>
+  </div>
  </section>
 
 </main>
 
 <footer>
  <h2>SWARAJ.COM</h2>
- <p>Learn Without Limits | English & Hindi Learning</p>
+ <p>Learn Without Limits | Your Learning Partner</p>
  <p>© 2026 SWARAJ.COM. All Rights Reserved.</p>
 </footer>
 
 <script>
-function toggleSubjects(number){
- const box=document.getElementById("subjects"+number);
- const isOpen=box.style.display==="block";
+const params = new URLSearchParams(window.location.search);
+const classParam = params.get("class");
+const categoryParam = params.get("category");
 
- document.querySelectorAll(".subjects").forEach(item=>{
-  item.style.display="none";
- });
+const cards = [...document.querySelectorAll(".course-card")];
 
- box.style.display=isOpen?"none":"block";
-}
+function applyFilter(value){
+ const searchValue = value.toLowerCase().trim();
+ let count = 0;
 
-document.getElementById("search").addEventListener("input",function(){
- const value=this.value.toLowerCase().trim();
- let count=0;
-
- document.querySelectorAll(".class-card").forEach(card=>{
-  const match=card.dataset.search.includes(value);
-  card.style.display=match?"block":"none";
+ cards.forEach(card => {
+  const match = card.dataset.search.includes(searchValue);
+  card.style.display = match ? "" : "none";
   if(match) count++;
  });
 
- document.getElementById("empty").style.display=count?"none":"block";
+ document.getElementById("empty").style.display =
+  count ? "none" : "block";
+}
+
+function selectSubject(course, subject){
+ document.getElementById("selectedSubject").textContent =
+  course + " → " + subject;
+
+ document.getElementById("materials").scrollIntoView({
+  behavior:"smooth"
+ });
+
+ document.querySelectorAll(".subject-list button").forEach(button=>{
+  button.classList.remove("active");
+ });
+
+ event.currentTarget.classList.add("active");
+}
+
+document.getElementById("search").addEventListener("input",function(){
+ applyFilter(this.value);
 });
+
+if(classParam === "11" || classParam === "12"){
+ const target = "class-" + classParam;
+ cards.forEach(card=>{
+  card.style.display =
+   card.dataset.category === target ? "" : "none";
+ });
+}else if(categoryParam === "jee-main" ||
+         categoryParam === "jee-advanced"){
+ cards.forEach(card=>{
+  card.style.display =
+   card.dataset.category === categoryParam ? "" : "none";
+ });
+}
 </script>
 
 </body>
