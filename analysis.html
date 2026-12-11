@@ -1,0 +1,288 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performance Analysis | SWARAJ.COM</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4f6fb;color:#17213b}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:#101a35;color:white;padding:25px 17px;position:fixed;top:0;bottom:0;left:0}
+.brand{font-size:23px;font-weight:900;color:#f5c65b;padding:8px 12px}
+.brand small{display:block;color:#aeb9d2;font-size:10px;letter-spacing:3px;margin-top:5px}
+.menu-title{font-size:10px;color:#8794b2;margin:35px 12px 12px;letter-spacing:2px}
+.nav a{display:block;text-decoration:none;color:#bdc7dc;padding:14px 13px;border-radius:10px;margin:5px 0;font-size:14px}
+.nav a:hover,.nav a.active{background:#263456;color:#f5c65b}
+.logout{position:absolute;bottom:25px;left:17px;right:17px}
+.logout button{width:100%;padding:13px;border:1px solid #465477;border-radius:10px;background:transparent;color:white;cursor:pointer}
+.main{margin-left:250px;width:calc(100% - 250px);padding:35px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:15px}
+.top h1{font-size:27px}
+.top p{color:#7c879e;font-size:13px;margin-top:7px}
+.tag{background:#fff1cc;color:#946300;padding:10px 15px;border-radius:20px;font-size:12px;font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:25px}
+.card{background:white;border-radius:16px;padding:22px;box-shadow:0 5px 20px #1a2a4a0a}
+.card .label{color:#7d879b;font-size:12px}
+.card h2{font-size:27px;margin-top:13px;color:#17213b}
+.card small{display:block;color:#8a94a8;margin-top:7px}
+.panel{background:white;padding:25px;border-radius:17px;box-shadow:0 5px 20px #1a2a4a0a;margin-bottom:22px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:10px}
+.panel h3{font-size:17px}
+.panel-head span{font-size:12px;color:#8a94a8}
+.chart{height:220px;display:flex;align-items:flex-end;gap:15px;padding:15px 5px 0;border-bottom:1px solid #e9edf4;overflow-x:auto}
+.bar-item{min-width:45px;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px}
+.bar{width:28px;min-height:3px;background:linear-gradient(180deg,#f4c65b,#e7a92c);border-radius:7px 7px 0 0}
+.bar-item small{font-size:10px;color:#8993a8;white-space:nowrap}
+.bar-item b{font-size:10px;color:#46516b}
+.progress-row{margin:18px 0}
+.progress-info{display:flex;justify-content:space-between;font-size:13px;margin-bottom:9px}
+.track{height:9px;background:#edf0f6;border-radius:20px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#e7ad37,#f5d477);border-radius:20px}
+.result-row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #edf0f5;gap:10px}
+.result-row:last-child{border-bottom:0}
+.result-row strong{font-size:13px}
+.result-row small{display:block;color:#8a94a8;margin-top:5px;font-size:11px}
+.score{font-weight:bold;color:#b27b12;font-size:14px;white-space:nowrap}
+.empty{text-align:center;padding:35px 10px;color:#8792a8;font-size:14px}
+.message{background:#fff4d9;padding:13px;border-radius:10px;color:#80601c;font-size:13px;margin-bottom:18px;display:none}
+button.refresh{border:0;background:#172849;color:white;border-radius:8px;padding:10px 14px;cursor:pointer}
+@media(max-width:950px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+.sidebar{width:72px;padding:20px 8px}
+.brand{font-size:0;padding:8px 3px}.brand:after{content:"S";font-size:23px}
+.brand small,.menu-title{display:none}
+.nav a{font-size:0;text-align:center;padding:15px 2px}
+.nav a:first-letter{font-size:17px}
+.logout{left:7px;right:7px}.logout button{font-size:0}.logout button:after{content:"↪";font-size:18px}
+.main{margin-left:72px;width:calc(100% - 72px);padding:20px 13px}
+.top{align-items:flex-start}.top h1{font-size:21px}
+.cards{gap:10px}.card{padding:15px}.card h2{font-size:22px}
+.panel{padding:17px}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="brand">SWARAJ.COM<small>BOOSTER GURU</small></div>
+  <div class="menu-title">MAIN MENU</div>
+
+  <nav class="nav">
+    <a href="dashboard.html">⌂ &nbsp; Home</a>
+    <a href="courses.html">▣ &nbsp; Classes</a>
+    <a href="tests.html">✎ &nbsp; My Tests</a>
+    <a href="analysis.html" class="active">▤ &nbsp; Analysis</a>
+    <a href="results.html">▧ &nbsp; My Results</a>
+    <a href="profile.html">♙ &nbsp; Student Profile</a>
+  </nav>
+
+  <div class="logout">
+    <button onclick="logout()">↪ &nbsp; Logout</button>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="top">
+    <div>
+      <h1>Performance Analysis</h1>
+      <p>Understand your progress and improve your preparation.</p>
+    </div>
+    <span class="tag">✦ STUDENT ANALYTICS</span>
+  </div>
+
+  <div id="message" class="message"></div>
+
+  <section class="cards">
+    <div class="card">
+      <div class="label">Tests Completed</div>
+      <h2 id="testsCount">—</h2>
+      <small>Total submitted tests</small>
+    </div>
+    <div class="card">
+      <div class="label">Average Percentage</div>
+      <h2 id="average">—</h2>
+      <small>Across completed tests</small>
+    </div>
+    <div class="card">
+      <div class="label">Highest Percentage</div>
+      <h2 id="highest">—</h2>
+      <small>Your best test performance</small>
+    </div>
+    <div class="card">
+      <div class="label">Total Marks</div>
+      <h2 id="totalMarks">—</h2>
+      <small>Marks scored / maximum marks</small>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h3>Test Performance</h3>
+      <span>Percentage by test</span>
+    </div>
+    <div id="chart" class="chart">
+      <div class="empty">Loading your performance...</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h3>Performance Overview</h3>
+      <span>Based on completed tests</span>
+    </div>
+    <div id="overview">
+      <div class="empty">Loading analysis...</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h3>Recent Test Performance</h3>
+      <button class="refresh" onclick="loadAnalysis()">↻ Refresh</button>
+    </div>
+    <div id="recent">
+      <div class="empty">Loading results...</div>
+    </div>
+  </section>
+</main>
+</div>
+
+<script>
+const SUPABASE_URL = "https://tjzewydxdljipdkxspni.supabase.co";
+const SUPABASE_KEY = "sb_publishable_TfjwN9PRIMxQ3xEC9vtxSw_2HPU5Bs1";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let historyData = [];
+
+function showMessage(text){
+  const box=document.getElementById("message");
+  box.textContent=text;
+  box.style.display="block";
+}
+
+function safeNumber(value){
+  const n=Number(value);
+  return Number.isFinite(n)?n:0;
+}
+
+function percentage(score,total){
+  return total>0?(score/total)*100:0;
+}
+
+function formatDate(value){
+  if(!value)return "Date unavailable";
+  const date=new Date(value);
+  return Number.isNaN(date.getTime())?"Date unavailable":date.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+}
+
+async function loadAnalysis(){
+  document.getElementById("chart").innerHTML='<div class="empty">Loading performance...</div>';
+  document.getElementById("overview").innerHTML='<div class="empty">Loading analysis...</div>';
+  document.getElementById("recent").innerHTML='<div class="empty">Loading results...</div>';
+
+  const {data,error}=await sb.rpc("get_my_test_history");
+
+  if(error){
+    showMessage("Could not load your analysis. Please refresh the page or try again later.");
+    document.getElementById("chart").innerHTML='<div class="empty">Performance data unavailable.</div>';
+    document.getElementById("overview").innerHTML='<div class="empty">Analysis unavailable.</div>';
+    document.getElementById("recent").innerHTML='<div class="empty">Results unavailable.</div>';
+    return;
+  }
+
+  historyData=Array.isArray(data)?data:[];
+  renderAnalysis();
+}
+
+function renderAnalysis(){
+  const rows=historyData.map(item=>{
+    const score=safeNumber(item.score);
+    const total=safeNumber(item.total_marks);
+    return {...item,score,total,percent:percentage(score,total)};
+  }).filter(item=>item.total>0);
+
+  const count=rows.length;
+  const scored=rows.reduce((sum,item)=>sum+item.score,0);
+  const possible=rows.reduce((sum,item)=>sum+item.total,0);
+  const average=count?rows.reduce((sum,item)=>sum+item.percent,0)/count:0;
+  const highest=count?Math.max(...rows.map(item=>item.percent)):0;
+
+  document.getElementById("testsCount").textContent=count;
+  document.getElementById("average").textContent=count?average.toFixed(1)+"%":"—";
+  document.getElementById("highest").textContent=count?highest.toFixed(1)+"%":"—";
+  document.getElementById("totalMarks").textContent=count?scored.toFixed(1)+" / "+possible.toFixed(1):"—";
+
+  if(!count){
+    document.getElementById("chart").innerHTML='<div class="empty">No completed tests yet. Your performance chart will appear here after your first test.</div>';
+    document.getElementById("overview").innerHTML='<div class="empty">Complete a test to see your performance overview.</div>';
+    document.getElementById("recent").innerHTML='<div class="empty">No test results available yet.</div>';
+    return;
+  }
+
+  const chartRows=rows.slice(0,10).reverse();
+  document.getElementById("chart").innerHTML=chartRows.map((item,index)=>{
+    const height=Math.max(3,Math.min(100,item.percent));
+    return `<div class="bar-item">
+      <b>${item.percent.toFixed(0)}%</b>
+      <div class="bar" style="height:${height}%"></div>
+      <small>Test ${chartRows.length-index}</small>
+    </div>`;
+  }).join("");
+
+  document.getElementById("overview").innerHTML=`
+    <div class="progress-row">
+      <div class="progress-info"><span>Average performance</span><strong>${average.toFixed(1)}%</strong></div>
+      <div class="track"><div class="fill" style="width:${Math.min(100,average)}%"></div></div>
+    </div>
+    <div class="progress-row">
+      <div class="progress-info"><span>Highest test performance</span><strong>${highest.toFixed(1)}%</strong></div>
+      <div class="track"><div class="fill" style="width:${Math.min(100,highest)}%"></div></div>
+    </div>
+    <div class="progress-row">
+      <div class="progress-info"><span>Overall marks percentage</span><strong>${(possible?scored/possible*100:0).toFixed(1)}%</strong></div>
+      <div class="track"><div class="fill" style="width:${Math.min(100,possible?scored/possible*100:0)}%"></div></div>
+    </div>`;
+
+  document.getElementById("recent").innerHTML=rows.slice(0,8).map(item=>`
+    <div class="result-row">
+      <div>
+        <strong>${escapeHTML(item.title||"Test")}</strong>
+        <small>${formatDate(item.submitted_at)}</small>
+      </div>
+      <div class="score">${item.score} / ${item.total} · ${item.percent.toFixed(1)}%</div>
+    </div>
+  `).join("");
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
+}
+
+async function logout(){
+  await sb.auth.signOut();
+  window.location.href="login.html";
+}
+
+async function init(){
+  const {data:{session},error}=await sb.auth.getSession();
+  if(error||!session){
+    window.location.href="login.html";
+    return;
+  }
+  await loadAnalysis();
+}
+
+init();
+</script>
+</body>
+</html>
+```
