@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -365,7 +365,8 @@ footer{
 #message{
  margin:15px 0;
  color:#9dcfff;
- font-size:13px
+ font-size:13px;
+ line-height:1.6
 }
 
 @media(max-width:800px){
@@ -499,7 +500,7 @@ footer{
      <span>BOOSTER GURU 2.0</span>
     </h1>
 
-    <p>Learn Smart • Practice Hard • Crack Your Goals</p>
+    <p id="welcomeText">Learn Smart • Practice Hard • Crack Your Goals</p>
 
     <a class="gold-button" href="#classes">
      Explore Now →
@@ -582,7 +583,7 @@ footer{
 
   </section>
 
-  <p id="message">Checking your login...</p>
+  <p id="message" role="status" aria-live="polite">Checking your login...</p>
 
  </main>
 </div>
@@ -596,28 +597,73 @@ const sb=window.supabase.createClient(
 );
 
 async function checkLogin(){
+
  const message=document.getElementById("message");
+ const welcomeText=document.getElementById("welcomeText");
 
- const {data:{user},error}=await sb.auth.getUser();
+ try{
 
- if(error||!user){
-  message.textContent="Please login first. Redirecting...";
-  setTimeout(()=>location.href="login.html",1200);
-  return;
+  const {data,error}=await sb.auth.getUser();
+
+  if(error || !data.user){
+
+   message.textContent="Please login first. Redirecting...";
+
+   setTimeout(()=>{
+    window.location.replace("login.html");
+   },1200);
+
+   return;
+  }
+
+  const user=data.user;
+  const metadata=user.user_metadata || {};
+  const studentName=metadata.full_name || metadata.name || "Student";
+
+  welcomeText.textContent=
+   "Welcome back, "+studentName+"! Learn Smart • Practice Hard • Crack Your Goals";
+
+  message.textContent=
+   "You are successfully logged in to BOOSTER GURU 2.0.";
+
+  message.style.color="#70e6a1";
+
+ }catch(error){
+
+  console.error("Dashboard login error:",error);
+
+  message.textContent=
+   "Unable to verify your login. Please login again.";
+
+  message.style.color="#ff7777";
+
+  setTimeout(()=>{
+   window.location.replace("login.html");
+  },1500);
+
  }
-
- message.textContent="Welcome back! You are successfully logged in.";
 }
 
 async function logout(){
- const {error}=await sb.auth.signOut();
 
- if(error){
-  alert("Logout failed: "+error.message);
-  return;
+ try{
+
+  const {error}=await sb.auth.signOut();
+
+  if(error){
+   alert("Logout failed: "+error.message);
+   console.error(error);
+   return;
+  }
+
+  window.location.replace("login.html");
+
+ }catch(error){
+
+  console.error("Logout error:",error);
+  alert("Something went wrong during logout.");
+
  }
-
- location.href="login.html";
 }
 
 checkLogin();
@@ -625,4 +671,3 @@ checkLogin();
 
 </body>
 </html>
-```
