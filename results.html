@@ -4,7 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOOSTER GURU | My Results</title>
+<title>BOOSTER GURU 2.0 | My Results</title>
+<meta name="description" content="View your test results and track your progress on BOOSTER GURU 2.0.">
+<meta name="application-name" content="BOOSTER GURU 2.0">
+<meta name="robots" content="noindex,nofollow">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap');
@@ -54,7 +57,7 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
 <header class="topbar">
  <a href="dashboard.html" class="brand">
   <div class="brand-icon">👑</div>
-  <div class="brand-name">BOOSTER<br><span>GURU</span></div>
+  <div class="brand-name">BOOSTER<br><span>GURU 2.0</span></div>
  </a>
 </header>
 
@@ -66,7 +69,7 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
   <a class="side-link" href="analysis.html"><span>📊</span>Analysis</a>
   <a class="side-link selected" href="results.html"><span>🏆</span>My Results</a>
   <a class="side-link" href="profile.html"><span>👤</span>Student Profile</a>
-  <a class="side-link" href="#" onclick="logout();return false;"><span>↪</span>Logout</a>
+  <a class="side-link" href="#" id="logoutLink"><span>↪</span>Logout</a>
   <div class="sidebar-note">
    <div style="font-size:40px">🏆</div>
    <h3>DREAM BIG</h3>
@@ -97,7 +100,7 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
 
   <div class="tools">
    <input type="search" id="resultSearch" placeholder="Search your test results...">
-   <button onclick="loadResults()">↻ Refresh Results</button>
+   <button id="refreshBtn">↻ Refresh Results</button>
   </div>
 
   <p id="message">Checking login and loading results...</p>
@@ -105,7 +108,7 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
  </main>
 </div>
 
-<footer>BOOSTER GURU | Learn Without Limits</footer>
+<footer>BOOSTER GURU 2.0 | Learn Without Limits</footer>
 
 <script>
 const sb=window.supabase.createClient(
@@ -115,11 +118,13 @@ const sb=window.supabase.createClient(
 
 let allResults=[];
 
+const $=id=>document.getElementById(id);
+
 async function checkLogin(){
  const {data:{user},error}=await sb.auth.getUser();
 
  if(error||!user){
-  document.getElementById("message").textContent="Please login first. Redirecting...";
+  $("message").textContent="Please login first. Redirecting...";
   setTimeout(()=>location.href="login.html",1200);
   return false;
  }
@@ -127,22 +132,30 @@ async function checkLogin(){
 }
 
 async function loadResults(){
- const message=document.getElementById("message");
- const list=document.getElementById("resultList");
+ const message=$("message");
+ const list=$("resultList");
 
  message.textContent="Loading your result history...";
  list.innerHTML="";
 
- const {data,error}=await sb.rpc("get_my_test_history");
+ $("refreshBtn").disabled=true;
 
- if(error){
-  message.textContent="Results could not be loaded: "+error.message;
-  return;
+ try{
+  const {data,error}=await sb.rpc("get_my_test_history");
+
+  if(error){
+   message.textContent="Results could not be loaded: "+error.message;
+   return;
+  }
+
+  allResults=Array.isArray(data)?data:[];
+  updateSummary();
+  renderResults();
+ }catch(error){
+  message.textContent="Something went wrong while loading results.";
+ }finally{
+  $("refreshBtn").disabled=false;
  }
-
- allResults=Array.isArray(data)?data:[];
- updateSummary();
- renderResults();
 }
 
 function updateSummary(){
@@ -157,15 +170,15 @@ function updateSummary(){
 
  const percentage=maximum>0?(score/maximum)*100:0;
 
- document.getElementById("totalTests").textContent=total;
- document.getElementById("totalScore").textContent=score+" / "+maximum;
- document.getElementById("averageScore").textContent=maximum>0?percentage.toFixed(1)+"%":"—";
+ $("totalTests").textContent=total;
+ $("totalScore").textContent=score+" / "+maximum;
+ $("averageScore").textContent=maximum>0?percentage.toFixed(1)+"%":"—";
 }
 
 function renderResults(){
- const message=document.getElementById("message");
- const list=document.getElementById("resultList");
- const query=document.getElementById("resultSearch").value.toLowerCase().trim();
+ const message=$("message");
+ const list=$("resultList");
+ const query=$("resultSearch").value.toLowerCase().trim();
 
  list.innerHTML="";
 
@@ -219,11 +232,20 @@ function formatDate(value){
 
 async function logout(){
  const {error}=await sb.auth.signOut();
- if(error){alert("Logout failed: "+error.message);return;}
+ if(error){
+  alert("Logout failed: "+error.message);
+  return;
+ }
  location.href="login.html";
 }
 
-document.getElementById("resultSearch").addEventListener("input",renderResults);
+$("logoutLink").addEventListener("click",event=>{
+ event.preventDefault();
+ logout();
+});
+
+$("refreshBtn").addEventListener("click",loadResults);
+$("resultSearch").addEventListener("input",renderResults);
 
 async function startPage(){
  const loggedIn=await checkLogin();
