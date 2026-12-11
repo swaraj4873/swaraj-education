@@ -90,9 +90,12 @@
       .single();
 
     if (profileError || !profile || profile.is_admin !== true) {
-      statusText.textContent = "Access denied. Admin account required.";
-      return;
-    }
+  statusText.textContent =
+    "Email: " + user.email +
+    " | Admin: " + (profile ? profile.is_admin : "No profile") +
+    " | Error: " + (profileError ? profileError.message : "None");
+  return;
+}
 
     statusText.textContent = "Admin access granted.";
     panel.hidden = false;
