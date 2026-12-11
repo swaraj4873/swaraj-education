@@ -97,6 +97,7 @@ footer{margin-left:0!important}
   <nav aria-label="Admin navigation">
     <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span>Overview</a>
     <a class="nav-link" href="#courseSection"><span class="nav-icon">▣</span>Courses</a>
+    <a class="nav-link" href="#lectureSection"><span class="nav-icon">▶</span>Lectures</a>
     <a class="nav-link" href="#testCreateSection"><span class="nav-icon">✎</span>Create test</a>
     <a class="nav-link" href="#questionSection"><span class="nav-icon">☷</span>Questions</a>
     <a class="nav-link" href="#testListSection"><span class="nav-icon">▤</span>All tests</a>
@@ -142,6 +143,31 @@ footer{margin-left:0!important}
 <section>
 <div class="section-head"><div><h2>All courses</h2><p class="section-sub">Your current course library.</p></div><div class="section-icon">▤</div></div>
 <div id="courseList">Loading courses...</div>
+</section>
+
+<section id="lectureSection">
+<div class="section-head"><div><h2>Manage video lectures</h2><p class="section-sub">Add chapter-wise Class 11 JEE Main and Advanced YouTube lectures.</p></div><div class="section-icon">▶</div></div>
+<form id="lectureForm">
+<label for="lectureClass">Class / Exam</label>
+<select id="lectureClass" required><option value="Class 11">Class 11</option><option value="JEE Main">JEE Main</option><option value="JEE Advanced">JEE Advanced</option><option value="Class 12">Class 12</option></select>
+<div class="grid">
+<div><label for="lectureSubject">Subject</label><select id="lectureSubject" required><option value="Physics">Physics</option><option value="Chemistry">Chemistry</option><option value="Mathematics">Mathematics</option></select></div>
+<div><label for="lectureChapter">Chapter</label><input id="lectureChapter" required maxlength="160" placeholder="e.g. Laws of Motion"></div>
+</div>
+<label for="lectureTitle">Lecture title</label><input id="lectureTitle" required maxlength="200" placeholder="e.g. Newton's Laws - Lecture 1">
+<label for="lectureDescription">Description (optional)</label><textarea id="lectureDescription" maxlength="2000" placeholder="What students will learn"></textarea>
+<label for="lectureVideoUrl">YouTube video URL</label><input id="lectureVideoUrl" type="url" required maxlength="500" placeholder="https://www.youtube.com/watch?v=...">
+<div class="grid">
+<div><label for="lectureOrder">Lecture order</label><input id="lectureOrder" type="number" min="1" step="1" value="1" required></div>
+<div><label for="lecturePublished">Publishing status</label><select id="lecturePublished"><option value="false">Draft — hidden from students</option><option value="true">Publish — visible to students</option></select></div>
+</div>
+<button type="submit" id="lectureSubmit">＋ Add lecture</button><button type="button" class="secondary" id="cancelLectureEdit" hidden>Cancel edit</button>
+</form>
+</section>
+
+<section>
+<div class="section-head"><div><h2>Lecture library</h2><p class="section-sub">Edit, publish or remove lectures.</p></div><div class="section-icon">▤</div></div>
+<div id="lectureList">Loading lectures...</div>
 </section>
 
 <section id="testCreateSection">
@@ -332,6 +358,185 @@ $("courseList").addEventListener("click",async event=>{
   }catch(error){alert("Delete error: "+error.message);}
 });
 
+/* VIDEO LECTURES */
+let editingLectureId = null;
+
+function youtubeEmbedUrl(rawUrl){
+  try{
+    const u=new URL(rawUrl);
+    let id="";
+    if(u.hostname.includes("youtu.be")) id=u.pathname.split("/").filter(Boolean)[0]||"";
+    else if(u.hostname.includes("youtube.com")){
+      if(u.pathname==="/watch") id=u.searchParams.get("v")||"";
+      else if(u.pathname.startsWith("/embed/")) id=u.pathname.split("/")[2]||"";
+      else if(u.pathname.startsWith("/shorts/")) id=u.pathname.split("/")[2]||"";
+    }
+    return /^[A-Za-z0-9_-]{11}$/.test(id)?"https://www.youtube-nocookie.com/embed/"+id:null;
+  }catch{return null;}
+}
+
+function resetLectureForm(){
+  $("lectureForm").reset();
+  editingLectureId=null;
+  $("lectureClass").value="Class 11";
+  $("lectureSubject").value="Physics";
+  $("lectureOrder").value=1;
+  $("lecturePublished").value="false";
+  $("lectureSubmit").textContent="＋ Add lecture";
+  $("cancelLectureEdit").hidden=true;
+}
+
+async function loadLectures(){
+  const box=$("lectureList");
+  box.textContent="Loading lectures...";
+
+  const {data,error}=await sb.from("lectures")
+    .select("id,class_level,subject,chapter,title,description,video_url,sort_order,is_published")
+    .order("class_level").order("subject").order("chapter").order("sort_order");
+
+  if(error){
+    box.textContent="Lecture loading error: "+error.message+". Check that the lectures table has been created.";
+    return;
+  }
+
+  box.innerHTML="";
+  if(!data||!data.length){
+    box.textContent="No lectures added yet.";
+    return;
+  }
+
+  data.forEach(lecture=>{
+    const item=document.createElement("div");
+    item.className="item";
+
+    const title=document.createElement("strong");
+    title.textContent=lecture.title;
+
+    const details=document.createElement("p");
+    details.textContent=`${lecture.class_level} | ${lecture.subject} | ${lecture.chapter} | Lecture ${lecture.sort_order}`;
+
+    const desc=document.createElement("p");
+    desc.textContent=lecture.description||"";
+
+    const state=document.createElement("p");
+    state.textContent=lecture.is_published?"Published":"Draft";
+
+    const edit=document.createElement("button");
+    edit.type="button";
+    edit.textContent="Edit";
+    edit.dataset.editLecture=lecture.id;
+
+    const toggle=document.createElement("button");
+    toggle.type="button";
+    toggle.textContent=lecture.is_published?"Unpublish":"Publish";
+    toggle.dataset.toggleLecture=lecture.id;
+    toggle.dataset.published=String(lecture.is_published);
+
+    const del=document.createElement("button");
+    del.type="button";
+    del.className="danger";
+    del.textContent="Delete";
+    del.dataset.deleteLecture=lecture.id;
+
+    item.append(title,details,desc,state,edit,toggle,del);
+    box.appendChild(item);
+  });
+}
+
+$("lectureForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const button=$("lectureSubmit");
+  const isEditing=Boolean(editingLectureId);
+  setButtonLoading(button,true,isEditing?"Save changes":"＋ Add lecture");
+
+  try{
+    const videoUrl=$("lectureVideoUrl").value.trim();
+
+    if(!youtubeEmbedUrl(videoUrl)){
+      throw new Error("Please enter a valid YouTube video URL.");
+    }
+
+    const payload={
+      class_level:$("lectureClass").value,
+      subject:$("lectureSubject").value,
+      chapter:$("lectureChapter").value.trim(),
+      title:$("lectureTitle").value.trim(),
+      description:$("lectureDescription").value.trim(),
+      video_url:videoUrl,
+      sort_order:Number($("lectureOrder").value),
+      is_published:$("lecturePublished").value==="true"
+    };
+
+    if(!Number.isInteger(payload.sort_order)||payload.sort_order<1){
+      throw new Error("Lecture order must be a positive whole number.");
+    }
+
+    const result=isEditing
+      ?await sb.from("lectures").update(payload).eq("id",editingLectureId)
+      :await sb.from("lectures").insert(payload);
+
+    if(result.error)throw result.error;
+
+    alert(isEditing?"Lecture updated.":"Lecture added.");
+    resetLectureForm();
+    await loadLectures();
+
+  }catch(error){
+    alert("Lecture error: "+error.message);
+  }finally{
+    button.disabled=false;
+    button.textContent=editingLectureId?"Save changes":"＋ Add lecture";
+  }
+});
+
+$("cancelLectureEdit").addEventListener("click",resetLectureForm);
+
+$("lectureList").addEventListener("click",async event=>{
+  const editId=event.target.dataset.editLecture;
+  const toggleId=event.target.dataset.toggleLecture;
+  const deleteId=event.target.dataset.deleteLecture;
+
+  try{
+    if(editId){
+      const {data,error}=await sb.from("lectures")
+        .select("*").eq("id",editId).single();
+
+      if(error)throw error;
+
+      editingLectureId=data.id;
+      $("lectureClass").value=data.class_level;
+      $("lectureSubject").value=data.subject;
+      $("lectureChapter").value=data.chapter;
+      $("lectureTitle").value=data.title;
+      $("lectureDescription").value=data.description||"";
+      $("lectureVideoUrl").value=data.video_url;
+      $("lectureOrder").value=data.sort_order;
+      $("lecturePublished").value=String(data.is_published);
+      $("lectureSubmit").textContent="Save changes";
+      $("cancelLectureEdit").hidden=false;
+      $("lectureSection").scrollIntoView({behavior:"smooth"});
+
+    }else if(toggleId){
+      const published=event.target.dataset.published==="true";
+      const {error}=await sb.from("lectures")
+        .update({is_published:!published}).eq("id",toggleId);
+
+      if(error)throw error;
+      await loadLectures();
+
+    }else if(deleteId){
+      if(!confirm("Delete this lecture permanently?"))return;
+
+      const {error}=await sb.from("lectures").delete().eq("id",deleteId);
+      if(error)throw error;
+      await loadLectures();
+    }
+  }catch(error){
+    alert("Lecture action failed: "+error.message);
+  }
+});
+
 /* TESTS */
 async function loadTests(){
   const {data,error}=await sb.from("tests")
@@ -346,7 +551,11 @@ async function loadTests(){
 
   $("testList").innerHTML="";
   $("questionTest").innerHTML='<option value="">Select test</option>';
-  if(!data||!data.length){$("testList").textContent="No tests created yet.";return;}
+
+  if(!data||!data.length){
+    $("testList").textContent="No tests created yet.";
+    return;
+  }
 
   data.forEach(test=>{
     const option=document.createElement("option");
@@ -363,20 +572,26 @@ async function loadTests(){
       <p>Status: <strong>${test.is_published?"Published":"Draft"}</strong></p>
       <button type="button" data-toggle-test="${escapeHTML(test.id)}" data-published="${test.is_published}">
       ${test.is_published?"Unpublish":"Publish"}</button>`;
+
     $("testList").appendChild(item);
   });
 }
 
 $("testForm").addEventListener("submit",async event=>{
   event.preventDefault();
+
   const button=event.submitter;
   setButtonLoading(button,true,"＋ Create test");
+
   try{
     const startValue=$("testStart").value;
     const endValue=$("testEnd").value;
+
     if(!validPositiveNumber($("testDuration").value)||!validPositiveNumber($("testMarks").value)){
-      alert("Duration and total marks must be greater than zero.");return;
+      alert("Duration and total marks must be greater than zero.");
+      return;
     }
+
     const test={
       course_id:Number($("testCourse").value),
       title:$("testTitle").value.trim(),
@@ -387,36 +602,59 @@ $("testForm").addEventListener("submit",async event=>{
       end_at:endValue?new Date(endValue).toISOString():null,
       is_published:$("testPublished").value==="true"
     };
-    if(!test.course_id||!test.title){alert("Please select a course and enter a test title.");return;}
-    if(test.end_at&&test.start_at&&new Date(test.end_at)<=new Date(test.start_at)){
-      alert("End time must be after start time.");return;
+
+    if(!test.course_id||!test.title){
+      alert("Please select a course and enter a test title.");
+      return;
     }
+
+    if(test.end_at&&test.start_at&&new Date(test.end_at)<=new Date(test.start_at)){
+      alert("End time must be after start time.");
+      return;
+    }
+
     const {error}=await sb.from("tests").insert(test);
     if(error)throw error;
+
     alert("Test created successfully!");
     event.target.reset();
     $("testDuration").value=180;
     $("testMarks").value=300;
     await loadTests();
-  }catch(error){alert("Test creation error: "+error.message);}
-  finally{setButtonLoading(button,false,"＋ Create test");}
+
+  }catch(error){
+    alert("Test creation error: "+error.message);
+  }finally{
+    setButtonLoading(button,false,"＋ Create test");
+  }
 });
 
 /* QUESTIONS AND ANSWER KEYS */
 $("questionForm").addEventListener("submit",async event=>{
   event.preventDefault();
+
   const button=event.submitter;
   setButtonLoading(button,true,"＋ Save question");
+
   try{
     const testId=Number($("questionTest").value);
-    if(!testId){alert("Please select a test.");return;}
+
+    if(!testId){
+      alert("Please select a test.");
+      return;
+    }
+
     const marks=Number($("questionMarks").value);
     const negativeMarks=Number($("negativeMarks").value);
+
     if(!Number.isFinite(marks)||marks<0||!Number.isFinite(negativeMarks)||negativeMarks<0){
-      alert("Marks cannot be negative or invalid.");return;
+      alert("Marks cannot be negative or invalid.");
+      return;
     }
+
     const {data:existing,error:countError}=await sb.from("test_questions")
       .select("id").eq("test_id",testId);
+
     if(countError)throw countError;
 
     const question={
@@ -430,69 +668,101 @@ $("questionForm").addEventListener("submit",async event=>{
       negative_marks:negativeMarks,
       question_order:(existing||[]).length+1
     };
+
     if(!question.question_text||!question.option_a||!question.option_b||!question.option_c||!question.option_d){
-      alert("Please fill the question and all four options.");return;
+      alert("Please fill the question and all four options.");
+      return;
     }
-    if(!$("correctOption").value){alert("Please select the correct answer.");return;}
+
+    if(!$("correctOption").value){
+      alert("Please select the correct answer.");
+      return;
+    }
 
     const {data:savedQuestion,error}=await sb.from("test_questions")
       .insert(question).select("id").single();
+
     if(error)throw error;
 
     const {error:keyError}=await sb.from("test_answer_keys").insert({
       question_id:savedQuestion.id,
       correct_option:$("correctOption").value
     });
+
     if(keyError){
       await sb.from("test_questions").delete().eq("id",savedQuestion.id);
       throw keyError;
     }
 
     alert("Question and answer key saved!");
+
     const selectedTest=$("questionTest").value;
     event.target.reset();
     $("questionTest").value=selectedTest;
     $("questionMarks").value=4;
     $("negativeMarks").value=1;
-  }catch(error){alert("Question error: "+error.message);}
-  finally{setButtonLoading(button,false,"＋ Save question");}
+
+  }catch(error){
+    alert("Question error: "+error.message);
+  }finally{
+    setButtonLoading(button,false,"＋ Save question");
+  }
 });
 
 /* PUBLISH / UNPUBLISH TEST */
 $("testList").addEventListener("click",async event=>{
   const id=event.target.dataset.toggleTest;
   if(!id)return;
+
   const currentlyPublished=event.target.dataset.published==="true";
   const action=currentlyPublished?"unpublish":"publish";
+
   if(!confirm(`Are you sure you want to ${action} this test?`))return;
+
   try{
-    const {error}=await sb.from("tests").update({is_published:!currentlyPublished}).eq("id",id);
+    const {error}=await sb.from("tests")
+      .update({is_published:!currentlyPublished}).eq("id",id);
+
     if(error)throw error;
     await loadTests();
-  }catch(error){alert("Test update error: "+error.message);}
+
+  }catch(error){
+    alert("Test update error: "+error.message);
+  }
 });
 
 /* TOPPER RANKINGS */
 function renderTopRankings(results){
   const container=$("topperList");
   container.innerHTML="";
+
   const submitted=results.filter(r=>r.status==="Submitted");
   const groups={};
+
   submitted.forEach(result=>{
     const id=result.test_id;
     if(!groups[id])groups[id]=[];
     groups[id].push(result);
   });
+
   const testIds=Object.keys(groups);
-  if(!testIds.length){container.textContent="No submitted tests available yet.";return;}
+
+  if(!testIds.length){
+    container.textContent="No submitted tests available yet.";
+    return;
+  }
 
   testIds.forEach(testId=>{
     const students=groups[testId];
+
     students.sort((a,b)=>{
-      const scoreA=Number(a.score??0),scoreB=Number(b.score??0);
+      const scoreA=Number(a.score??0);
+      const scoreB=Number(b.score??0);
+
       if(scoreB!==scoreA)return scoreB-scoreA;
       return new Date(a.submitted_at||0)-new Date(b.submitted_at||0);
     });
+
     const heading=document.createElement("h3");
     heading.textContent=students[0].test_title||"Online Test";
     container.appendChild(heading);
@@ -500,20 +770,27 @@ function renderTopRankings(results){
     students.slice(0,3).forEach((student,index)=>{
       const card=document.createElement("div");
       card.className="topper-card";
+
       const total=Number(student.total_marks||0);
       const score=Number(student.score||0);
       const percentage=total>0?((score/total)*100).toFixed(2):"N/A";
+
       const rank=document.createElement("div");
       rank.className="topper-rank";
       rank.textContent=["🥇 Rank 1","🥈 Rank 2","🥉 Rank 3"][index];
+
       const name=document.createElement("p");
       name.textContent="Student: "+(student.student_name||"Student");
+
       const marks=document.createElement("p");
       marks.textContent="Score: "+score+" / "+total;
+
       const percent=document.createElement("p");
       percent.textContent="Percentage: "+percentage+"%";
+
       const zone=document.createElement("p");
       zone.textContent=student.is_red_zone?"Red Zone: Flagged for review":"Red Zone: No flag";
+
       card.append(rank,name,marks,percent,zone);
       container.appendChild(card);
     });
@@ -524,57 +801,79 @@ function renderTopRankings(results){
 async function loadAdminResults(){
   const message=$("adminResultsMessage");
   const list=$("adminResultsList");
+
   message.textContent="Loading student results...";
   list.innerHTML="";
   $("topperList").textContent="Loading rankings...";
+
   try{
     const {data,error}=await sb.rpc("get_admin_test_results");
     if(error)throw error;
+
     const results=Array.isArray(data)?data:[];
+
     $("totalAttempts").textContent=results.length;
     $("submittedTests").textContent=results.filter(r=>r.status==="Submitted").length;
     $("redZoneCount").textContent=results.filter(r=>r.is_red_zone===true).length;
+
     renderTopRankings(results);
-    if(!results.length){message.textContent="No student attempts found yet.";return;}
+
+    if(!results.length){
+      message.textContent="No student attempts found yet.";
+      return;
+    }
+
     message.textContent=results.length+" student attempt(s) found.";
 
     results.forEach(result=>{
       const item=document.createElement("div");
       item.className="result-item";
+
       const title=document.createElement("h3");
       title.textContent=result.student_name||"Student";
+
       const details=document.createElement("p");
       details.textContent="Class: "+(result.class_level||"Not added")+" | Test: "+(result.test_title||"Unknown");
+
       const score=document.createElement("p");
       score.textContent="Score: "+(result.status==="Submitted"?(result.score??"Not scored"):"Not scored")+" / "+(result.total_marks??"N/A");
+
       const status=document.createElement("p");
       status.textContent="Status: "+(result.status||"Unknown");
+
       const warnings=document.createElement("p");
       warnings.textContent="Tab warnings: "+(result.warning_count??0);
+
       const red=document.createElement("p");
       red.textContent=result.is_red_zone?"RED ZONE: Flagged for admin review":"Red Zone: No flag";
       if(result.is_red_zone)red.className="flag";
+
       const date=document.createElement("p");
       date.className="muted";
       date.textContent=result.submitted_at?"Submitted: "+new Date(result.submitted_at).toLocaleString():"Not submitted yet";
+
       item.append(title,details,score,status,warnings,red,date);
       list.appendChild(item);
     });
+
   }catch(error){
     message.textContent="Results loading error: "+error.message;
     $("topperList").textContent="Could not load rankings.";
   }
 }
+
 $("refreshResults").addEventListener("click",loadAdminResults);
 
 /* LOGOUT */
 $("logoutButton").addEventListener("click",async()=>{
   const button=$("logoutButton");
   button.disabled=true;
+
   try{
     const {error}=await sb.auth.signOut();
     if(error)throw error;
     location.href="admin-login.html";
+
   }catch(error){
     alert("Logout error: "+error.message);
     button.disabled=false;
@@ -586,11 +885,17 @@ async function init(){
   try{
     const allowed=await checkAdmin();
     if(!allowed)return;
+
     await loadCourses();
+    await loadLectures();
     await loadTests();
     await loadAdminResults();
-  }catch(error){showStatus("Admin panel error: "+error.message);}
+
+  }catch(error){
+    showStatus("Admin panel error: "+error.message);
+  }
 }
+
 init();
 </script>
 </body>
