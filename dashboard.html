@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,7 +21,7 @@
  --muted:#aab5d0;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
+html{scroll-behavior:smooth;scroll-padding-top:105px}
 body{
  font-family:Inter,Arial,sans-serif;
  background:var(--bg);
@@ -192,7 +192,6 @@ button{font-family:inherit;cursor:pointer}
 }
 .learning-11{--c1:#07528e;--c2:#061c4b;--edge:#16baff}
 .learning-12{--c1:#460b70;--c2:#170c3c;--edge:#e34bff}
-.learning-jee{--c1:#41200b;--c2:#190d28;--edge:#ffd45a}
 .learning-main{--c1:#07572f;--c2:#062d24;--edge:#65ff6b}
 .learning-advanced{--c1:#006d76;--c2:#07303c;--edge:#1cf5e8}
 
@@ -293,7 +292,6 @@ button{font-family:inherit;cursor:pointer}
  color:#b5c1d9;grid-column:1/-1;
 }
 
-/* MY TESTS AND RESULTS */
 .activity-panel{
  margin-top:25px;border:1px solid #d1a43e;border-radius:18px;
  background:linear-gradient(145deg,#101d34,#080f20);
@@ -347,6 +345,7 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
  .side-link{
   justify-content:center;flex-direction:column;
   gap:3px;padding:9px 3px;font-size:10px;text-align:center;
+  min-width:0;
  }
  .side-link span{font-size:18px}
  .sidebar-note{display:none}
@@ -401,18 +400,44 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
 <div class="layout">
 
  <aside class="sidebar">
-  <a class="side-link selected" href="index.html"><span>🏠</span>Home</a>
-  <a class="side-link" href="#classes"><span>📚</span>Classes</a>
-  <a class="side-link" href="#my-activity"><span>📝</span>My Tests</a>
-  <a class="side-link" href="#analysis"><span>📊</span>Analysis</a>
-  <a class="side-link" href="#profile"><span>👤</span>Profile</a>
-  <a class="side-link" href="#" onclick="logout();return false;"><span>↪</span>Logout</a>
+
+  <a class="side-link selected" href="index.html">
+   <span>🏠</span>Home
+  </a>
+
+  <a class="side-link" href="#classes">
+   <span>📚</span>Classes
+  </a>
+
+  <a class="side-link" href="#my-activity"
+     onclick="openActivitySection('tests');return false;">
+   <span>📝</span>My Tests
+  </a>
+
+  <a class="side-link" href="#analysis">
+   <span>📊</span>Analysis
+  </a>
+
+  <a class="side-link" href="#results"
+     onclick="openActivitySection('results');return false;">
+   <span>🏆</span>My Results
+  </a>
+
+  <a class="side-link" href="#profile">
+   <span>👤</span>Student Profile
+  </a>
+
+  <a class="side-link" href="#"
+     onclick="logout();return false;">
+   <span>↪</span>Logout
+  </a>
 
   <div class="sidebar-note">
    <div class="trophy">🏆</div>
    <h3>DREAM BIG</h3>
    <p>Keep learning.<br>Keep growing.<br>Achieve bigger goals.</p>
   </div>
+
  </aside>
 
  <main class="main">
@@ -429,7 +454,6 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
    </div>
   </section>
 
-  <!-- ONLY CLASS 11, CLASS 12 AND JEE -->
   <section class="learning-panel" id="classes">
    <div class="learning-heading">
     <h2>📚 SELECT YOUR LEARNING PATH</h2>
@@ -477,13 +501,13 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
    </div>
   </section>
 
-  <!-- STUDENT ANALYSIS -->
   <section class="overview-grid" id="analysis">
 
    <div class="overview-card test-overview">
     <div class="overview-top">
      <h2>🚀 BOOSTER Tests</h2>
-     <a href="#my-activity" class="view-link">View →</a>
+     <a href="#tests" class="view-link"
+        onclick="openActivitySection('tests');return false;">View →</a>
     </div>
     <div class="progress-row">
      <div class="progress-ring">0%</div>
@@ -498,7 +522,8 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
    <div class="overview-card danger-overview">
     <div class="overview-top">
      <h2>⚠️ Danger areas & remedies</h2>
-     <a href="#my-activity" class="view-link">View →</a>
+     <a href="#results" class="view-link"
+        onclick="openActivitySection('results');return false;">View →</a>
     </div>
     <p>Danger areas in Maths, Chemistry and Physics</p>
     <div class="danger-message">✖ &nbsp; No remedies waiting.</div>
@@ -524,7 +549,6 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
 
   </section>
 
-  <!-- ALL TEST FEATURES INSIDE ONE PANEL -->
   <details class="activity-panel" id="my-activity">
 
    <summary>
@@ -576,6 +600,26 @@ const sb = window.supabase.createClient(
  "sb_publishable_TfjwN9PRIMxQ3xEC9vtxSw_2HPU5Bs1"
 );
 
+/* OPEN TESTS OR RESULTS FROM SIDEBAR */
+function openActivitySection(sectionId){
+ const panel = document.getElementById("my-activity");
+ const section = document.getElementById(sectionId);
+
+ if(panel){
+  panel.open = true;
+ }
+
+ setTimeout(()=>{
+  if(section){
+   section.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+   });
+  }
+ },150);
+}
+
+/* DASHBOARD */
 async function loadDashboard(){
  const message = document.getElementById("message");
 
@@ -615,6 +659,7 @@ async function loadDashboard(){
  ]);
 }
 
+/* LOAD PUBLISHED TESTS */
 async function loadPublishedTests(){
  const testMessage = document.getElementById("testMessage");
  const testList = document.getElementById("testList");
@@ -673,9 +718,11 @@ async function loadPublishedTests(){
   });
  }
 
+ applyDashboardSearch();
  await loadLeaderboards(tests || []);
 }
 
+/* LOAD RESULT HISTORY */
 async function loadResultHistory(){
  const message = document.getElementById("historyMessage");
  const list = document.getElementById("resultList");
@@ -717,6 +764,7 @@ async function loadResultHistory(){
  });
 }
 
+/* LOAD LEADERBOARDS */
 async function loadLeaderboards(tests){
  const message = document.getElementById("leaderMessage");
  const list = document.getElementById("leaderList");
@@ -780,6 +828,7 @@ async function loadLeaderboards(tests){
  }
 }
 
+/* DATE FORMAT */
 function formatDate(value){
  if(!value) return "Not available";
  const date = new Date(value);
@@ -787,6 +836,7 @@ function formatDate(value){
  return date.toLocaleString();
 }
 
+/* LOGOUT */
 async function logout(){
  const {error} = await sb.auth.signOut();
 
@@ -798,17 +848,23 @@ async function logout(){
  window.location.href="login.html";
 }
 
-/* Search learning cards and tests */
-document.getElementById("dashboardSearch").addEventListener("input",function(){
- const query = this.value.toLowerCase().trim();
+/* SEARCH LEARNING CARDS AND DYNAMIC TESTS */
+function applyDashboardSearch(){
+ const searchInput = document.getElementById("dashboardSearch");
+ const query = searchInput.value.toLowerCase().trim();
 
  document.querySelectorAll(".learning-card,.test-card").forEach(card=>{
-  card.style.display = card.textContent.toLowerCase().includes(query) ? "" : "none";
+  card.style.display =
+   card.textContent.toLowerCase().includes(query) ? "" : "none";
  });
-});
+}
 
+document.getElementById("dashboardSearch").addEventListener("input",applyDashboardSearch);
+
+/* START */
 loadDashboard();
 </script>
 
 </body>
 </html>
+```
