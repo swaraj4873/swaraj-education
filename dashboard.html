@@ -1,429 +1,101 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOOSTER GURU | Student Dashboard</title>
+<title>BOOSTER GURU | Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap');
-
-:root{
- --bg:#050914;
- --panel:#0b1427;
- --gold:#ffd45a;
- --gold2:#ffad16;
- --blue:#04bfff;
- --purple:#c044ff;
- --text:#f6f7ff;
- --muted:#aab5d0;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:105px}
-body{
- font-family:Inter,Arial,sans-serif;
- background:var(--bg);
- color:var(--text);
- min-height:100vh;
- overflow-x:hidden;
-}
+:root{--bg:#050914;--panel:#0b1427;--gold:#ffd45a;--text:#f6f7ff;--muted:#aab5d0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
 a{text-decoration:none;color:inherit}
-button{font-family:inherit;cursor:pointer}
-
-.topbar{
- min-height:82px;display:flex;align-items:center;
- justify-content:space-between;gap:18px;
- padding:14px 25px;background:#050914;
- border-bottom:1px solid #28334e;
- position:sticky;top:0;z-index:20;
-}
-.brand{display:flex;align-items:center;gap:12px;min-width:220px}
-.brand-icon{
- width:58px;height:58px;display:grid;place-items:center;
- border:2px solid var(--gold);border-radius:50%;
- color:var(--gold);font-size:30px;
- box-shadow:0 0 20px #ffc83d55;
-}
-.brand-name{
- font-family:"Playfair Display",serif;font-weight:800;
- font-size:24px;line-height:1.05;color:#fff;
-}
+.topbar{min-height:78px;display:flex;align-items:center;justify-content:space-between;padding:12px 25px;background:#050914;border-bottom:1px solid #28334e}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{width:52px;height:52px;display:grid;place-items:center;border:2px solid var(--gold);border-radius:50%;font-size:27px}
+.brand-name{font-family:"Playfair Display",serif;font-size:23px;font-weight:800}
 .brand-name span{color:var(--gold)}
-.nav{
- display:flex;align-items:center;gap:8px;
- flex-wrap:wrap;justify-content:center;
-}
-.nav a{
- padding:12px 13px;border-radius:25px;
- font-size:12px;font-weight:700;color:#e8edff;
- transition:.2s;
-}
-.nav a:hover,.nav a.active{
- background:linear-gradient(120deg,#ffe78a,#ffb51b);
- color:#171000;box-shadow:0 0 18px #ffca4c88;
-}
-
-.search-row{
- display:flex;justify-content:center;padding:14px 25px;
- background:#080f20;border-bottom:1px solid #1d2b48;
-}
-.search-box{
- width:min(850px,100%);display:flex;align-items:center;
- gap:12px;padding:13px 20px;border-radius:30px;
- background:#111d35;border:1px solid #344361;color:var(--muted);
-}
-.search-box input{
- width:100%;border:0;outline:0;
- background:transparent;color:white;font-size:14px;
-}
-
-.layout{
- display:grid;grid-template-columns:190px minmax(0,1fr);
- gap:18px;max-width:1600px;margin:auto;padding:18px;
-}
-.sidebar{
- background:linear-gradient(180deg,#0b1428,#080d19);
- border:1px solid #263653;border-radius:18px;
- padding:18px 12px;min-height:calc(100vh - 150px);
- display:flex;flex-direction:column;gap:9px;
-}
-.side-link{
- display:flex;align-items:center;gap:12px;
- padding:14px 12px;border-radius:12px;
- color:#d9e1f5;font-size:13px;font-weight:700;transition:.2s;
-}
+.top-link{padding:11px 17px;border-radius:25px;background:#17243d;color:var(--gold);font-size:12px;font-weight:800}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;max-width:1600px;margin:auto;padding:18px}
+.sidebar{background:linear-gradient(180deg,#0b1428,#080d19);border:1px solid #263653;border-radius:18px;padding:15px 10px;min-height:calc(100vh - 120px);display:flex;flex-direction:column;gap:8px}
+.side-link{display:flex;align-items:center;gap:12px;padding:14px 12px;border-radius:12px;color:#d9e1f5;font-size:13px;font-weight:700;transition:.2s}
 .side-link span{font-size:20px}
-.side-link:hover,.side-link.selected{
- background:linear-gradient(110deg,#ffe27c,#d58a0b);
- color:#1a1200;box-shadow:0 0 18px #ffbd3977;
-}
-.sidebar-note{
- margin-top:auto;padding:17px 10px;text-align:center;
- border:1px solid #88621e;border-radius:14px;
- background:linear-gradient(160deg,#1b1730,#090e1e);
-}
-.sidebar-note .trophy{font-size:45px}
+.side-link:hover,.side-link.selected{background:linear-gradient(110deg,#ffe27c,#d58a0b);color:#1a1200}
+.sidebar-note{margin-top:auto;padding:17px 10px;text-align:center;border:1px solid #88621e;border-radius:14px}
+.sidebar-note .trophy{font-size:40px}
 .sidebar-note h3{color:var(--gold);font-size:14px;margin:8px 0}
 .sidebar-note p{font-size:11px;color:var(--muted);line-height:1.5}
-
 .main{min-width:0}
-.hero{
- min-height:225px;border-radius:20px;overflow:hidden;
- border:1px solid #d8a839;
- background:
- radial-gradient(ellipse at 75% 35%,#ff9e4b55,transparent 28%),
- radial-gradient(ellipse at 90% 75%,#008eff55,transparent 35%),
- linear-gradient(115deg,#07152e,#112c58 55%,#07152b);
- position:relative;padding:35px;display:flex;align-items:center;
- box-shadow:0 0 25px #008cff20,inset 0 0 30px #008cff18;
-}
-.hero:before{
- content:"";position:absolute;inset:0;
- background:
- radial-gradient(circle at 78% 20%,#fff7 0 1px,transparent 2px),
- radial-gradient(circle at 84% 60%,#ffe17b 0 2px,transparent 3px),
- radial-gradient(circle at 67% 75%,#65cfff 0 1px,transparent 2px);
- background-size:90px 70px,130px 90px,70px 100px;
- opacity:.8;pointer-events:none;
-}
-.hero-content{position:relative;z-index:1;max-width:700px}
-.hero h1{
- font-size:clamp(27px,4vw,46px);font-weight:900;
- line-height:1.15;letter-spacing:-1.5px;
-}
-.hero h1 span{color:var(--gold);text-shadow:0 0 20px #ffb72c66}
-.hero p{margin-top:15px;color:#e7efff;font-size:15px;font-weight:600}
-.hero-points{color:var(--gold);padding:0 7px}
-.gold-button{
- display:inline-block;margin-top:22px;padding:13px 23px;
- border-radius:30px;
- background:linear-gradient(110deg,#fff0a5,#ffbf2e,#e88d08);
- color:#201500;font-weight:900;box-shadow:0 0 22px #ffc13f88;
-}
-.hero-side{
- position:absolute;right:5%;bottom:25px;color:#fff;
- font-family:"Playfair Display",serif;font-style:italic;
- font-size:clamp(16px,2.4vw,28px);text-align:center;
- text-shadow:0 2px 12px #000;
-}
-.hero-side span{display:block;color:var(--gold);font-size:13px;margin-top:8px}
-
-.section-title{
- display:flex;align-items:center;gap:12px;margin:27px 0 15px;
- font-family:"Playfair Display",serif;font-size:25px;color:#ffe38a;
-}
-.section-title:after{
- content:"";height:1px;flex:1;
- background:linear-gradient(90deg,#e5b53e,transparent);
-}
-
-.learning-panel{
- margin-top:22px;border:1px solid #b98b2c;border-radius:20px;
- padding:20px;background:linear-gradient(145deg,#0e101c,#080b16);
- box-shadow:0 0 24px #ffbd241c;
-}
-.learning-heading{
- display:flex;justify-content:space-between;align-items:center;
- gap:10px;margin-bottom:17px;
-}
-.learning-heading h2{
- color:#ffe38a;font-family:"Playfair Display",serif;font-size:25px;
-}
+.hero{min-height:250px;border-radius:20px;border:1px solid #d8a839;background:radial-gradient(ellipse at 75% 35%,#ff9e4b55,transparent 28%),radial-gradient(ellipse at 90% 75%,#008eff55,transparent 35%),linear-gradient(115deg,#07152e,#112c58 55%,#07152b);padding:35px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(28px,4vw,46px);font-weight:900;line-height:1.15}
+.hero h1 span{color:var(--gold)}
+.hero p{margin-top:15px;color:#e7efff;font-size:14px;line-height:1.8}
+.gold-button{display:inline-block;margin-top:22px;padding:13px 23px;border-radius:30px;background:linear-gradient(110deg,#fff0a5,#ffbf2e,#e88d08);color:#201500;font-weight:900}
+.section-title{margin:27px 0 15px;font-family:"Playfair Display",serif;font-size:25px;color:#ffe38a}
+.learning-panel{margin-top:22px;border:1px solid #b98b2c;border-radius:20px;padding:20px;background:linear-gradient(145deg,#0e101c,#080b16)}
+.learning-heading{display:flex;justify-content:space-between;gap:10px;margin-bottom:17px}
+.learning-heading h2{color:#ffe38a;font-family:"Playfair Display",serif;font-size:23px}
 .learning-heading span{font-size:11px;color:#f7d66e}
-.learning-grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;
-}
-.learning-card{
- min-height:125px;display:flex;align-items:center;gap:15px;
- padding:18px;border-radius:16px;border:1px solid var(--edge);
- background:linear-gradient(110deg,var(--c1),var(--c2));
- box-shadow:inset 0 0 25px #ffffff0b;transition:.2s;min-width:0;
-}
+.learning-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.learning-card{min-height:125px;display:flex;align-items:center;gap:15px;padding:18px;border-radius:16px;border:1px solid var(--edge);background:linear-gradient(110deg,var(--c1),var(--c2));transition:.2s;min-width:0}
 .learning-card:hover{transform:translateY(-3px);filter:brightness(1.15)}
 .learning-icon{font-size:38px;min-width:48px;text-align:center}
-.learning-card h3{font-size:17px;line-height:1.35}
+.learning-card h3{font-size:17px}
 .learning-card p{font-size:12px;color:#e5e9ff;margin-top:6px}
-.learning-arrow{
- margin-left:auto;width:34px;height:34px;flex:none;
- border-radius:50%;display:grid;place-items:center;
- border:2px solid var(--gold);color:var(--gold);font-size:20px;
-}
+.learning-arrow{margin-left:auto;width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;border:2px solid var(--gold);color:var(--gold);font-size:20px}
 .learning-11{--c1:#07528e;--c2:#061c4b;--edge:#16baff}
 .learning-12{--c1:#460b70;--c2:#170c3c;--edge:#e34bff}
 .learning-main{--c1:#07572f;--c2:#062d24;--edge:#65ff6b}
 .learning-advanced{--c1:#006d76;--c2:#07303c;--edge:#1cf5e8}
-
-.overview-grid{
- display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;
-}
-.overview-card{
- min-height:180px;border-radius:18px;padding:22px;
- position:relative;overflow:hidden;
-}
-.overview-card h2{font-size:20px;margin-bottom:15px}
-.overview-card p{font-size:14px;color:#e5eaff;line-height:1.7}
-.test-overview{
- background:linear-gradient(120deg,#041c45,#07518b,#06152e);
- border:1px solid #00baff;box-shadow:inset 0 0 30px #009cff22;
-}
-.danger-overview{
- background:linear-gradient(120deg,#300b2d,#780d52,#160c29);
- border:1px solid #ff39ad;box-shadow:inset 0 0 30px #ff168822;
-}
-.overview-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.view-link{
- padding:9px 16px;border-radius:25px;
- border:1px solid currentColor;font-size:12px;font-weight:800;
-}
-.test-overview .view-link{color:#70dcff}
-.progress-row{display:flex;align-items:center;gap:22px;margin-top:12px}
-.progress-ring{
- width:100px;height:100px;flex:none;border-radius:50%;
- display:grid;place-items:center;border:8px solid #08baff;
- box-shadow:0 0 20px #00baff77,inset 0 0 18px #00baff55;
- font-size:26px;font-weight:900;
-}
-.progress-copy strong{font-size:28px;display:block;margin:4px 0}
-.danger-message{
- display:inline-block;margin-top:15px;padding:13px 17px;
- border-radius:12px;background:#8e164e;
- border:1px solid #ff5da9;font-size:13px;
-}
-
-.profile{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;
-}
-.info{
- min-width:0;padding:20px;border-radius:14px;
- background:#1b2a43;border:1px solid #344361;overflow-wrap:anywhere;
-}
-.info h3{color:#aab5d0;font-size:12px;margin-bottom:10px}
-.info p{color:#fff;font-size:17px;font-weight:700;overflow-wrap:anywhere}
-
-.data-section{
- margin-top:20px;padding:20px;background:#0b1426;
- border:1px solid #273958;border-radius:18px;
-}
-.data-section .section-title{margin:0 0 15px}
-#message,#testMessage,#historyMessage,#leaderMessage{
- margin:12px 0;color:#9dcfff;font-size:13px;
-}
-.test-list,.result-list,.leader-list{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
-}
-.test-card,.result-card,.leader-card{
- background:linear-gradient(145deg,#121e35,#0a1222);
- padding:20px;border-radius:15px;border:1px solid #2a3d60;min-width:0;
-}
-.test-card h3,.result-card h3,.leader-card h3{margin-bottom:12px;color:#ffe18a}
-.test-card p,.result-card p,.leader-card p{
- color:#b5c1d9;line-height:1.7;font-size:13px;overflow-wrap:anywhere;
-}
-.test-card a{
- display:inline-block;margin-top:15px;padding:10px 16px;
- background:linear-gradient(100deg,#ffe58a,#e99b17);
- color:#171000;border-radius:9px;font-weight:900;font-size:13px;
-}
-.test-status{
- display:inline-block;margin-top:12px;padding:6px 10px;
- border-radius:20px;background:#123b32;color:#7affbd;
- font-size:11px;font-weight:800;
-}
-.result-score{font-size:25px;font-weight:900;color:#50caff;margin:10px 0}
-.leader-row{
- display:flex;justify-content:space-between;gap:10px;
- padding:12px 5px;border-bottom:1px solid #263550;font-size:13px;
-}
-.leader-row:last-child{border-bottom:0}
-.leader-rank{font-weight:900;color:var(--gold);min-width:35px}
-.leader-name{flex:1;overflow-wrap:anywhere}
-.leader-score{font-weight:800;color:#72dfff}
-
-.activity-panel{
- margin-top:25px;
- border:0;
- background:transparent;
- overflow:hidden;
-}
-.activity-panel summary{display:none}
-.activity-content{padding:0}
-.activity-content .data-section{margin-top:12px}
-.activity-content .data-section[hidden]{display:none}
-
-.actions{margin-top:25px}
-.logout{
- background:#a52236;color:white;border:1px solid #ff6177;
- border-radius:10px;padding:12px 22px;font-weight:800;
-}
+.overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.overview-card{min-height:170px;border-radius:18px;padding:22px}
+.overview-card h2{font-size:19px;margin-bottom:12px}
+.overview-card p{font-size:13px;color:#e5eaff;line-height:1.7}
+.test-overview{background:linear-gradient(120deg,#041c45,#07518b,#06152e);border:1px solid #00baff}
+.danger-overview{background:linear-gradient(120deg,#300b2d,#780d52,#160c29);border:1px solid #ff39ad}
+.view-link{display:inline-block;margin-top:15px;padding:9px 16px;border-radius:25px;border:1px solid #70dcff;color:#70dcff;font-size:12px;font-weight:800}
+.progress-ring{width:85px;height:85px;display:grid;place-items:center;border:7px solid #08baff;border-radius:50%;font-size:23px;font-weight:900;margin-top:15px}
 footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
-
-@media(max-width:1050px){
- .topbar{flex-wrap:wrap}
- .brand{min-width:unset}
- .nav{order:3;width:100%}
- .layout{grid-template-columns:155px minmax(0,1fr)}
- .hero-side{display:none}
-}
-@media(max-width:720px){
- .topbar{padding:12px}
- .brand-icon{width:45px;height:45px;font-size:24px}
- .brand-name{font-size:19px}
- .nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;width:100%}
- .nav a{white-space:nowrap;font-size:11px}
- .search-row{padding:10px 12px}
- .layout{display:block;padding:12px}
- .sidebar{
-  min-height:unset;display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  padding:8px;gap:5px;margin-bottom:13px;
- }
- .side-link{
-  justify-content:center;flex-direction:column;
-  gap:3px;padding:9px 3px;font-size:10px;text-align:center;
-  min-width:0;
- }
- .side-link span{font-size:18px}
- .sidebar-note{display:none}
- .hero{padding:25px 20px;min-height:200px}
- .hero h1{font-size:29px}
- .hero p{font-size:12px;line-height:1.7}
- .overview-grid,.learning-grid,.test-list,.result-list,.leader-list{
-  grid-template-columns:1fr;
- }
- .overview-card{min-height:160px;padding:17px}
- .learning-panel{padding:13px}
- .learning-heading h2{font-size:21px}
- .learning-heading span{display:none}
- .section-title{font-size:21px}
- .data-section{padding:14px}
- .profile{grid-template-columns:1fr}
- .info{padding:17px}
- .leader-row{flex-wrap:wrap}
-}
+#message{margin:15px 0;color:#9dcfff;font-size:13px}
+@media(max-width:800px){.layout{grid-template-columns:150px minmax(0,1fr)}.topbar{padding:12px}.learning-grid,.overview-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.layout{display:block;padding:10px}.sidebar{min-height:unset;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:13px;padding:8px}.side-link{justify-content:center;flex-direction:column;gap:3px;padding:9px 3px;font-size:10px;text-align:center}.side-link span{font-size:18px}.sidebar-note{display:none}.hero{padding:24px 18px;min-height:200px}.hero h1{font-size:29px}.learning-panel{padding:13px}.learning-heading h2{font-size:19px}.learning-heading span{display:none}}
 </style>
 </head>
-
 <body>
 
 <header class="topbar">
- <a href="index.html" class="brand">
+ <a href="dashboard.html" class="brand">
   <div class="brand-icon">👑</div>
   <div class="brand-name">BOOSTER<br><span>GURU</span></div>
  </a>
-
- <nav class="nav">
-  <a href="index.html">⌂ Home</a>
-  <a href="#classes">📚 Classes</a>
-  <a href="#jee-main">JEE Main</a>
-  <a href="#jee-advanced">JEE Advanced</a>
-  <a href="#analysis">▥ Student Analysis</a>
- </nav>
+ <a href="index.html" class="top-link">⌂ VISIT WEBSITE</a>
 </header>
 
-<div class="search-row">
- <div class="search-box">
-  <span>⌕</span>
-  <input type="search" id="dashboardSearch" placeholder="Search classes, JEE, tests...">
- </div>
-</div>
-
 <div class="layout">
-
  <aside class="sidebar">
-
-  <a class="side-link selected" href="index.html">
-   <span>🏠</span>Home
-  </a>
-
-  <a class="side-link" href="#classes">
-   <span>📚</span>Classes
-  </a>
-
-  <a class="side-link" href="#tests"
-     onclick="openActivitySection('tests');return false;">
-   <span>📝</span>My Tests
-  </a>
-
-  <a class="side-link" href="#analysis">
-   <span>📊</span>Analysis
-  </a>
-
-  <a class="side-link" href="#results"
-     onclick="openActivitySection('results');return false;">
-   <span>🏆</span>My Results
-  </a>
-
-  <a class="side-link" href="#student-profile"
-     onclick="openActivitySection('student-profile');return false;">
-   <span>👤</span>Student Profile
-  </a>
-
-  <a class="side-link" href="#"
-     onclick="logout();return false;">
-   <span>↪</span>Logout
-  </a>
+  <a class="side-link selected" href="dashboard.html"><span>🏠</span>Home</a>
+  <a class="side-link" href="courses.html"><span>📚</span>Classes</a>
+  <a class="side-link" href="tests.html"><span>📝</span>My Tests</a>
+  <a class="side-link" href="analysis.html"><span>📊</span>Analysis</a>
+  <a class="side-link" href="results.html"><span>🏆</span>My Results</a>
+  <a class="side-link" href="profile.html"><span>👤</span>Student Profile</a>
+  <a class="side-link" href="#" onclick="logout();return false;"><span>↪</span>Logout</a>
 
   <div class="sidebar-note">
    <div class="trophy">🏆</div>
    <h3>DREAM BIG</h3>
    <p>Keep learning.<br>Keep growing.<br>Achieve bigger goals.</p>
   </div>
-
  </aside>
 
  <main class="main">
-
   <section class="hero">
-   <div class="hero-content">
-    <h1>SAY HI TO YOUR <span>BOOSTER GURU</span></h1>
-    <p>Learn Smart <span class="hero-points">•</span> Practice Hard <span class="hero-points">•</span> Crack Your Goals</p>
+   <div>
+    <h1>SAY HI TO YOUR<br><span>BOOSTER GURU</span></h1>
+    <p>Learn Smart • Practice Hard • Crack Your Goals</p>
     <a class="gold-button" href="#classes">Explore Now →</a>
-   </div>
-   <div class="hero-side">
-    Together<br>Towards Success...
-    <span>YOUR LEARNING JOURNEY STARTS HERE</span>
    </div>
   </section>
 
@@ -432,411 +104,66 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
     <h2>📚 SELECT YOUR LEARNING PATH</h2>
     <span>Choose your class or exam</span>
    </div>
-
    <div class="learning-grid">
-
     <a class="learning-card learning-11" href="courses.html?class=11">
-     <div class="learning-icon">📘</div>
-     <div>
-      <h3>CLASS 11th</h3>
-      <p>Complete Class 11 Study Material</p>
-     </div>
-     <div class="learning-arrow">›</div>
+     <div class="learning-icon">📘</div><div><h3>CLASS 11th</h3><p>Complete Class 11 Study Material</p></div><div class="learning-arrow">›</div>
     </a>
-
     <a class="learning-card learning-12" href="courses.html?class=12">
-     <div class="learning-icon">📗</div>
-     <div>
-      <h3>CLASS 12th</h3>
-      <p>Complete Class 12 Study Material</p>
-     </div>
-     <div class="learning-arrow">›</div>
+     <div class="learning-icon">📗</div><div><h3>CLASS 12th</h3><p>Complete Class 12 Study Material</p></div><div class="learning-arrow">›</div>
     </a>
-
-    <a class="learning-card learning-main" id="jee-main" href="courses.html?category=jee-main">
-     <div class="learning-icon">🚀</div>
-     <div>
-      <h3>JEE MAIN</h3>
-      <p>JEE Main Preparation</p>
-     </div>
-     <div class="learning-arrow">›</div>
+    <a class="learning-card learning-main" href="courses.html?category=jee-main">
+     <div class="learning-icon">🚀</div><div><h3>JEE MAIN</h3><p>JEE Main Preparation</p></div><div class="learning-arrow">›</div>
     </a>
-
-    <a class="learning-card learning-advanced" id="jee-advanced" href="courses.html?category=jee-advanced">
-     <div class="learning-icon">🏆</div>
-     <div>
-      <h3>JEE ADVANCED</h3>
-      <p>Advanced Level Preparation</p>
-     </div>
-     <div class="learning-arrow">›</div>
+    <a class="learning-card learning-advanced" href="courses.html?category=jee-advanced">
+     <div class="learning-icon">🏆</div><div><h3>JEE ADVANCED</h3><p>Advanced Level Preparation</p></div><div class="learning-arrow">›</div>
     </a>
-
    </div>
   </section>
 
-  <section class="overview-grid" id="analysis">
-
+  <section class="overview-grid">
    <div class="overview-card test-overview">
-    <div class="overview-top">
-     <h2>🚀 BOOSTER Tests</h2>
-     <a href="#tests" class="view-link"
-        onclick="openActivitySection('tests');return false;">View →</a>
-    </div>
-    <div class="progress-row">
-     <div class="progress-ring">0%</div>
-     <div class="progress-copy">
-      <p>Performance analysis</p>
-      <strong>0 / 20</strong>
-      <p>Questions solved today</p>
-     </div>
-    </div>
+    <h2>🚀 BOOSTER Tests</h2>
+    <p>Practice online tests and improve your performance.</p>
+    <div class="progress-ring">0%</div>
+    <a href="tests.html" class="view-link">Open My Tests →</a>
    </div>
-
    <div class="overview-card danger-overview">
-    <div class="overview-top">
-     <h2>⚠️ Danger areas & remedies</h2>
-    </div>
-    <p>Danger areas in Maths, Chemistry and Physics</p>
-    <div class="danger-message">✖ &nbsp; No remedies waiting.</div>
+    <h2>⚠️ Danger Areas & Remedies</h2>
+    <p>Identify topics that need more practice in Maths, Chemistry and Physics.</p>
+    <a href="analysis.html" class="view-link">Open Analysis →</a>
    </div>
-
   </section>
-
-  <details class="activity-panel" id="my-activity">
-   <div class="activity-content">
-
-    <section class="data-section" id="student-profile" hidden>
-     <h2 class="section-title">👤 Student Profile</h2>
-     <div class="profile">
-      <div class="info">
-       <h3>STUDENT NAME</h3>
-       <p id="name">Loading...</p>
-      </div>
-      <div class="info">
-       <h3>MOBILE NUMBER</h3>
-       <p id="mobile">Loading...</p>
-      </div>
-      <div class="info">
-       <h3>CLASS</h3>
-       <p id="classLevel">Loading...</p>
-      </div>
-     </div>
-    </section>
-
-    <section class="data-section" id="tests" hidden>
-     <h2 class="section-title">📝 Available Online Tests</h2>
-     <p id="testMessage">Loading published tests...</p>
-     <div class="test-list" id="testList"></div>
-    </section>
-
-    <section class="data-section" id="results" hidden>
-     <h2 class="section-title">🏆 My Result History</h2>
-     <p id="historyMessage">Loading your results...</p>
-     <div class="result-list" id="resultList"></div>
-    </section>
-
-    <section class="data-section" id="leaderboard" hidden>
-     <h2 class="section-title">🥇 Test Leaderboard</h2>
-     <p id="leaderMessage">Loading leaderboard...</p>
-     <div class="leader-list" id="leaderList"></div>
-    </section>
-
-   </div>
-  </details>
 
   <p id="message">Checking your login...</p>
-
-  <div class="actions">
-   <button class="logout" onclick="logout()">Logout</button>
-  </div>
-
  </main>
 </div>
 
 <footer>BOOSTER GURU | Learn Without Limits</footer>
 
 <script>
-const sb = window.supabase.createClient(
+const sb=window.supabase.createClient(
  "https://tjzewydxdljipdkxspni.supabase.co",
  "sb_publishable_TfjwN9PRIMxQ3xEC9vtxSw_2HPU5Bs1"
 );
 
-/* OPEN ONLY THE SELECTED SIDEBAR SECTION */
-function openActivitySection(sectionId){
- const panel = document.getElementById("my-activity");
-
- const sections = [
-  "student-profile",
-  "tests",
-  "results",
-  "leaderboard"
- ];
-
- sections.forEach(id=>{
-  const section = document.getElementById(id);
-  if(section) section.hidden = id !== sectionId;
- });
-
- if(panel) panel.open = true;
-
- setTimeout(()=>{
-  const section = document.getElementById(sectionId);
-
-  if(section){
-   section.scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-   });
-  }
- },100);
+async function checkLogin(){
+ const message=document.getElementById("message");
+ const {data:{user},error}=await sb.auth.getUser();
+ if(error||!user){
+  message.textContent="Please login first. Redirecting...";
+  setTimeout(()=>location.href="login.html",1200);
+  return;
+ }
+ message.textContent="Welcome back! You are successfully logged in.";
 }
 
-/* DASHBOARD */
-async function loadDashboard(){
- const message = document.getElementById("message");
-
- const {data:{user},error} = await sb.auth.getUser();
-
- if(error || !user){
-  message.textContent = "Please login first. Redirecting...";
-  setTimeout(()=>window.location.href="login.html",1500);
-  return;
- }
-
- const {data:profile,error:profileError} = await sb
-  .from("profiles")
-  .select("full_name,mobile,class_level")
-  .eq("id",user.id)
-  .maybeSingle();
-
- if(profileError){
-  message.textContent = "Profile could not be loaded: " + profileError.message;
-  return;
- }
-
- if(!profile){
-  message.textContent = "Your student profile was not found.";
-  return;
- }
-
- document.getElementById("name").textContent = profile.full_name || "Student";
- document.getElementById("mobile").textContent = profile.mobile || "Not added";
- document.getElementById("classLevel").textContent = profile.class_level || "Not added";
-
- message.textContent = "You are successfully logged in!";
-
- await Promise.all([
-  loadPublishedTests(),
-  loadResultHistory()
- ]);
-}
-
-/* LOAD PUBLISHED TESTS */
-async function loadPublishedTests(){
- const testMessage = document.getElementById("testMessage");
- const testList = document.getElementById("testList");
-
- const {data:tests,error} = await sb
-  .from("tests")
-  .select("id,title,description,duration_minutes,total_marks,start_at,end_at")
-  .eq("is_published",true)
-  .order("id",{ascending:false});
-
- if(error){
-  testMessage.textContent = "Tests could not be loaded: " + error.message;
-  return;
- }
-
- testList.innerHTML = "";
- const now = new Date();
-
- const availableTests = (tests || []).filter(test => {
-  if(test.start_at && new Date(test.start_at) > now) return false;
-  if(test.end_at && new Date(test.end_at) <= now) return false;
-  return true;
- });
-
- if(availableTests.length === 0){
-  testMessage.textContent = "No published tests are available right now.";
- }else{
-  testMessage.textContent = availableTests.length + " published test(s) available.";
-
-  availableTests.forEach(test => {
-   const card = document.createElement("div");
-   card.className = "test-card";
-
-   const title = document.createElement("h3");
-   title.textContent = "📝 " + test.title;
-
-   const description = document.createElement("p");
-   description.textContent = test.description || "JEE Online Test";
-
-   const duration = document.createElement("p");
-   duration.textContent = "Duration: " + test.duration_minutes + " minutes";
-
-   const marks = document.createElement("p");
-   marks.textContent = "Total Marks: " + test.total_marks;
-
-   const status = document.createElement("span");
-   status.className = "test-status";
-   status.textContent = "PUBLISHED";
-
-   const startButton = document.createElement("a");
-   startButton.href = "test.html?id=" + encodeURIComponent(test.id);
-   startButton.textContent = "Start Test";
-
-   card.append(title,description,duration,marks,status,startButton);
-   testList.appendChild(card);
-  });
- }
-
- applyDashboardSearch();
- await loadLeaderboards(tests || []);
-}
-
-/* LOAD RESULT HISTORY */
-async function loadResultHistory(){
- const message = document.getElementById("historyMessage");
- const list = document.getElementById("resultList");
-
- const {data,error} = await sb.rpc("get_my_test_history");
-
- if(error){
-  message.textContent = "Results could not be loaded: " + error.message;
-  return;
- }
-
- list.innerHTML = "";
-
- const results = Array.isArray(data) ? data : [];
-
- if(results.length === 0){
-  message.textContent = "You have not submitted any tests yet.";
-  return;
- }
-
- message.textContent = results.length + " completed test result(s).";
-
- results.forEach(result => {
-  const card = document.createElement("div");
-  card.className = "result-card";
-
-  const title = document.createElement("h3");
-  title.textContent = result.title || "Online Test";
-
-  const score = document.createElement("div");
-  score.className = "result-score";
-  score.textContent = (result.score ?? 0) + " / " + (result.total_marks ?? 0);
-
-  const date = document.createElement("p");
-  date.textContent = "Submitted: " + formatDate(result.submitted_at);
-
-  card.append(title,score,date);
-  list.appendChild(card);
- });
-}
-
-/* LOAD LEADERBOARDS */
-async function loadLeaderboards(tests){
- const message = document.getElementById("leaderMessage");
- const list = document.getElementById("leaderList");
-
- list.innerHTML = "";
-
- if(tests.length === 0){
-  message.textContent = "No published tests available for leaderboard.";
-  return;
- }
-
- message.textContent = "Showing rankings for published tests.";
-
- for(const test of tests){
-  const {data,error} = await sb.rpc("get_test_leaderboard",{
-   p_test_id:test.id
-  });
-
-  const card = document.createElement("div");
-  card.className = "leader-card";
-
-  const title = document.createElement("h3");
-  title.textContent = "🏆 " + test.title;
-  card.appendChild(title);
-
-  if(error){
-   const errorText = document.createElement("p");
-   errorText.textContent = "Leaderboard unavailable: " + error.message;
-   card.appendChild(errorText);
-  }else{
-   const rankings = Array.isArray(data) ? data : [];
-
-   if(rankings.length === 0){
-    const empty = document.createElement("p");
-    empty.textContent = "No submitted results yet.";
-    card.appendChild(empty);
-   }else{
-    rankings.forEach(student => {
-     const row = document.createElement("div");
-     row.className = "leader-row";
-
-     const rank = document.createElement("span");
-     rank.className = "leader-rank";
-     rank.textContent = "#" + student.rank;
-
-     const name = document.createElement("span");
-     name.className = "leader-name";
-     name.textContent = student.student_name || "Student";
-
-     const score = document.createElement("span");
-     score.className = "leader-score";
-     score.textContent = student.score + " marks";
-
-     row.append(rank,name,score);
-     card.appendChild(row);
-    });
-   }
-  }
-
-  list.appendChild(card);
- }
-}
-
-/* DATE FORMAT */
-function formatDate(value){
- if(!value) return "Not available";
- const date = new Date(value);
- if(Number.isNaN(date.getTime())) return "Not available";
- return date.toLocaleString();
-}
-
-/* LOGOUT */
 async function logout(){
- const {error} = await sb.auth.signOut();
-
- if(error){
-  alert("Logout failed: " + error.message);
-  return;
- }
-
- window.location.href="login.html";
+ const {error}=await sb.auth.signOut();
+ if(error){alert("Logout failed: "+error.message);return;}
+ location.href="login.html";
 }
-
-/* SEARCH LEARNING CARDS AND DYNAMIC TESTS */
-function applyDashboardSearch(){
- const searchInput = document.getElementById("dashboardSearch");
- const query = searchInput.value.toLowerCase().trim();
-
- document.querySelectorAll(".learning-card,.test-card").forEach(card=>{
-  card.style.display =
-   card.textContent.toLowerCase().includes(query) ? "" : "none";
- });
-}
-
-document.getElementById("dashboardSearch").addEventListener("input",applyDashboardSearch);
-
-/* START */
-loadDashboard();
+checkLogin();
 </script>
-
 </body>
 </html>
 ```
