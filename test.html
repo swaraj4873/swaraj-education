@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JEE Online Test | SWARAJ.COM</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f2f5fb;color:#202746}
@@ -32,17 +33,41 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .small{color:#65728b;font-size:13px;line-height:1.6}
 #result{display:none}
 #exam{display:none}
-@media(max-width:750px){.layout{grid-template-columns:1fr}.palette{grid-template-columns:repeat(5,1fr)}}
+
+.result-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin:20px 0;
+}
+.result-grid .panel{
+ text-align:center;
+ background:#f2f5fb;
+}
+.result-grid h2{
+ color:#5145cd;
+ font-size:28px;
+}
+
+@media(max-width:750px){
+ .layout{grid-template-columns:1fr}
+ .palette{grid-template-columns:repeat(5,1fr)}
+}
+@media(max-width:500px){
+ .result-grid{grid-template-columns:1fr 1fr}
+ .result-grid .panel{padding:14px}
+}
 </style>
 </head>
-<body>
 
+<body>
 <header>
  <h2>SWARAJ.COM | JEE Examination</h2>
  <div id="timer">--:--</div>
 </header>
 
 <main class="container">
+
  <div class="panel" id="loading">Checking login and test...</div>
 
  <section class="panel" id="exam">
@@ -62,6 +87,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
      <div id="questionText" class="question"></div>
      <div id="options"></div>
     </div>
+
     <div>
      <button class="secondary" id="previousBtn">Previous</button>
      <button id="saveNextBtn">Save & Next</button>
@@ -81,61 +107,39 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </div>
  </section>
 
- <section class="panel" id="result" style="display:none">
+ <section class="panel" id="result">
   <h2>Test Submitted Successfully!</h2>
-
   <h1 id="score">Score: 0</h1>
 
   <div class="result-grid">
-    <div class="panel">
-      <h3>Total Marks</h3>
-      <h2 id="totalMarks">0</h2>
-    </div>
+   <div class="panel">
+    <h3>Total Marks</h3>
+    <h2 id="totalMarks">0</h2>
+   </div>
 
-    <div class="panel">
-      <h3>Correct</h3>
-      <h2 id="correctCount">0</h2>
-    </div>
+   <div class="panel">
+    <h3>Correct</h3>
+    <h2 id="correctCount">0</h2>
+   </div>
 
-    <div class="panel">
-      <h3>Wrong</h3>
-      <h2 id="wrongCount">0</h2>
-    </div>
+   <div class="panel">
+    <h3>Wrong</h3>
+    <h2 id="wrongCount">0</h2>
+   </div>
 
-    <div class="panel">
-      <h3>Unattempted</h3>
-      <h2 id="unattemptedCount">0</h2>
-    </div>
+   <div class="panel">
+    <h3>Unattempted</h3>
+    <h2 id="unattemptedCount">0</h2>
+   </div>
   </div>
 
   <p id="resultInfo"></p>
 
   <button onclick="location.href='dashboard.html'">
-    Back to Dashboard
+   Back to Dashboard
   </button>
-  .result-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-  margin:20px 0;
-}
+ </section>
 
-.result-grid .panel{
-  text-align:center;
-  background:#f2f5fb;
-}
-
-.result-grid h2{
-  color:#5145cd;
-  font-size:28px;
-}
-
-@media(max-width:500px){
-  .result-grid{
-    grid-template-columns:1fr 1fr;
-  }
-}
-</section>
 </main>
 
 <script>
@@ -170,6 +174,7 @@ async function initialize(){
  }
 
  const {data:{user},error:authError}=await sb.auth.getUser();
+
  if(authError||!user){
   location.href="login.html";
   return;
@@ -213,7 +218,7 @@ async function initialize(){
  questions=qData||[];
 
  if(!questions.length){
-  showError("No questions have been added to this test yet. Please contact the admin.");
+  showError("No questions have been added to this test yet.");
   return;
  }
 
@@ -228,12 +233,16 @@ async function initialize(){
  }
 
  (saved||[]).forEach(row=>{
-  answers[row.question_id]=row.selected_option;
+  if(row.selected_option){
+   answers[row.question_id]=row.selected_option;
+  }
  });
 
  $("testTitle").textContent=test.title;
  $("testInfo").textContent=
-  test.duration_minutes+" minutes | "+test.total_marks+" total marks | "+questions.length+" questions";
+  test.duration_minutes+" minutes | "+
+  test.total_marks+" total marks | "+
+  questions.length+" questions";
 
  $("loading").style.display="none";
  $("exam").style.display="block";
@@ -246,33 +255,44 @@ function renderQuestion(){
  if(!questions.length)return;
 
  const q=questions[current];
- $("questionCounter").textContent="Question "+(current+1)+" of "+questions.length;
+
+ $("questionCounter").textContent=
+  "Question "+(current+1)+" of "+questions.length;
+
  $("questionText").textContent=q.question_text;
  $("options").innerHTML="";
 
  ["A","B","C","D"].forEach(letter=>{
   const option=document.createElement("label");
   option.className="option";
+
   const radio=document.createElement("input");
   radio.type="radio";
   radio.name="answer";
   radio.value=letter;
   radio.checked=answers[q.id]===letter;
   radio.addEventListener("change",()=>saveAnswer(letter));
+
   option.append(radio,document.createTextNode(
    letter+". "+q["option_"+letter.toLowerCase()]
   ));
+
   $("options").appendChild(option);
  });
 
  $("previousBtn").disabled=current===0;
- $("saveNextBtn").textContent=current===questions.length-1?"Save Answer":"Save & Next";
- $("reviewBtn").textContent=review.has(q.id)?"Remove Review Mark":"Mark for Review";
+ $("saveNextBtn").textContent=
+  current===questions.length-1?"Save Answer":"Save & Next";
+
+ $("reviewBtn").textContent=
+  review.has(q.id)?"Remove Review Mark":"Mark for Review";
+
  renderPalette();
 }
 
 async function saveAnswer(letter){
  if(submitted)return;
+
  const q=questions[current];
 
  const {error}=await sb.rpc("save_test_answer",{
@@ -290,48 +310,16 @@ async function saveAnswer(letter){
  renderPalette();
 }
 
-function renderPalette(){
- const palette=$("palette");
- palette.innerHTML="";
-
- questions.forEach((q,index)=>{
-  const btn=document.createElement("button");
-  btn.textContent=index+1;
-  if(answers[q.id])btn.classList.add("answered");
-  if(review.has(q.id))btn.classList.add("review");
-  if(index===current)btn.classList.add("current");
-  btn.addEventListener("click",()=>{current=index;renderQuestion()});
-  palette.appendChild(btn);
- });
-
- const count=Object.keys(answers).length;
- $("answeredCount").textContent=
-  "Answered: "+count+" / "+questions.length;
-}
-
-$("previousBtn").addEventListener("click",()=>{
- if(current>0){current--;renderQuestion()}
-});
-
-$("saveNextBtn").addEventListener("click",()=>{
- if(current<questions.length-1){current++;renderQuestion()}
-});
-
-$("reviewBtn").addEventListener("click",()=>{
- const id=questions[current].id;
- if(review.has(id))review.delete(id);
- else review.add(id);
- renderQuestion();
-});
-
-$("clearBtn").addEventListener("click",async()=>{
+async function clearAnswer(){
  const q=questions[current];
+
  if(!answers[q.id])return;
- const {error}=await sb
-  .from("test_responses")
-  .delete()
-  .eq("attempt_id",attemptId)
-  .eq("question_id",q.id);
+
+ const {error}=await sb.rpc("save_test_answer",{
+  p_attempt_id:attemptId,
+  p_question_id:q.id,
+  p_selected_option:null
+ });
 
  if(error){
   alert("Could not clear answer: "+error.message);
@@ -340,7 +328,58 @@ $("clearBtn").addEventListener("click",async()=>{
 
  delete answers[q.id];
  renderQuestion();
+}
+
+function renderPalette(){
+ const palette=$("palette");
+ palette.innerHTML="";
+
+ questions.forEach((q,index)=>{
+  const btn=document.createElement("button");
+  btn.textContent=index+1;
+
+  if(answers[q.id])btn.classList.add("answered");
+  if(review.has(q.id))btn.classList.add("review");
+  if(index===current)btn.classList.add("current");
+
+  btn.addEventListener("click",()=>{
+   current=index;
+   renderQuestion();
+  });
+
+  palette.appendChild(btn);
+ });
+
+ const count=Object.keys(answers).length;
+
+ $("answeredCount").textContent=
+  "Answered: "+count+" / "+questions.length;
+}
+
+$("previousBtn").addEventListener("click",()=>{
+ if(current>0){
+  current--;
+  renderQuestion();
+ }
 });
+
+$("saveNextBtn").addEventListener("click",()=>{
+ if(current<questions.length-1){
+  current++;
+  renderQuestion();
+ }
+});
+
+$("reviewBtn").addEventListener("click",()=>{
+ const id=questions[current].id;
+
+ if(review.has(id))review.delete(id);
+ else review.add(id);
+
+ renderQuestion();
+});
+
+$("clearBtn").addEventListener("click",clearAnswer);
 
 function startTimer(){
  updateTimer();
@@ -348,11 +387,16 @@ function startTimer(){
 }
 
 function updateTimer(){
- const remaining=Math.max(0,Math.floor((deadline-Date.now())/1000));
+ const remaining=Math.max(
+  0,Math.floor((deadline-Date.now())/1000)
+ );
+
  const minutes=Math.floor(remaining/60);
  const seconds=remaining%60;
+
  $("timer").textContent=
-  String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
+  String(minutes).padStart(2,"0")+":"+
+  String(seconds).padStart(2,"0");
 
  if(remaining<=0){
   clearInterval(timerInterval);
@@ -362,28 +406,54 @@ function updateTimer(){
 
 async function finishTest(message){
  if(submitted)return;
+
  submitted=true;
  clearInterval(timerInterval);
+
  $("loading").style.display="block";
  $("loading").textContent=message;
  $("exam").style.display="none";
 
- const {data,error}=await sb.rpc("submit_test",{
-  p_attempt_id:attemptId
- });
+ const {data:submitData,error:submitError}=await sb.rpc(
+  "submit_test",
+  {p_attempt_id:attemptId}
+ );
 
- if(error){
+ if(submitError){
   submitted=false;
-  $("loading").textContent="Submission error: "+error.message+
+  $("loading").textContent=
+   "Submission error: "+submitError.message+
    ". Please contact the administrator.";
   return;
  }
 
+ const {data:result,error:resultError}=await sb.rpc(
+  "get_test_result",
+  {p_attempt_id:attemptId}
+ );
+
  $("loading").style.display="none";
  $("result").style.display="block";
- $("score").textContent="Score: "+data.score;
+
+ if(resultError||!result){
+  $("score").textContent="Score: "+submitData.score;
+  $("resultInfo").textContent=
+   "Test submitted. Detailed result could not load: "+
+   (resultError?.message||"Unknown error");
+  return;
+ }
+
+ $("score").textContent=
+  "Score: "+result.score+" / "+result.total_marks;
+
+ $("totalMarks").textContent=result.total_marks;
+ $("correctCount").textContent=result.correct;
+ $("wrongCount").textContent=result.wrong;
+ $("unattemptedCount").textContent=result.unattempted;
+
  $("resultInfo").textContent=
-  "Your test has been submitted. Total questions: "+questions.length;
+  "Test submitted successfully. Total questions: "+
+  result.total_questions;
 }
 
 $("submitBtn").addEventListener("click",()=>{
@@ -395,9 +465,11 @@ $("submitBtn").addEventListener("click",()=>{
 document.addEventListener("visibilitychange",async()=>{
  if(document.hidden&&!submitted&&attemptId&&!violationBusy){
   violationBusy=true;
+
   const {data,error}=await sb.rpc("record_test_violation",{
    p_attempt_id:attemptId
   });
+
   violationBusy=false;
 
   if(error)return;
