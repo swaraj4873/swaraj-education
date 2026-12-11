@@ -33,34 +33,22 @@ a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer}
 
 .topbar{
- min-height:82px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:18px;
- padding:14px 25px;
- background:#050914;
+ min-height:82px;display:flex;align-items:center;
+ justify-content:space-between;gap:18px;
+ padding:14px 25px;background:#050914;
  border-bottom:1px solid #28334e;
- position:sticky;
- top:0;
- z-index:20;
+ position:sticky;top:0;z-index:20;
 }
 .brand{display:flex;align-items:center;gap:12px;min-width:220px}
 .brand-icon{
- width:58px;height:58px;
- display:grid;place-items:center;
- border:2px solid var(--gold);
- border-radius:50%;
- color:var(--gold);
- font-size:30px;
+ width:58px;height:58px;display:grid;place-items:center;
+ border:2px solid var(--gold);border-radius:50%;
+ color:var(--gold);font-size:30px;
  box-shadow:0 0 20px #ffc83d55;
 }
 .brand-name{
- font-family:"Playfair Display",serif;
- font-weight:800;
- font-size:24px;
- line-height:1.05;
- color:#fff;
+ font-family:"Playfair Display",serif;font-weight:800;
+ font-size:24px;line-height:1.05;color:#fff;
 }
 .brand-name span{color:var(--gold)}
 .nav{
@@ -68,33 +56,23 @@ button{font-family:inherit;cursor:pointer}
  flex-wrap:wrap;justify-content:center;
 }
 .nav a{
- padding:12px 13px;
- border-radius:25px;
- font-size:12px;
- font-weight:700;
- color:#e8edff;
+ padding:12px 13px;border-radius:25px;
+ font-size:12px;font-weight:700;color:#e8edff;
  transition:.2s;
 }
 .nav a:hover,.nav a.active{
  background:linear-gradient(120deg,#ffe78a,#ffb51b);
- color:#171000;
- box-shadow:0 0 18px #ffca4c88;
+ color:#171000;box-shadow:0 0 18px #ffca4c88;
 }
 
 .search-row{
- display:flex;justify-content:center;
- padding:14px 25px;
- background:#080f20;
- border-bottom:1px solid #1d2b48;
+ display:flex;justify-content:center;padding:14px 25px;
+ background:#080f20;border-bottom:1px solid #1d2b48;
 }
 .search-box{
- width:min(850px,100%);
- display:flex;align-items:center;gap:12px;
- padding:13px 20px;
- border-radius:30px;
- background:#111d35;
- border:1px solid #344361;
- color:var(--muted);
+ width:min(850px,100%);display:flex;align-items:center;
+ gap:12px;padding:13px 20px;border-radius:30px;
+ background:#111d35;border:1px solid #344361;color:var(--muted);
 }
 .search-box input{
  width:100%;border:0;outline:0;
@@ -102,36 +80,28 @@ button{font-family:inherit;cursor:pointer}
 }
 
 .layout{
- display:grid;
- grid-template-columns:190px minmax(0,1fr);
- gap:18px;
- max-width:1600px;
- margin:auto;padding:18px;
+ display:grid;grid-template-columns:190px minmax(0,1fr);
+ gap:18px;max-width:1600px;margin:auto;padding:18px;
 }
 .sidebar{
  background:linear-gradient(180deg,#0b1428,#080d19);
- border:1px solid #263653;
- border-radius:18px;
- padding:18px 12px;
- min-height:calc(100vh - 150px);
+ border:1px solid #263653;border-radius:18px;
+ padding:18px 12px;min-height:calc(100vh - 150px);
  display:flex;flex-direction:column;gap:9px;
 }
 .side-link{
  display:flex;align-items:center;gap:12px;
  padding:14px 12px;border-radius:12px;
- color:#d9e1f5;font-size:13px;font-weight:700;
- transition:.2s;
+ color:#d9e1f5;font-size:13px;font-weight:700;transition:.2s;
 }
 .side-link span{font-size:20px}
 .side-link:hover,.side-link.selected{
  background:linear-gradient(110deg,#ffe27c,#d58a0b);
- color:#1a1200;
- box-shadow:0 0 18px #ffbd3977;
+ color:#1a1200;box-shadow:0 0 18px #ffbd3977;
 }
 .sidebar-note{
- margin-top:auto;padding:17px 10px;
- text-align:center;border:1px solid #88621e;
- border-radius:14px;
+ margin-top:auto;padding:17px 10px;text-align:center;
+ border:1px solid #88621e;border-radius:14px;
  background:linear-gradient(160deg,#1b1730,#090e1e);
 }
 .sidebar-note .trophy{font-size:45px}
@@ -140,14 +110,13 @@ button{font-family:inherit;cursor:pointer}
 
 .main{min-width:0}
 .hero{
- min-height:225px;border-radius:20px;
- overflow:hidden;border:1px solid #d8a839;
+ min-height:225px;border-radius:20px;overflow:hidden;
+ border:1px solid #d8a839;
  background:
  radial-gradient(ellipse at 75% 35%,#ff9e4b55,transparent 28%),
  radial-gradient(ellipse at 90% 75%,#008eff55,transparent 35%),
  linear-gradient(115deg,#07152e,#112c58 55%,#07152b);
- position:relative;padding:35px;
- display:flex;align-items:center;
+ position:relative;padding:35px;display:flex;align-items:center;
  box-shadow:0 0 25px #008cff20,inset 0 0 30px #008cff18;
 }
 .hero:before{
@@ -161,8 +130,8 @@ button{font-family:inherit;cursor:pointer}
 }
 .hero-content{position:relative;z-index:1;max-width:700px}
 .hero h1{
- font-size:clamp(27px,4vw,46px);
- font-weight:900;line-height:1.15;letter-spacing:-1.5px;
+ font-size:clamp(27px,4vw,46px);font-weight:900;
+ line-height:1.15;letter-spacing:-1.5px;
 }
 .hero h1 span{color:var(--gold);text-shadow:0 0 20px #ffb72c66}
 .hero p{margin-top:15px;color:#e7efff;font-size:15px;font-weight:600}
@@ -171,22 +140,19 @@ button{font-family:inherit;cursor:pointer}
  display:inline-block;margin-top:22px;padding:13px 23px;
  border-radius:30px;
  background:linear-gradient(110deg,#fff0a5,#ffbf2e,#e88d08);
- color:#201500;font-weight:900;
- box-shadow:0 0 22px #ffc13f88;
+ color:#201500;font-weight:900;box-shadow:0 0 22px #ffc13f88;
 }
 .hero-side{
- position:absolute;right:5%;bottom:25px;
- color:#fff;font-family:"Playfair Display",serif;
- font-style:italic;font-size:clamp(16px,2.4vw,28px);
- text-align:center;text-shadow:0 2px 12px #000;
+ position:absolute;right:5%;bottom:25px;color:#fff;
+ font-family:"Playfair Display",serif;font-style:italic;
+ font-size:clamp(16px,2.4vw,28px);text-align:center;
+ text-shadow:0 2px 12px #000;
 }
 .hero-side span{display:block;color:var(--gold);font-size:13px;margin-top:8px}
 
 .section-title{
- display:flex;align-items:center;gap:12px;
- margin:27px 0 15px;
- font-family:"Playfair Display",serif;
- font-size:25px;color:#ffe38a;
+ display:flex;align-items:center;gap:12px;margin:27px 0 15px;
+ font-family:"Playfair Display",serif;font-size:25px;color:#ffe38a;
 }
 .section-title:after{
  content:"";height:1px;flex:1;
@@ -194,24 +160,21 @@ button{font-family:inherit;cursor:pointer}
 }
 
 .overview-grid{
- display:grid;grid-template-columns:1fr 1fr;
- gap:16px;margin-top:17px;
+ display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:17px;
 }
 .overview-card{
- min-height:180px;border-radius:18px;
- padding:22px;position:relative;overflow:hidden;
+ min-height:180px;border-radius:18px;padding:22px;
+ position:relative;overflow:hidden;
 }
 .overview-card h2{font-size:20px;margin-bottom:15px}
 .overview-card p{font-size:14px;color:#e5eaff;line-height:1.7}
 .test-overview{
  background:linear-gradient(120deg,#041c45,#07518b,#06152e);
- border:1px solid #00baff;
- box-shadow:inset 0 0 30px #009cff22;
+ border:1px solid #00baff;box-shadow:inset 0 0 30px #009cff22;
 }
 .danger-overview{
  background:linear-gradient(120deg,#300b2d,#780d52,#160c29);
- border:1px solid #ff39ad;
- box-shadow:inset 0 0 30px #ff168822;
+ border:1px solid #ff39ad;box-shadow:inset 0 0 30px #ff168822;
 }
 .overview-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .view-link{
@@ -234,41 +197,30 @@ button{font-family:inherit;cursor:pointer}
  border:1px solid #ff5da9;font-size:13px;
 }
 
-/* STUDENT PROFILE INSIDE STUDENT ANALYSIS */
 .analysis-profile{
- grid-column:1/-1;
- width:100%;min-width:0;
- padding:22px;border-radius:18px;
- background:linear-gradient(145deg,#101d34,#0a1427);
- border:1px solid #d1a43e;
- box-shadow:0 0 20px #ffc83d12;
- overflow:hidden;
+ grid-column:1/-1;width:100%;min-width:0;padding:22px;
+ border-radius:18px;background:linear-gradient(145deg,#101d34,#0a1427);
+ border:1px solid #d1a43e;box-shadow:0 0 20px #ffc83d12;overflow:hidden;
 }
 .analysis-profile .section-title{margin:0 0 18px}
 .profile{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:15px;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;
 }
 .info{
- min-width:0;padding:20px;
- border-radius:14px;
- background:#1b2a43;
- border:1px solid #344361;
- overflow-wrap:anywhere;
+ min-width:0;padding:20px;border-radius:14px;
+ background:#1b2a43;border:1px solid #344361;overflow-wrap:anywhere;
 }
 .info h3{color:#aab5d0;font-size:12px;margin-bottom:10px}
 .info p{color:#fff;font-size:17px;font-weight:700;overflow-wrap:anywhere}
 
 .gurus-panel{
- margin-top:18px;border:1px solid #b98b2c;
- border-radius:20px;padding:18px;
- background:linear-gradient(145deg,#0e101c,#080b16);
+ margin-top:18px;border:1px solid #b98b2c;border-radius:20px;
+ padding:18px;background:linear-gradient(145deg,#0e101c,#080b16);
  box-shadow:0 0 24px #ffbd241c;
 }
 .gurus-heading{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;margin-bottom:16px;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;margin-bottom:16px;
 }
 .gurus-heading h2{
  color:#ffe38a;font-family:"Playfair Display",serif;font-size:25px;
@@ -277,11 +229,9 @@ button{font-family:inherit;cursor:pointer}
 .guru-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .guru-card{
  min-height:95px;display:flex;align-items:center;gap:15px;
- padding:14px;border-radius:16px;
- border:1px solid var(--edge);
+ padding:14px;border-radius:16px;border:1px solid var(--edge);
  background:linear-gradient(110deg,var(--c1),var(--c2));
- box-shadow:inset 0 0 25px #ffffff0b;transition:.2s;
- min-width:0;
+ box-shadow:inset 0 0 25px #ffffff0b;transition:.2s;min-width:0;
 }
 .guru-card:hover{transform:translateY(-3px);filter:brightness(1.15)}
 .guru-icon{font-size:36px;min-width:48px;text-align:center}
@@ -312,8 +262,8 @@ button{font-family:inherit;cursor:pointer}
 .potential p{font-size:13px;color:var(--muted)}
 
 .data-section{
- margin-top:28px;padding:20px;
- background:#0b1426;border:1px solid #273958;border-radius:18px;
+ margin-top:20px;padding:20px;background:#0b1426;
+ border:1px solid #273958;border-radius:18px;
 }
 .data-section .section-title{margin:0 0 15px}
 #message,#testMessage,#historyMessage,#leaderMessage{
@@ -324,8 +274,7 @@ button{font-family:inherit;cursor:pointer}
 }
 .test-card,.result-card,.leader-card{
  background:linear-gradient(145deg,#121e35,#0a1222);
- padding:20px;border-radius:15px;
- border:1px solid #2a3d60;min-width:0;
+ padding:20px;border-radius:15px;border:1px solid #2a3d60;min-width:0;
 }
 .test-card h3,.result-card h3,.leader-card h3{margin-bottom:12px;color:#ffe18a}
 .test-card p,.result-card p,.leader-card p{
@@ -354,6 +303,48 @@ button{font-family:inherit;cursor:pointer}
  background:#111d32;padding:18px;border-radius:12px;
  color:#b5c1d9;grid-column:1/-1;
 }
+
+/* MY TESTS & RESULTS - SINGLE EXPANDABLE PANEL */
+.activity-panel{
+ margin-top:25px;
+ border:1px solid #d1a43e;
+ border-radius:18px;
+ background:linear-gradient(145deg,#101d34,#080f20);
+ overflow:hidden;
+ box-shadow:0 0 22px #ffc83d12;
+}
+.activity-panel summary{
+ display:flex;
+ align-items:center;
+ gap:15px;
+ padding:22px;
+ cursor:pointer;
+ list-style:none;
+}
+.activity-panel summary::-webkit-details-marker{display:none}
+.activity-icon{
+ width:50px;height:50px;flex:none;
+ display:grid;place-items:center;
+ border-radius:14px;
+ background:#172d50;
+ border:1px solid #04bfff;
+ font-size:26px;
+ box-shadow:0 0 15px #04bfff33;
+}
+.activity-heading{
+ display:flex;flex-direction:column;gap:5px;min-width:0;
+}
+.activity-heading strong{color:#ffe38a;font-size:16px}
+.activity-heading small{color:#aab5d0;font-size:11px}
+.activity-arrow{
+ margin-left:auto;color:#ffd45a;font-size:25px;
+ transition:transform .2s;
+}
+.activity-panel[open] .activity-arrow{transform:rotate(180deg)}
+.activity-content{padding:0 18px 18px}
+.activity-content .data-section{margin-top:12px}
+
+/* FOOTER AND BUTTONS */
 .actions{margin-top:25px}
 .logout{
  background:#a52236;color:white;border:1px solid #ff6177;
@@ -372,10 +363,7 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
  .topbar{padding:12px}
  .brand-icon{width:45px;height:45px;font-size:24px}
  .brand-name{font-size:19px}
- .nav{
-  justify-content:flex-start;overflow-x:auto;
-  flex-wrap:nowrap;width:100%;
- }
+ .nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;width:100%}
  .nav a{white-space:nowrap;font-size:11px}
  .search-row{padding:10px 12px}
  .layout{display:block;padding:12px}
@@ -386,8 +374,7 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
  }
  .side-link{
   justify-content:center;flex-direction:column;
-  gap:3px;padding:9px 3px;font-size:10px;
-  text-align:center;
+  gap:3px;padding:9px 3px;font-size:10px;text-align:center;
  }
  .side-link span{font-size:18px}
  .sidebar-note{display:none}
@@ -407,6 +394,10 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
  .profile{grid-template-columns:1fr}
  .info{padding:17px}
  .leader-row{flex-wrap:wrap}
+ .activity-panel summary{padding:16px}
+ .activity-content{padding:0 10px 12px}
+ .activity-heading strong{font-size:13px}
+ .activity-icon{width:44px;height:44px;font-size:23px}
 }
 </style>
 </head>
@@ -440,7 +431,7 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
 
  <aside class="sidebar">
   <a class="side-link selected" href="index.html"><span>🏠</span>Home</a>
-  <a class="side-link" href="#tests"><span>📝</span>Tests</a>
+  <a class="side-link" href="#my-activity"><span>📝</span>My Tests</a>
   <a class="side-link" href="#analysis"><span>📊</span>Analysis</a>
   <a class="side-link" href="courses.html"><span>📚</span>Study Material</a>
   <a class="side-link" href="#gurus"><span>👑</span>GURUS</a>
@@ -474,7 +465,7 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
    <div class="overview-card test-overview">
     <div class="overview-top">
      <h2>🚀 BOOSTER Tests</h2>
-     <a href="#tests" class="view-link">View →</a>
+     <a href="#my-activity" class="view-link">View →</a>
     </div>
     <div class="progress-row">
      <div class="progress-ring">0%</div>
@@ -489,13 +480,12 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
    <div class="overview-card danger-overview">
     <div class="overview-top">
      <h2>⚠️ Danger areas & remedies</h2>
-     <a href="#results" class="view-link">View →</a>
+     <a href="#my-activity" class="view-link">View →</a>
     </div>
     <p>Danger areas in Maths, Chemistry and Physics</p>
     <div class="danger-message">✖ &nbsp; No remedies waiting.</div>
    </div>
 
-   <!-- PROFILE IS INSIDE STUDENT ANALYSIS -->
    <div class="analysis-profile" id="profile">
     <h2 class="section-title">👤 Student Profile</h2>
     <div class="profile">
@@ -531,7 +521,7 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
      <div class="guru-arrow">›</div>
     </a>
 
-    <a class="guru-card guru-blue" href="#tests">
+    <a class="guru-card guru-blue" href="#my-activity">
      <div class="guru-icon">✍️</div>
      <div><h3>Practice GURU</h3><p>Practice and improve</p></div>
      <div class="guru-arrow">›</div>
@@ -543,7 +533,7 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
      <div class="guru-arrow">›</div>
     </a>
 
-    <a class="guru-card guru-orange" href="#results">
+    <a class="guru-card guru-orange" href="#my-activity">
      <div class="guru-icon">📈</div>
      <div><h3>Backlog Remover GURU</h3><p>Organize your learning</p></div>
      <div class="guru-arrow">›</div>
@@ -569,29 +559,43 @@ footer{text-align:center;padding:25px;color:#7888a7;font-size:12px}
    <div class="crown">👑</div>
    <h2>Your Potential is Limitless</h2>
    <p>Stay focused. Stay consistent. Keep going!</p>
-   <a class="gold-button" href="#tests">Keep Going! →</a>
+   <a class="gold-button" href="#my-activity">Keep Going! →</a>
   </section>
 
-  <!-- TESTS -->
-  <section class="data-section" id="tests">
-   <h2 class="section-title">📝 Available Online Tests</h2>
-   <p id="testMessage">Loading published tests...</p>
-   <div class="test-list" id="testList"></div>
-  </section>
+  <!-- ALL TEST FEATURES INSIDE ONE EXPANDABLE PANEL -->
+  <details class="activity-panel" id="my-activity">
 
-  <!-- RESULTS -->
-  <section class="data-section" id="results">
-   <h2 class="section-title">🏆 My Result History</h2>
-   <p id="historyMessage">Loading your results...</p>
-   <div class="result-list" id="resultList"></div>
-  </section>
+   <summary>
+    <span class="activity-icon">📝</span>
+    <span class="activity-heading">
+     <strong>MY TESTS & RESULTS</strong>
+     <small>Available Tests • Result History • Leaderboard</small>
+    </span>
+    <span class="activity-arrow">⌄</span>
+   </summary>
 
-  <!-- LEADERBOARD -->
-  <section class="data-section" id="leaderboard">
-   <h2 class="section-title">🥇 Test Leaderboard</h2>
-   <p id="leaderMessage">Loading leaderboard...</p>
-   <div class="leader-list" id="leaderList"></div>
-  </section>
+   <div class="activity-content">
+
+    <section class="data-section" id="tests">
+     <h2 class="section-title">📝 Available Online Tests</h2>
+     <p id="testMessage">Loading published tests...</p>
+     <div class="test-list" id="testList"></div>
+    </section>
+
+    <section class="data-section" id="results">
+     <h2 class="section-title">🏆 My Result History</h2>
+     <p id="historyMessage">Loading your results...</p>
+     <div class="result-list" id="resultList"></div>
+    </section>
+
+    <section class="data-section" id="leaderboard">
+     <h2 class="section-title">🥇 Test Leaderboard</h2>
+     <p id="leaderMessage">Loading leaderboard...</p>
+     <div class="leader-list" id="leaderList"></div>
+    </section>
+
+   </div>
+  </details>
 
   <p id="message">Checking your login...</p>
 
