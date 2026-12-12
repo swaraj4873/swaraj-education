@@ -9,24 +9,24 @@
 <meta name="application-name" content="BOOSTER GURU 2.0">
 <meta name="robots" content="noindex,nofollow">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f2f5fb;color:#202746}
 header{background:#172d59;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-header h2{margin:0}
+header h2{margin:0;font-size:20px}
 .container{max-width:1150px;margin:25px auto;padding:0 15px}
 .panel{background:white;padding:22px;border-radius:13px;margin-bottom:18px;box-shadow:0 3px 14px #0000000b}
 .top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 #timer{font-size:24px;font-weight:bold;color:#d32f2f}
 .layout{display:grid;grid-template-columns:1fr 270px;gap:18px}
-.question{font-size:19px;line-height:1.6;margin:20px 0}
-.option{display:block;border:1px solid #d7deea;padding:13px;margin:10px 0;border-radius:9px;cursor:pointer}
+.question{font-size:19px;line-height:1.6;margin:20px 0;white-space:pre-wrap}
+.option{display:block;border:1px solid #d7deea;padding:13px;margin:10px 0;border-radius:9px;cursor:pointer;white-space:pre-wrap}
 .option input{margin-right:10px}
 .option:has(input:checked){border-color:#5145cd;background:#f0efff}
 button{border:0;border-radius:8px;padding:12px 17px;background:#5145cd;color:white;font-weight:bold;cursor:pointer;margin:4px}
 button:disabled{opacity:.5;cursor:not-allowed}
 .secondary{background:#64748b}
+.danger{background:#d93636}
 .warning{background:#fff2d7;color:#855400;padding:12px;border-radius:8px;margin:12px 0}
 .palette{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
 .palette button{margin:0;padding:11px 5px;background:#e5eaf2;color:#24334e}
@@ -34,35 +34,19 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .palette button.review{background:#8254bd;color:white}
 .palette button.current{outline:3px solid #263e83}
 .small{color:#65728b;font-size:13px;line-height:1.6}
-#result{display:none}
-#exam{display:none}
-
-.result-grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
- margin:20px 0;
-}
-.result-grid .panel{
- text-align:center;
- background:#f2f5fb;
-}
-.result-grid h2{
- color:#5145cd;
- font-size:28px;
-}
-
-@media(max-width:750px){
- .layout{grid-template-columns:1fr}
- .palette{grid-template-columns:repeat(5,1fr)}
-}
-@media(max-width:500px){
- .result-grid{grid-template-columns:1fr 1fr}
- .result-grid .panel{padding:14px}
-}
+#result,#exam,#instructions{display:none}
+.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
+.result-grid .panel{text-align:center;background:#f2f5fb}
+.result-grid h2{color:#5145cd;font-size:28px}
+.instruction-list{line-height:1.8;padding-left:22px}
+.instruction-list li{margin:7px 0}
+.instruction-confirm{display:flex;align-items:flex-start;gap:10px;background:#f4f6fc;padding:15px;border-radius:9px;margin:20px 0}
+.instruction-confirm input{margin-top:4px;width:18px;height:18px}
+.instruction-confirm label{line-height:1.5}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.palette{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:500px){.result-grid{grid-template-columns:1fr 1fr}.result-grid .panel{padding:14px}}
 </style>
 </head>
-
 <body>
 <header>
  <h2>BOOSTER GURU 2.0 | JEE Examination</h2>
@@ -70,8 +54,57 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </header>
 
 <main class="container">
-
  <div class="panel" id="loading">Checking login and test...</div>
+
+ <section class="panel" id="instructions">
+  <h1>JEE Online Examination</h1>
+  <h2 id="instructionTitle">Test Instructions</h2>
+  <p class="small" id="instructionInfo"></p>
+
+  <div class="warning">
+   Please read all instructions carefully before starting your examination.
+  </div>
+
+  <h3>General Instructions</h3>
+  <ol class="instruction-list">
+   <li>Once you start the test, the examination timer will begin.</li>
+   <li>The timer cannot be paused after the test begins.</li>
+   <li>Choose one answer for each multiple-choice question.</li>
+   <li>Your selected answer is saved to the server.</li>
+   <li>Use the question palette to move between questions.</li>
+   <li>Use Save & Next to save your answer and move forward.</li>
+   <li>Use Mark for Review to mark a question for later review.</li>
+   <li>Use Clear Response to remove your selected answer.</li>
+   <li>Do not refresh or close the examination page during the test.</li>
+   <li>Leaving the test page or switching tabs may be recorded as a violation.</li>
+   <li>Repeated violations may result in automatic submission, according to the examination rules.</li>
+   <li>When the timer reaches zero, your test will be submitted automatically.</li>
+   <li>After final submission, answers cannot be changed.</li>
+  </ol>
+
+  <h3>Question Palette</h3>
+  <p class="small">
+   <strong style="color:#26945d">Green:</strong> Answered<br>
+   <strong style="color:#8254bd">Purple:</strong> Marked for review<br>
+   <strong style="color:#263e83">Blue outline:</strong> Current question<br>
+   <strong>Grey:</strong> Not answered
+  </p>
+
+  <div class="warning">
+   <strong>Important:</strong> Please make sure you have a stable internet connection.
+   Do not close the browser while your examination is in progress.
+  </div>
+
+  <div class="instruction-confirm">
+   <input type="checkbox" id="agreeInstructions">
+   <label for="agreeInstructions">
+    I have read and understood all the examination instructions. I am ready to begin the test.
+   </label>
+  </div>
+
+  <button id="beginTestBtn" disabled>Start Test</button>
+  <button class="secondary" onclick="location.href='dashboard.html'">Back to Dashboard</button>
+ </section>
 
  <section class="panel" id="exam">
   <div class="top">
@@ -90,7 +123,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
      <div id="questionText" class="question"></div>
      <div id="options"></div>
     </div>
-
     <div>
      <button class="secondary" id="previousBtn">Previous</button>
      <button id="saveNextBtn">Save & Next</button>
@@ -105,7 +137,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div class="palette" id="palette"></div>
     <hr>
     <p class="small" id="answeredCount"></p>
-    <button id="submitBtn" style="background:#d93636;width:100%">Submit Test</button>
+    <button id="submitBtn" class="danger" style="width:100%">Submit Test</button>
    </aside>
   </div>
  </section>
@@ -113,39 +145,20 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <section class="panel" id="result">
   <h2>Test Submitted Successfully!</h2>
   <h1 id="score">Score: 0</h1>
-
   <div class="result-grid">
-   <div class="panel">
-    <h3>Total Marks</h3>
-    <h2 id="totalMarks">0</h2>
-   </div>
-
-   <div class="panel">
-    <h3>Correct</h3>
-    <h2 id="correctCount">0</h2>
-   </div>
-
-   <div class="panel">
-    <h3>Wrong</h3>
-    <h2 id="wrongCount">0</h2>
-   </div>
-
-   <div class="panel">
-    <h3>Unattempted</h3>
-    <h2 id="unattemptedCount">0</h2>
-   </div>
+   <div class="panel"><h3>Total Marks</h3><h2 id="totalMarks">0</h2></div>
+   <div class="panel"><h3>Correct</h3><h2 id="correctCount">0</h2></div>
+   <div class="panel"><h3>Wrong</h3><h2 id="wrongCount">0</h2></div>
+   <div class="panel"><h3>Unattempted</h3><h2 id="unattemptedCount">0</h2></div>
   </div>
-
   <p id="resultInfo"></p>
-
-  <button onclick="location.href='dashboard.html'">
-   Back to Dashboard
-  </button>
+  <button onclick="location.href='dashboard.html'">Back to Dashboard</button>
  </section>
-
 </main>
 
 <script>
+"use strict";
+
 const sb=window.supabase.createClient(
  "https://tjzewydxdljipdkxspni.supabase.co",
  "sb_publishable_TfjwN9PRIMxQ3xEC9vtxSw_2HPU5Bs1"
@@ -163,11 +176,16 @@ let deadline=null;
 let timerInterval=null;
 let violationBusy=false;
 let submitted=false;
+let testDetails=null;
+let starting=false;
 
 const $=id=>document.getElementById(id);
 
 function showError(message){
+ $("loading").style.display="block";
  $("loading").textContent=message;
+ $("instructions").style.display="none";
+ $("exam").style.display="none";
 }
 
 async function initialize(){
@@ -195,18 +213,9 @@ async function initialize(){
   return;
  }
 
- const {data:started,error:startError}=await sb.rpc("start_test",{
-  p_test_id:testId
- });
+ testDetails=test;
 
- if(startError||!started){
-  showError("Could not start test: "+(startError?.message||"Unknown error"));
-  return;
- }
-
- attemptId=started.attempt_id;
- deadline=new Date(started.deadline_at);
-
+ // Load questions before creating an attempt.
  const {data:qData,error:qError}=await sb
   .from("test_questions")
   .select("id,question_text,option_a,option_b,option_c,option_d,marks,negative_marks,question_order")
@@ -225,34 +234,83 @@ async function initialize(){
   return;
  }
 
- const {data:saved,error:savedError}=await sb
-  .from("test_responses")
-  .select("question_id,selected_option")
-  .eq("attempt_id",attemptId);
-
- if(savedError){
-  showError("Saved answers could not load: "+savedError.message);
-  return;
- }
-
- (saved||[]).forEach(row=>{
-  if(row.selected_option){
-   answers[row.question_id]=row.selected_option;
-  }
- });
-
- $("testTitle").textContent=test.title;
- $("testInfo").textContent=
+ $("instructionTitle").textContent=test.title;
+ $("instructionInfo").textContent=
   test.duration_minutes+" minutes | "+
   test.total_marks+" total marks | "+
   questions.length+" questions";
 
  $("loading").style.display="none";
- $("exam").style.display="block";
-
- renderQuestion();
- startTimer();
+ $("instructions").style.display="block";
+ $("timer").textContent="Ready";
 }
+
+async function beginTest(){
+ if(starting||attemptId||submitted)return;
+
+ starting=true;
+ $("beginTestBtn").disabled=true;
+ $("beginTestBtn").textContent="Starting test...";
+
+ try{
+  // This is the first point where an attempt is created.
+  const {data:started,error:startError}=await sb.rpc("start_test",{
+   p_test_id:testId
+  });
+
+  if(startError||!started){
+   throw startError||new Error("No attempt information returned.");
+  }
+
+  attemptId=started.attempt_id;
+  deadline=new Date(started.deadline_at);
+
+  if(!attemptId||!Number.isFinite(deadline.getTime())){
+   throw new Error("Invalid attempt or deadline returned by server.");
+  }
+
+  const {data:saved,error:savedError}=await sb
+   .from("test_responses")
+   .select("question_id,selected_option")
+   .eq("attempt_id",attemptId);
+
+  if(savedError)throw savedError;
+
+  (saved||[]).forEach(row=>{
+   if(row.selected_option){
+    answers[row.question_id]=row.selected_option;
+   }
+  });
+
+  $("testTitle").textContent=testDetails.title;
+  $("testInfo").textContent=
+   testDetails.duration_minutes+" minutes | "+
+   testDetails.total_marks+" total marks | "+
+   questions.length+" questions";
+
+  $("instructions").style.display="none";
+  $("exam").style.display="block";
+
+  renderQuestion();
+  startTimer();
+
+ }catch(error){
+  attemptId=null;
+  showError("Could not start test: "+error.message);
+ }finally{
+  starting=false;
+  $("beginTestBtn").textContent="Start Test";
+ }
+}
+
+$("agreeInstructions").addEventListener("change",()=>{
+ $("beginTestBtn").disabled=!$("agreeInstructions").checked;
+});
+
+$("beginTestBtn").addEventListener("click",()=>{
+ if(!$("agreeInstructions").checked)return;
+ beginTest();
+});
 
 function renderQuestion(){
  if(!questions.length)return;
@@ -277,7 +335,7 @@ function renderQuestion(){
   radio.addEventListener("change",()=>saveAnswer(letter));
 
   option.append(radio,document.createTextNode(
-   letter+". "+q["option_"+letter.toLowerCase()]
+   letter+". "+(q["option_"+letter.toLowerCase()]||"")
   ));
 
   $("options").appendChild(option);
@@ -294,7 +352,7 @@ function renderQuestion(){
 }
 
 async function saveAnswer(letter){
- if(submitted)return;
+ if(submitted||!attemptId)return;
 
  const q=questions[current];
 
@@ -306,6 +364,7 @@ async function saveAnswer(letter){
 
  if(error){
   alert("Answer could not be saved: "+error.message);
+  renderQuestion();
   return;
  }
 
@@ -314,8 +373,9 @@ async function saveAnswer(letter){
 }
 
 async function clearAnswer(){
- const q=questions[current];
+ if(submitted||!attemptId)return;
 
+ const q=questions[current];
  if(!answers[q.id])return;
 
  const {error}=await sb.rpc("save_test_answer",{
@@ -353,10 +413,8 @@ function renderPalette(){
   palette.appendChild(btn);
  });
 
- const count=Object.keys(answers).length;
-
  $("answeredCount").textContent=
-  "Answered: "+count+" / "+questions.length;
+  "Answered: "+Object.keys(answers).length+" / "+questions.length;
 }
 
 $("previousBtn").addEventListener("click",()=>{
@@ -375,10 +433,8 @@ $("saveNextBtn").addEventListener("click",()=>{
 
 $("reviewBtn").addEventListener("click",()=>{
  const id=questions[current].id;
-
  if(review.has(id))review.delete(id);
  else review.add(id);
-
  renderQuestion();
 });
 
@@ -390,6 +446,8 @@ function startTimer(){
 }
 
 function updateTimer(){
+ if(!deadline)return;
+
  const remaining=Math.max(
   0,Math.floor((deadline-Date.now())/1000)
  );
@@ -408,7 +466,7 @@ function updateTimer(){
 }
 
 async function finishTest(message){
- if(submitted)return;
+ if(submitted||!attemptId)return;
 
  submitted=true;
  clearInterval(timerInterval);
@@ -427,6 +485,7 @@ async function finishTest(message){
   $("loading").textContent=
    "Submission error: "+submitError.message+
    ". Please contact the administrator.";
+  $("exam").style.display="block";
   return;
  }
 
@@ -439,7 +498,7 @@ async function finishTest(message){
  $("result").style.display="block";
 
  if(resultError||!result){
-  $("score").textContent="Score: "+submitData.score;
+  $("score").textContent="Score: "+(submitData?.score??"Submitted");
   $("resultInfo").textContent=
    "Test submitted. Detailed result could not load: "+
    (resultError?.message||"Unknown error");
@@ -469,21 +528,23 @@ document.addEventListener("visibilitychange",async()=>{
  if(document.hidden&&!submitted&&attemptId&&!violationBusy){
   violationBusy=true;
 
-  const {data,error}=await sb.rpc("record_test_violation",{
-   p_attempt_id:attemptId
-  });
+  try{
+   const {data,error}=await sb.rpc("record_test_violation",{
+    p_attempt_id:attemptId
+   });
 
-  violationBusy=false;
+   if(error)return;
 
-  if(error)return;
-
-  if(data.auto_submitted){
-   alert("Second tab change detected. Your test has been submitted.");
-   await finishTest("Your test was submitted after the second tab change.");
-  }else{
-   $("warningBox").style.display="block";
-   $("warningBox").textContent=
-    "Warning: You changed tabs or left the test page. One more violation will submit your test.";
+   if(data?.auto_submitted){
+    alert("Repeated tab change detected. Your test is being submitted.");
+    await finishTest("Your test was submitted after a tab-change violation.");
+   }else{
+    $("warningBox").style.display="block";
+    $("warningBox").textContent=
+     "Warning: You changed tabs or left the test page. Another violation may submit your test.";
+   }
+  }finally{
+   violationBusy=false;
   }
  }
 });
